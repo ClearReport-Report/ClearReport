@@ -1,0 +1,28 @@
+{
+  "announcements": [
+    {
+      "id": "welcome-update",
+      "enabled": false,
+      "title": "Welcome to ClearReport",
+      "message": "The announcement system is now available.",
+      "priority": "info",
+      "display": "banner",
+      "dismissible": true,
+      "startsAt": null,
+      "expiresAt": null,
+      "revision": 1
+    },
+    {
+      "id": "maintenance-example",
+      "enabled": false,
+      "title": "Scheduled maintenance",
+      "message": "Some website features may be temporarily unavailable.",
+      "priority": "warning",
+      "display": "popup",
+      "dismissible": true,
+      "startsAt": null,
+      "expiresAt": null,
+      "revision": 1
+    }
+  ]
+}
