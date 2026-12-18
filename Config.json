@@ -1,0 +1,44 @@
+{
+  "service": {
+    "status": "unknown",
+    "message": "",
+    "updatedAt": null
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": "Report submissions are temporarily paused. You can still read advice and prepare a draft.",
+    "pauseReports": true,
+    "pauseSupport": true,
+    "pauseApplications": true,
+    "pauseFeedback": false,
+    "lockSite": false,
+    "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon."
+  },
+  "features": {
+    "reportingTools": true,
+    "education": true,
+    "radio": true,
+    "supportRequests": true,
+    "teamApplications": true,
+    "quickExit": true,
+    "reportTemplates": true
+  },
+  "support": {
+    "availability": "accepting",
+    "message": "Support requests can be submitted. Response times are not guaranteed."
+  },
+  "updates": [
+    {
+      "date": "2026-12-18",
+      "title": "Reporting improvements",
+      "message": "High contrast, searchable reporting services and a full report preview are now available."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Website controls and updates",
+      "message": "Added public service status, an announcement center, report templates and configurable maintenance controls."
+    }
+  ],
+  "safetyAlerts": [],
+  "scamWarnings": []
+}
