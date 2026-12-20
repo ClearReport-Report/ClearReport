@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
 <meta name="description" content="ClearReport — Independent online safety reporting service operated by Rayward.">
-<title>RayWard Reporting</title>
+<title>ClearReport — Online Safety Reporting</title>
 <link rel="icon" href="https://rayward.app/favicon.ico">
 <style>
 :root {
@@ -2152,7 +2152,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         <input type="hidden" name="_subject" value="ClearReport Team Application">
         <input type="hidden" name="submission_type" value="team_application">
         <input type="hidden" name="form_version" value="ClearReport/1.2-team">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input id="teamTrap" type="text" name="_gotcha" data-1p-ignore data-lpignore="true" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
         <div id="teamStep1" class="team-step">
           <h2>Your details</h2>
@@ -2338,7 +2338,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
             </div>
             <div class="field wide">
               <label for="team_why">Why do you want to join ClearReport? <span class="required">*</span></label>
-              <textarea id="team_why" name="motivation" required minlength="20" style="min-height:90px" placeholder="At least a short explanation"></textarea>
+              <textarea id="team_why" name="motivation" required minlength="20" style="min-height:90px" placeholder="At least 20 characters"></textarea>
             </div>
             <div class="field wide">
               <label for="team_volunteer">Previous volunteering or moderation experience <span class="optional">(optional)</span></label>
@@ -2366,7 +2366,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         <div id="teamStep3" class="team-step" style="display:none">
           <h2>Review application</h2>
           <p class="hint" style="margin-bottom:12px">Check your answers before submitting.</p>
-          <div id="teamReview" class="review-block"></div>
+          <div id="teamReview" style="white-space:pre-wrap;overflow-wrap:anywhere" class="review-block"></div>
           <label class="checkline" style="margin:16px 0">
             <input id="team_truth" type="checkbox" required>
             <span>I confirm this application is accurate to the best of my knowledge. I understand that submitting it does not guarantee acceptance, payment, employment, or an official role.</span>
@@ -2376,7 +2376,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
             <div class="right"><button type="submit" class="btn" id="teamSubmitBtn">Submit application</button></div>
           </div>
         </div>
-        <p id="teamStatus" role="status" style="margin-top:14px; font-size:13px; color:var(--text-muted)"></p>
+        <p id="teamFieldError" class="cr-status-error" role="alert" hidden></p><p id="teamStatus" tabindex="-1" role="status" style="margin-top:14px; font-size:13px; color:var(--text-muted)"></p>
       </form>
     </div>
   </section>
@@ -4479,87 +4479,104 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
 
 /* Team application */
 (function initTeamForm() {
-  const wrap = document.getElementById('teamFormWrap');
-  const form = document.getElementById('teamForm');
-  if (!form || !wrap) return;
-  const steps = [document.getElementById('teamStep1'), document.getElementById('teamStep2'), document.getElementById('teamStep3')];
-  let tStep = 0;
-  function showTeamStep(n) {
-    tStep = n;
-    steps.forEach((s, i) => { if (s) s.style.display = i === n ? 'block' : 'none'; });
-    if (n === 2) renderTeamReview();
+  const by=id=>document.getElementById(id);
+  const form=by('teamForm'), wrap=by('teamFormWrap'), status=by('teamStatus');
+  const steps=[by('teamStep1'),by('teamStep2'),by('teamStep3')];
+  const submit=by('teamSubmitBtn'), open=by('openTeamForm'), truth=by('team_truth');
+  let current=0, busy=false, ref='';
+  function tell(message,kind=''){
+    status.textContent=message;
+    status.className=kind?'cr-status-'+kind:'';
+    if(message)status.scrollIntoView({block:'nearest'});
   }
-  function renderTeamReview() {
-    const v = id => document.getElementById(id)?.value || '—';
-    const box = document.getElementById('teamReview');
-    if (!box) return;
-    box.innerHTML = `
-      <div class="review-row"><strong>Name:</strong> ${esc(v('team_name'))}</div>
-      <div class="review-row"><strong>Email:</strong> ${esc(v('team_email'))}</div>
-      <div class="review-row"><strong>Discord:</strong> ${esc(v('team_discord'))}</div>
-      <div class="review-row"><strong>Country:</strong> ${esc(v('team_country'))}</div>
-      <div class="review-row"><strong>Position:</strong> ${esc(v('team_position'))}</div>
-      <div class="review-row"><strong>Contact pref:</strong> ${esc(v('team_contact_pref'))}</div>
-      <div class="review-row"><strong>Availability:</strong> ${esc(v('team_availability'))}</div>
-      <div class="review-row"><strong>Why join:</strong> ${esc((v('team_why')||'').slice(0,280))}</div>
-      <div class="review-row"><strong>Portfolio:</strong> ${esc(v('team_portfolio'))}</div>`;
-  }
-  document.getElementById('openTeamForm')?.addEventListener('click', () => {
-    wrap.style.display = 'block';
-    showTeamStep(0);
-    wrap.scrollIntoView({ behavior: motionBehavior(), block: 'start' });
-  });
-  document.getElementById('teamNext1')?.addEventListener('click', () => {
-    const name = document.getElementById('team_name');
-    const email = document.getElementById('team_email');
-    const pos = document.getElementById('team_position');
-    if (!name.value.trim()) { name.focus(); return; }
-    if (!email.value.trim() || !email.checkValidity()) { email.focus(); return; }
-    if (!pos.value) { pos.focus(); return; }
-    showTeamStep(1);
-  });
-  document.getElementById('teamNext2')?.addEventListener('click', () => {
-    const why = document.getElementById('team_why');
-    if (!why.value.trim() || why.value.trim().length < 20) { why.focus(); return; }
-    showTeamStep(2);
-  });
-  document.getElementById('teamBack2')?.addEventListener('click', () => showTeamStep(0));
-  document.getElementById('teamBack3')?.addEventListener('click', () => showTeamStep(1));
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    e.stopPropagation();
-    const truth = document.getElementById('team_truth');
-    const status = document.getElementById('teamStatus');
-    const btn = document.getElementById('teamSubmitBtn');
-    if (!truth.checked) return;
-    if (!form.reportValidity()) return;
-    if(btn.disabled) return;
-    btn.disabled = true;
-    btn.setAttribute('aria-busy','true');
-    status.textContent = 'Sending application…';
-    status.className = '';
-    try {
-      const res = await fetch('https://formspree.io/f/xnpvvyed', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        form.reset();
-        status.textContent = 'Application received. Thank you. Submitting does not guarantee acceptance or a role.';
-        status.className = 'success';
-        status.style.color = 'var(--success)'; status.classList.remove('cr-status-error'); status.classList.add('cr-status-success');
-        showTeamStep(0);
-      } else {
-        status.textContent = 'Submission failed. Please try again in a moment.';
-        status.style.color = 'var(--danger)'; status.classList.remove('cr-status-success'); status.classList.add('cr-status-error');
+  function show(n){
+    current=n;
+    steps.forEach((s,i)=>s.style.display=n===i?'block':'none');
+    truth.checked=false;
+    tell('');
+    const title=steps[n].querySelector('h2');
+    title.tabIndex=-1;title.focus({preventScroll:true});title.scrollIntoView({block:'center'});
+    if(n===2){
+      const review=by('teamReview');review.replaceChildren();
+      for(const field of form.querySelectorAll('.team-step [name]')){
+        if(!field.value.trim())continue;
+        const row=document.createElement('div');row.className='review-row';
+        const label=document.createElement('strong');
+        label.textContent=field.labels[0].textContent.replace(/\s*(\*|\(optional\))\s*$/,'')+' · ';
+        row.append(label,field.value.trim());review.append(row);
       }
-    } catch (_) {
-      status.textContent = 'Connection error. Check your connection and try again.';
-      status.style.color = 'var(--danger)'; status.classList.remove('cr-status-success'); status.classList.add('cr-status-error');
-    } finally {
-      btn.disabled = false;
-      btn.removeAttribute('aria-busy');
+    }
+  }
+  function validate(n){
+    for(const input of steps[n].querySelectorAll('input,textarea,select')){
+      let error='';
+      if(input===truth&&!truth.checked)error='Check the confirmation box to submit your application.';
+      else if(input.id==='team_why'&&input.value.trim().length<20)error='Write at least 20 characters about why you want to join.';
+      else if(input.id==='team_name'&&!input.value.trim())error='Enter your name or alias.';
+      else if(input.id==='team_portfolio'&&input.value&&!/^https?:\/\//i.test(input.value))error='Use a full portfolio link starting with https:// or leave it blank.';
+      else if(!input.checkValidity())error=input.validationMessage;
+      if(error){
+        if(current!==n)show(n);
+        const box=by('teamFieldError');
+        box.textContent=error;box.hidden=false;
+        (input.closest('label')||input).after(box);
+        input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',box.id);
+        input.focus();input.scrollIntoView({block:'center'});return false;
+      }
+    }
+    return true;
+  }
+  function clearError(){
+    by('teamFieldError').hidden=true;
+    for(const field of form.querySelectorAll('[aria-describedby="teamFieldError"]')){
+      field.removeAttribute('aria-describedby');field.removeAttribute('aria-invalid');
+    }
+  }
+  form.addEventListener('input',clearError);
+  open.onclick=()=>{if(busy)return;wrap.style.display='block';open.hidden=true;open.style.display='none';show(0)};
+  function next(){clearError();if(!busy&&current<2&&validate(current))show(current+1)}
+  by('teamNext1').onclick=by('teamNext2').onclick=next;
+  by('teamBack2').onclick=by('teamBack3').onclick=()=>{if(!busy){clearError();show(current-1)}};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();e.stopPropagation();
+    if(busy||current===3)return;
+    if(current<2)return next();
+    clearError();tell('');
+    if(![0,1,2].every(validate))return;
+    const data=new FormData(form);
+    if(data.get('_gotcha')){
+      by('teamTrap').value='';
+      tell('An extra field was filled, possibly by autofill. Nothing was sent. Check your answers and press Submit again.','error');
+      return;
+    }
+    for(const [key,value] of data)if(typeof value==='string'&&key!=='_gotcha')data.set(key,value.trim());
+    for(const key of [...data.keys()])if(!data.get(key)&&key!=='_gotcha')data.delete(key);
+    if(!ref)ref='APP-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    data.set('application_reference',ref);
+    busy=true;submit.disabled=by('teamBack3').disabled=true;
+    submit.setAttribute('aria-busy','true');submit.textContent='Sending…';
+    tell('Sending application · '+ref);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+    try{
+      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,redirect:'error',credentials:'omit'});
+      const body=await res.json().catch(()=>null);
+      if(!res.ok||body?.error||body?.errors?.length||body?.ok===false||body?.success===false){
+        const reason=body?.errors?.[0]?.message||body?.error||body?.message;
+        tell('Application not confirmed ('+res.status+'). '+(typeof reason==='string'?reason.slice(0,240):'Check your answers or try again later.')+' Your answers are still here.','error');return;
+      }
+      if(!(body?.ok===true||body?.success===true||typeof body?.next==='string')){
+        tell('Unexpected reply from Formspree. Delivery is uncertain. Keep '+ref+' and check before sending again.','error');return;
+      }
+      current=3;steps[2].style.display='none';
+      by('teamReview').replaceChildren();form.reset();
+      open.textContent='Start another application';open.hidden=false;open.style.display='';
+      tell('Formspree accepted the request. Save your reference '+ref+'. Email delivery and review are unconfirmed.','success');
+      status.focus();ref='';
+    }catch{
+      tell('Could not confirm delivery. Your answers are still here. Keep '+ref+' and check before retrying.','error');
+    }finally{
+      clearTimeout(timer);busy=false;submit.disabled=by('teamBack3').disabled=false;
+      submit.removeAttribute('aria-busy');submit.textContent='Submit application';
     }
   });
 })();
