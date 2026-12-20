@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
 <meta name="description" content="ClearReport — Independent online safety reporting service operated by Rayward.">
-<title>ClearReport — Online Safety Reporting</title>
+<title>RayWard Reporting</title>
 <link rel="icon" href="https://rayward.app/favicon.ico">
 <style>
 :root {
@@ -1075,6 +1075,19 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 #newsFeed h2{margin:8px 0}#newsFeed p{white-space:pre-wrap}
 #newsFeed small{color:#d7c8f1}
 #newsFeed button{margin-right:8px}
+</style><style>.desk{max-width:920px;margin:auto;overflow-wrap:anywhere}
+.desk h1{margin:14px 0}.desk h2{margin:22px 0 10px}.desk .btn{margin-top:12px}
+.deskLinks{display:flex;flex-wrap:wrap;gap:12px 24px;margin:18px 0 26px;font-size:14px;font-weight:600}
+.deskGrid,.deskSearch{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.deskSearch{grid-template-columns:1fr minmax(170px,28%);gap:14px}
+.desk label{font-size:14px;display:block}.desk input,.desk textarea,.desk select{font-size:16px;margin-top:6px}
+.desk details,.deskRow,.desk label.signal{border-top:1px solid var(--border);padding:16px 0}
+.desk summary{cursor:pointer;font-weight:600}.desk p,.deskRow p{margin:6px 0 12px;color:var(--text-muted);white-space:pre-line}
+.deskRow h3{font-size:18px;margin:5px 0}.deskRow small,#deskCount{color:var(--text-muted);font-size:13px}
+.desk label.signal{display:flex;gap:12px;cursor:pointer}.desk .signal input{width:18px;height:18px;min-height:0;margin:2px 0;flex-shrink:0}
+.desk form{max-width:640px}
+#homeShortcuts{border-top:1px solid var(--border);padding-top:14px}
+@media(max-width:650px){.deskGrid,.deskSearch{grid-template-columns:1fr;gap:12px}.deskLinks{gap:12px 18px}}
 </style></head>
 <body>
 <button id="crControlsLink" type="button" aria-label="Open site controls" title="Site controls" aria-haspopup="dialog" aria-controls="crOwnerPanel">
@@ -1210,14 +1223,54 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         <a class="home-tool-link" href="#safetyplan" data-nav="safetyplan">Safety checklist <span aria-hidden="true">→</span></a>
       </aside>
       </div>
-      <div class="simple-home-links">
+      <nav id="homeShortcuts" class="deskLinks" aria-label="Explore"></nav><div class="simple-home-links">
         <a href="#how" data-nav="how">How it works</a>
         <a href="#privacy" data-nav="privacy">Your privacy</a>
       </div>
     </div>
   </section>
 
-  <!-- REPORT -->
+  <section id="page-centre" class="page desk">
+<div class="eyebrow">ClearReport / Safety library</div>
+<h1>Safety Intelligence Centre</h1>
+<p class="lead">Search warnings, research and practical guides. Download a guide to keep a copy offline.</p>
+<div class="deskLinks"><a href="#check">Check a situation →</a><a href="#ask">Ask a question →</a><a href="#trust">Transparency centre →</a></div>
+<div class="deskSearch"><label>Search the library<input type="search" id="deskTerm" placeholder="Try Discord, scams or pressure"></label><label>Show<select id="deskType"><option value="">All topics</option><option>Safety alerts</option><option>Scams</option><option>Research</option><option>Guides</option><option>Platforms</option></select></label></div>
+<p id="deskCount" role="status"></p><div id="deskResults"></div>
+</section>
+<section class="page desk" id="page-check">
+<a href="#centre">← Safety Intelligence Centre</a><h1>Check a situation</h1>
+<p class="lead">Choose anything that sounds familiar. These answers stay on this page. They can help you decide what to do next, but they can’t establish someone’s intentions.</p>
+<div class="deskGrid"><div id="signals"></div><aside class="card"><h2>Steps you can take</h2><div id="nextSteps" aria-live="polite"></div><button id="clearSignals" class="btn btn-ghost">Clear answers</button></aside></div>
+<div class="deskLinks"><a href="#support">Support a friend</a><a href="#report">Submit a report</a><a href="#resources">Find outside support</a></div></section>
+<section class="page desk" id="page-ask">
+<a href="#centre">← Safety Intelligence Centre</a><h1>Ask anonymously</h1>
+<p class="lead">Send a general safety question to ClearReport through Formspree. Leave out names and identifying details. The host and Formspree may process technical data. There’s no direct reply without contact details.</p>
+<p>For a reply, <a href="#talk">request support</a>. For an incident, <a href="#report">use the report form</a>.</p>
+<form id="askForm" action="https://formspree.io/f/xnpvvyed" method="post" autocomplete="off">
+<input type="hidden" name="_subject" value="ClearReport safety question">
+<label>Your question<textarea name="question" required minlength="10" maxlength="1600" placeholder="How can I help a friend who is being pressured online?"></textarea></label>
+<p id="crPause-askForm" role="status" tabindex="-1" class="notice cr-control-only" hidden></p>
+<button type="submit" class="btn" id="askSend">Send question</button><p id="askStatus" role="status"></p></form></section>
+<section class="page desk" id="page-follow"><a href="#home">← Home</a><h1>Add to an earlier report</h1>
+<p class="lead">Include the reference from your receipt so reviewers can match your update. The code cannot retrieve reports or show a case status.</p>
+<form id="followForm"><label>Report reference<input id="followRef" required maxlength="80" pattern="[A-Za-z0-9\-]+" placeholder="CR-2026-123456"></label><button class="btn">Continue to report</button></form></section>
+<section class="page desk" id="page-trust">
+<div class="eyebrow">ClearReport / Accountability</div><h1>Transparency centre</h1>
+<div class="deskLinks"><a href="#updates">Service status &amp; changelog →</a><a href="#people">Meet the team →</a><a href="#privacy">Privacy →</a></div>
+<div class="deskGrid"><div><h2>Monthly transparency reports</h2><div id="months"></div><h2>Online safety statistics</h2><div id="figures"></div><h2>Partnerships</h2><div id="partners"></div><h2>Public roadmap</h2><div id="plans"></div></div>
+<div><h2>How we work</h2>
+<details open><summary>Report handling policy</summary><p>ClearReport sends your completed answers and selected files through Formspree for administrator review. A receipt confirms acceptance by the form provider. Reviewers may use contact details you provide to ask questions. A report alone establishes no wrongdoing. Platforms handle their own enforcement.</p><a href="#privacy">Read the privacy policy</a></details>
+<details><summary>Community guidelines</summary><p>Share only relevant facts. Separate what you saw from what someone told you. Keep allegations private. Avoid confronting people, sharing personal information or organising mass reports. Never upload passwords or intimate images of minors.</p></details>
+<h2>Frequently asked questions</h2>
+<details><summary>Can I stay anonymous?</summary><p>Choose Anonymous on the contact step. Check that your description and files don’t identify you. Hosting and submission services may process IP addresses.</p></details>
+<details><summary>Can I update a report?</summary><p>Use your reference to <a href="#follow">send additional details</a>. There’s no public case lookup.</p></details>
+<details><summary>Can ClearReport remove an account?</summary><p>Only the platform can do that. <a href="#platforms">Find platform reporting instructions</a>.</p></details>
+<details><summary>What does Quick exit do?</summary><p>When available, press Escape twice within one second to leave for Wikipedia. This does not erase browser history or saved drafts.</p></details>
+<button type="button" class="btn btn-ghost" id="fixPage">Request a correction</button></div></div></section>
+<section class="page desk" id="page-paused"><h1>Page temporarily unavailable</h1><p id="pageNotice"></p><a href="#home">Return home</a> · <a href="#updates">Service updates</a></section>
+
+<!-- REPORT -->
   <section id="page-report" class="page">
     <h1 data-i18n="report.title">Submit a safety report</h1>
     <p class="lead" data-i18n="report.lead">You can report anonymously. Review everything before you send it.</p>
@@ -1892,7 +1945,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         <div id="successPanel" class="card" role="status" tabindex="-1" style="display:none; margin-top:14px; border-color:var(--success)">
           <h3 style="color:var(--success); margin-bottom:6px">Submission received</h3>
           <p style="font-size:13px; color:var(--text-muted); margin:0 0 8px">Your report was accepted by the form processor.</p>
-          <p style="font-size:13px; margin:0"><strong>Local confirmation code:</strong> <code id="successRef"></code></p>
+          <p style="font-size:13px; margin:0"><strong>Local confirmation code:</strong> <code id="successRef"></code></p><div class="deskLinks"><button type="button" class="btn btn-ghost" id="receiptSave">Download receipt</button><button type="button" class="btn btn-ghost" id="receiptUpdate">Add more information</button></div>
           <p class="hint" style="margin-top:8px">This code is generated in your browser for your records. It is not a tracked case ID and does not mean an investigation has started. Globally unique server-side references require a dedicated backend.</p>
         </div>
     </form>
@@ -2066,7 +2119,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   </section>
 
   <!-- WORK WITH CLEARREPORT / TEAM APPLICATION -->
-  <section id="page-research" class="page crPeople journal">
+  <section id="page-research" class="page crPeople journal"><a href="#centre">← Safety Intelligence Centre</a>
 <div class="eyebrow">ClearReport</div><h1>Research &amp; Publications</h1>
 <p class="lead">Articles and research notes on online safety in games and communities.</p>
 <div class="crFilters"><label>Search articles<input type="search" id="pubQuery" placeholder="Title, author or keyword"></label><label>Topic<select id="pubTopic"></select></label></div>
@@ -2383,7 +2436,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   </section>
 
   <!-- REPORTING TOOLS -->
-  <section id="page-tools" class="page">
+  <section id="page-tools" class="page"><div class="deskLinks"><a href="#follow">Update an earlier report →</a><a href="#centre">Safety Intelligence Centre →</a></div>
     <div id="crFeature-tools" class="cr-feature-message cr-control-only" hidden><h1>Temporarily unavailable</h1><p>This feature has been paused by the site operator.</p><a href="#home" data-nav="home">Return home</a></div>
     <h1>Reporting tools</h1>
     <p class="lead">Prepare information before submitting a report. These tools do not send anything to ClearReport.</p>
@@ -2530,7 +2583,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   <section id="page-platforms" class="page">
     <div class="eyebrow">Independent guides</div>
     <h1>Platform-specific help</h1>
-    <p class="lead">ClearReport is not affiliated with these platforms. Use official tools to report and secure accounts.</p>
+    <p class="lead">Use the platform’s own reporting tools for action on an account. ClearReport is independent.</p><div class="deskLinks"><a href="#centre">Download platform guides →</a></div>
     <div class="card"><h3>Roblox</h3><p style="font-size:13px;color:var(--text-muted)">Use in-experience and website Report tools. Review Privacy settings and Account Settings → Security (2FA). Official help: <a href="https://en.help.roblox.com/" target="_blank" rel="noopener">en.help.roblox.com</a></p></div>
     <div class="card"><h3>Discord</h3><p style="font-size:13px;color:var(--text-muted)">Right-click messages/users to Report. Enable 2FA in User Settings → My Account. Privacy &amp; Safety controls who can DM you. Help: <a href="https://support.discord.com/" target="_blank" rel="noopener">support.discord.com</a></p></div>
     <div class="card"><h3>VRChat</h3><p style="font-size:13px;color:var(--text-muted)">Use the Safety and Reporting features in-client. Review trust and moderation settings. Help: <a href="https://docs.vrchat.com/" target="_blank" rel="noopener">docs.vrchat.com</a></p></div>
@@ -2634,8 +2687,8 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="grid-2">
         <div class="field"><label for="fb_type">Type</label>
-          <select id="fb_type" name="feedback_type">
-            <option>Broken button</option><option>Broken link</option><option>Translation problem</option><option>Accessibility problem</option><option>Visual bug</option><option>Suggest improvement</option><option>Request new language</option><option>Request new category</option><option>Suspicious website behavior</option><option>Other</option>
+          <select id="fb_type" name="feedback_type"><option>Website feedback</option>
+            <option>Correction request</option><option>Broken button</option><option>Broken link</option><option>Translation problem</option><option>Accessibility problem</option><option>Visual bug</option><option>Suggest improvement</option><option>Request new language</option><option>Request new category</option><option>Suspicious website behavior</option><option>Other</option>
           </select>
         </div>
         <div class="field"><label for="fb_email">Email <span class="optional">(optional)</span></label><input id="fb_email" name="email" type="email"></div>
@@ -2683,7 +2736,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   </section>
 
   <!-- ABOUT -->
-  <section id="page-about" class="page">
+  <section id="page-about" class="page"><a href="#trust">Transparency centre →</a>
     <a href="#people" data-nav="people">Meet our team →</a><div class="eyebrow" data-i18n="about.eyebrow">About</div>
     <h1 data-i18n="about.title">About ClearReport</h1>
     <p class="lead" data-i18n="about.lead">ClearReport is an independent online safety reporting service operated by Rayward.</p>
@@ -2812,7 +2865,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         · <a href="mailto:contact@rayward.app">contact@rayward.app</a>
       </div>
     </div>
-    <div class="footer-links">
+    <div class="footer-links"><a href="#centre">Safety Intelligence Centre</a><a href="#trust">Transparency</a><a href="#follow">Update a report</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#privacy" data-nav="privacy">Privacy</a>
       <a href="#feedback" data-nav="feedback">Feedback</a>
@@ -3221,6 +3274,7 @@ function applyTranslations() {
   document.documentElement.lang = currentLang;
   document.documentElement.dir = (langObj && langObj.rtl) ? 'rtl' : 'ltr';
 
+  desk.home();
   updateStepProgress();
   updateContactHint();
   renderReview();
@@ -3285,6 +3339,102 @@ function articleContent(root,p){
   }
  }
 }
+const publicRoutes={centre:'Safety Intelligence Centre',check:'Check a situation',follow:'Update a report',ask:'Ask anonymously',trust:'Transparency centre',research:'Research',people:'Our team',platforms:'Platform help',support:'Support a friend',safetyplan:'Safety plan',resources:'Reporting directory',updates:'Service updates',wizard:'Quick guidance',tools:'Reporting tools',learn:'Learn',evidence:'Evidence guide',about:'About',team:'Work with us',feedback:'Website feedback',help:'Common advice',report:'Submit a report',talk:'Request support',how:'How it works'};
+const mainActions={report:['Submit a Report','Tell us what happened to you or someone else.'],help:['Common Advice','Find practical guidance for online safety concerns.'],talk:['Request Support','Send a request for personal guidance.'],resources:['Reporting directory','Find a hotline or service by topic or country.']};
+const layoutDefaults={heading:'',intro:'',notice:'This page is under maintenance. Please try again later.',links:['centre','check','follow','ask','trust'],locks:[]};
+const publicFeeds={months:'Monthly transparency reports',figures:'Online safety statistics',partners:'Partnerships',plans:'Public roadmap'};
+function readLayout(raw){
+ const x=raw?.layout||{},v=structuredClone(layoutDefaults);
+ for(const id of Object.keys(mainActions))for(const k of [id+'Label',id+'Text'])v[k]=typeof x[k]==='string'?x[k].trim():'';
+ for(const k of ['heading','intro','notice'])if(typeof x[k]==='string')v[k]=x[k].trim();
+ for(const k of ['links','locks'])if(Array.isArray(x[k]))v[k]=[...new Set(x[k].filter(id=>Object.hasOwn(publicRoutes,id)))];
+ return v
+}
+const desk=(()=>{
+ const $=id=>document.getElementById(id);
+ const node=(p,t,v,c='')=>{let n=document.createElement(t);n.className=c;n.textContent=v;p.append(n);return n};
+ let settings=readLayout(),records=[],last='';
+ function output(name,text){
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ const guides=[
+ ['When someone asks for secrecy','If a person insists you hide your conversations or offers gifts in exchange for pictures, you can stop replying. Talk to a trusted person. If a child is involved, involve a trusted adult. A single sign does not prove grooming.'],
+ ['Fake support and giveaway scams','Open the platform yourself and check the request there. Never send a password, login code or session link. If you shared one, change the password from a trusted device, review sessions and enable two-factor authentication.'],
+ ['Document repeated contact','Note the account ID, dates, platform and message links. Keep relevant context private. Never download or forward sexual images of minors. Report the original content to the platform.'],
+ ['Helping a friend','Ask how they feel and listen. Try “Would you like me to sit with you while you report this?” Avoid confronting the other person. In immediate danger, contact local emergency services.']
+ ].map(([title,message])=>({title,message,kind:'Guides'}));
+ for(const card of document.querySelectorAll('#page-platforms .card'))guides.push({kind:'Platforms',title:card.querySelector('h3').textContent,message:card.querySelector('p').textContent,source:card.querySelector('a')?.href});
+ function display(host,r){
+  const row=node(host,'article','','deskRow');node(row,'small',[r.kind,r.category,r.date].filter(Boolean).join(' · '));node(row,'h3',r.title);node(row,'p',r.message);
+  if(r.href)node(row,'a','Read article →').href=r.href;
+  if(typeof r.source==='string'&&safeCitation(r.source)){const a=node(row,'a','Open source ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer'}
+  else if(r.source)node(row,'small',r.source);
+  if(['Guides','Platforms'].includes(r.kind))node(row,'button','Download guide','btn btn-ghost').onclick=()=>output('ClearReport-'+r.title.replace(/[^a-z0-9]+/gi,'-')+'.txt',[r.title,r.message,r.source].filter(Boolean).join('\n\n'))
+ }
+ function search(){
+  const q=$('deskTerm').value.trim().toLowerCase(),k=$('deskType').value,host=$('deskResults');host.replaceChildren();
+  const matches=records.filter(r=>(!k||r.kind===k)&&[r.title,r.message,r.category,r.kind,r.body].join(' ').toLowerCase().includes(q));
+  $('deskCount').textContent=matches.length?matches.length+' result'+(matches.length===1?'':'s'):'No matches. Try another topic or clear your search.';
+  matches.forEach(r=>display(host,r))
+ }
+ $('deskTerm').oninput=$('deskType').onchange=search;
+ const signals=[
+ ['Someone may be in immediate danger','Contact local emergency services now. Don’t wait for a website response.'],
+ ['They ask me to hide our chats or avoid friends','Talk to a trusted person outside the chat. If a child is involved, tell a trusted adult.'],
+ ['They keep contacting me after I said stop','If safe, note dates and account IDs. Block or mute the account and report the messages.'],
+ ['They threaten to share private pictures','Don’t pay or send more images. Ask someone you trust for help and report the account. Never save or forward sexual images of minors.'],
+ ['They want my password, money or login code','Stop replying. Check the request through the official app. Secure any affected account.'],
+ ['They pressure me to meet','You can cancel. Tell someone you trust and avoid meeting anyone who threatens or pressures you.']
+ ];
+ const checks=signals.map(([label])=>{const box=node($('signals'),'label',label,'signal'),c=document.createElement('input');c.type='checkbox';box.prepend(c);c.onchange=assess;return c});
+ function assess(){const result=$('nextSteps');result.replaceChildren();checks.forEach((c,i)=>{if(c.checked)node(result,'p',signals[i][1])});if(!result.childElementCount)node(result,'p','Select a concern for suggestions. You can ask for support even if none fit.') }
+ $('clearSignals').onclick=()=>{checks.forEach(c=>c.checked=false);assess()};assess();
+ function locked(id){return settings.locks.includes(({article:'research',profile:'people'})[id]||id)}
+ function home(){
+  const heading=document.querySelector('#page-home h1'),intro=document.querySelector('#page-home .lead');
+  heading.textContent=settings.heading||t('home.title');intro.textContent=settings.intro||t('home.lead');
+  for(const [id,defaults] of Object.entries(mainActions)){
+   const a=document.querySelector('.simple-home-options [data-nav="'+id+'"]');
+   a.querySelector('strong').firstChild.textContent=(settings[id+'Label']||defaults[0])+' ';
+   a.lastElementChild.textContent=settings[id+'Text']||defaults[1]
+  }
+  const bar=$('homeShortcuts');bar.replaceChildren();
+  for(const id of settings.links)if(!locked(id))node(bar,'a',publicRoutes[id]).href='#'+id;
+  bar.hidden=!bar.childElementCount
+ }
+ function update(raw={},posts=[]){
+  const sig=JSON.stringify([raw,posts.map(p=>p.id)]);if(sig===last)return;last=sig;
+  settings=readLayout(raw);home();$('pageNotice').textContent=settings.notice||layoutDefaults.notice;
+  const active=document.querySelector('.page.active')?.id.slice(5);
+  if(active==='paused'||locked(active))showPage(location.hash.slice(1)||'home');
+  const feed=k=>Array.isArray(raw[k])?raw[k].filter(r=>r&&typeof r.title==='string'&&typeof r.message==='string').slice(0,100):[];
+  records=[...feed('safetyAlerts').map(r=>({...r,href:null,kind:'Safety alerts'})),...feed('scamWarnings').map(r=>({...r,href:null,kind:'Scams'}))].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!locked('research'))for(const p of posts)records.push({title:p.title,category:p.topic,message:p.summary,body:p.body,kind:'Research',date:p.date,href:'#article/'+p.id});
+  records.push(...guides.filter(r=>r.kind!=='Platforms'||!locked('platforms')));search();
+  for(const k of Object.keys(publicFeeds)){
+   const box=$(k);box.replaceChildren();for(const r of feed(k))display(box,{...r,href:null,kind:''});
+   if(!box.childElementCount)node(box,'p',k==='partners'?'No partnerships listed.':k==='plans'?'No upcoming changes announced.':'Nothing published yet.')
+  }
+ }
+ $('followForm').onsubmit=e=>{
+  e.preventDefault();const input=$('prior_ref_input'),v=$('followRef').value.trim();
+  if(input.value&&input.value!==v&&!confirm('Replace the earlier reference in this draft?'))return;
+  goStep(1);const type=$('report_type_select');type.value='Additional information';type.dispatchEvent(new Event('change'));
+  input.value=v;$('moreIncident').open=true;navigateTo('report')
+ };
+ $('receiptSave').onclick=()=>output('ClearReport-receipt.txt','ClearReport submission receipt\n'+$('successRef').textContent+'\n'+$('receiptSave').dataset.sent+'\nFormspree accepted the submission. This reference cannot retrieve a case.');
+ $('receiptUpdate').onclick=()=>{$('followRef').value=$('successRef').textContent;navigateTo('follow')};
+ function correct(){navigateTo('feedback');$('fbStatus').textContent='';$('fb_type').value='Correction request';$('fb_msg').focus()}
+ $('fixPage').onclick=correct;
+ let escAt=-Infinity;
+ $('crQuickExit').title='Press Escape twice to leave. History and drafts remain.';
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.repeat||$('crOwnerPanel').open||$('crQuickExit').classList.contains('cr-control-hidden'))return;
+  let now=performance.now();if(now-escAt<1000)$('crQuickExit').click();escAt=now
+ });
+ update();return {update,home,locked,correct}
+})();
+
 const journal=(()=>{
  const get=id=>document.getElementById(id),q=get('pubQuery'),topic=get('pubTopic'),list=get('pubList'),detail=get('pubArticle');
  let rows=[],authors=[],active='',sig='',ready=false;
@@ -3308,7 +3458,8 @@ const journal=(()=>{
   let meta=paperNode(detail,'div',p.date+' · ','paperMeta');
   if(person(p))paperNode(meta,'a',byline(p)).href='#profile/'+p.author;
   else paperNode(meta,'span',byline(p));
-  paperNode(detail,'p',p.summary,'deck');articleContent(detail,p)
+  paperNode(detail,'p',p.summary,'deck');articleContent(detail,p);
+  paperNode(detail,'button','Request a correction','btn btn-ghost').onclick=()=>{desk.correct();if(!document.getElementById('fb_msg').value)document.getElementById('fb_msg').value=p.title+' ('+p.id+')\n'}
  }
  function profile(id,story){
   let section=paperNode(story,'section','','paperLinks');paperNode(section,'h2','Publications');
@@ -3328,7 +3479,7 @@ const journal=(()=>{
  function failed(){if(!ready){get('pubCount').textContent='Publications could not load. Check your connection.';if(active)detail.textContent='Article could not load. Check your connection.'}}
  q.oninput=render;topic.onchange=render;render();
  if(location.protocol==='file:')failed();
- return {open,update,profile,failed}
+ return {open,update,profile,failed,visible:()=>rows}
 })();
 const teamDirectory=(()=>{
  const relationship=p=>['Independent','Affiliated','Partnered','Affiliated/Partnered'].includes(p.relationship)?p.relationship:'';
@@ -3383,12 +3534,13 @@ const teamDirectory=(()=>{
  return {update,profile}
 })();
 
-const VALID_PAGES = ['home','people','research', 'report', 'support', 'team', 'help', 'wizard', 'safetyplan', 'evidence', 'platforms', 'resources', 'learn', 'talk', 'feedback', 'how', 'privacy', 'about', 'staff', 'tools', 'updates'];
+const VALID_PAGES = ['centre','check','follow','ask','trust','home','people','research', 'report', 'support', 'team', 'help', 'wizard', 'safetyplan', 'evidence', 'platforms', 'resources', 'learn', 'talk', 'feedback', 'how', 'privacy', 'about', 'staff', 'tools', 'updates'];
 
 function showPage(id, opts) {
   if(/^article\/[a-z0-9-]{1,48}$/.test(id)){journal.open(id.slice(8));id="article"}
   else if(/^profile\/[a-zA-Z0-9_-]{1,32}$/.test(id)){teamDirectory.profile(id.slice(8));id='profile'}
   else if (!id || !VALID_PAGES.includes(id)) id = 'home';
+  if(desk.locked(id))id='paused';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const page = document.getElementById('page-' + id);
   if (page) page.classList.add('active');
@@ -3542,7 +3694,7 @@ function goStep(n) {
   document.querySelectorAll('.cr-step-error').forEach(el => el.remove());
   currentStep = n;
   updateStepProgress();
-  if (n === 7) { renderReview(); runQualityCheck(); }
+  if (n === 7) { document.getElementById('successPanel').style.display='none';renderReview(); runQualityCheck(); }
   const heading = document.querySelector('.step-panel.active h2');
   if(heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
   window.scrollTo({top:0,behavior:motionBehavior()});
@@ -4220,10 +4372,10 @@ form.addEventListener('submit', async e => {
       document.querySelectorAll('#concernChecks input, #observationChecks input, #safetyChecks input, #helpChecks input').forEach(c => c.checked = false);
       renderCards();
       renderTimeline();
-      localStorage.removeItem(DRAFT_KEY);
+      try{localStorage.removeItem(DRAFT_KEY)}catch{}
       statusText.textContent = t('step7.success');
       statusText.className = 'success';
-      document.getElementById('successRef').textContent = clientRef;
+      document.getElementById('receiptSave').dataset.sent=new Date().toISOString();document.getElementById('successRef').textContent = clientRef;
       document.getElementById('successPanel').style.display = 'block';
       currentStep = 1;
       updateStepProgress();
@@ -4605,13 +4757,14 @@ function wireAjaxForm(formId, statusId, btnId) {
       });
       if (res.ok) {
         form.reset();
-        if (status) { status.textContent = 'Received. Thank you — this does not guarantee an immediate reply.'; status.style.color = 'var(--success)'; status.classList.remove('cr-status-error'); status.classList.add('cr-status-success'); }
+        if (status) { status.textContent = formId==='askForm'?'Question received. Thank you.':'Received. Thank you — this does not guarantee an immediate reply.'; status.style.color = 'var(--success)'; status.classList.remove('cr-status-error'); status.classList.add('cr-status-success'); }
       } else if (status) { status.textContent = 'Submission failed. Please try again.'; status.style.color = 'var(--danger)'; status.classList.remove('cr-status-success'); status.classList.add('cr-status-error'); }
     } catch (_) {
       if (status) { status.textContent = 'Connection error. Try again later.'; status.style.color = 'var(--danger)'; status.classList.remove('cr-status-success'); status.classList.add('cr-status-error'); }
     } finally { if (btn) {btn.disabled = false; btn.removeAttribute('aria-busy');} }
   });
 }
+wireAjaxForm('askForm','askStatus','askSend');
 wireAjaxForm('talkForm', 'talkStatus', 'talkSubmit');
 wireAjaxForm('feedbackForm', 'fbStatus', 'fbSubmit');
 
@@ -5085,9 +5238,10 @@ renderEvidence();
     return config;
   }
   let config=defaults,last='',checked=false,inFlight=false;
-  const forms={reportForm:['pauseReports',null],talkForm:['pauseSupport','supportRequests'],teamForm:['pauseApplications','teamApplications'],feedbackForm:['pauseFeedback',null]};
+  const forms={askForm:['pauseFeedback',null],reportForm:['pauseReports',null],talkForm:['pauseSupport','supportRequests'],teamForm:['pauseApplications','teamApplications'],feedbackForm:['pauseFeedback',null]};
   function pauseReason(id){
     if(config.maintenance.lockSite)return config.maintenance.lockMessage;
+    if(desk.locked(({askForm:'ask',reportForm:'report',feedbackForm:'feedback',teamForm:'team',talkForm:'talk'})[id]))return 'This page is paused.';
     const rules=forms[id];if(!rules)return '';
     if(config.maintenance.enabled&&config.maintenance[rules[0]])return config.maintenance.message;
     if(rules[1]&&!config.features[rules[1]])return 'This form is temporarily unavailable.';
@@ -5224,8 +5378,8 @@ renderEvidence();
       const response=await fetch(url.href,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
       if(!response.ok)throw Error('Feed unavailable');
       const body=await response.text();if(body.length>256000)throw Error('Feed too large');
-      const raw=JSON.parse(body);config=normalize(raw);baseline=config.maintenance;checked=true;tick(true);const people=publicRoster(raw.people??seedPeople);
-      const refreshed=journal.update(raw.publications,people);
+      const raw=JSON.parse(body);config=normalize(raw);baseline=config.maintenance;checked=true;const people=publicRoster(raw.people??seedPeople);
+      tick(true);const visible=(Array.isArray(raw.publications)?raw.publications:[]).filter(p=>p&&(!p.publishAt||Date.parse(p.publishAt)<=Date.now()));const refreshed=journal.update(visible,people);desk.update(raw,journal.visible());
       teamDirectory.update(people);
       if(refreshed&&location.hash.startsWith('#profile/'))teamDirectory.profile(location.hash.slice(9));
     }catch(_){journal.failed()}finally{clearTimeout(timeout);inFlight=false;}
