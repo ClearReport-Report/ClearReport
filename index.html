@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html class="high-contrast" lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
 <meta name="description" content="ClearReport — Independent online safety reporting service operated by Rayward.">
-<title>ClearReport — Rayward</title>
+<title>ClearReport — Online Safety Reporting</title>
 <link rel="icon" href="https://rayward.app/favicon.ico">
 <style>
 :root {
@@ -869,9 +869,185 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
   .header-right {gap:4px;}
   .header-right .icon-btn {padding:6px 7px;min-width:32px;}
 }
+/* Public announcements follow the existing neutral theme. */
+#crAnnouncementBanner[hidden], #crAnnouncementPopup[hidden] {display:none!important;}
+#crAnnouncementBanner {
+  width:min(980px,calc(100% - 40px));
+  margin:16px auto 0;
+  display:grid;
+  gap:8px;
+}
+#crAnnouncementPopup {
+  position:fixed;
+  inset-block-start:74px;
+  inset-inline-end:18px;
+  z-index:38;
+  width:min(360px,calc(100% - 36px));
+  max-height:45vh;
+  overflow:auto;
+  display:grid;
+  gap:8px;
+  pointer-events:none;
+}
+.cr-announcement {
+  min-width:0;
+  padding:13px 15px;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-inline-start:3px solid var(--accent);
+  border-radius:5px;
+  overflow-wrap:anywhere;
+  pointer-events:auto;
+}
+.cr-announcement-warning {border-inline-start-color:#b08b53;}
+.cr-announcement-critical {border-inline-start-color:var(--danger);}
+.cr-announcement-top {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.cr-announcement-copy {min-width:0;}
+.cr-announcement-label {font-size:11px;color:var(--text-muted);}
+.cr-announcement-warning .cr-announcement-label {color:var(--text);}
+.cr-announcement-critical .cr-announcement-label {color:var(--danger);}
+.cr-announcement h2 {font-size:15px;margin:2px 0 0;letter-spacing:normal;color:var(--text);}
+.cr-announcement-message {font-size:13px;color:var(--text-muted);margin:7px 0 0;white-space:pre-wrap;}
+.cr-announcement-close {flex:none;min-height:36px;border:1px solid var(--border);border-radius:4px;padding:6px 9px;background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;cursor:pointer;}
+.cr-announcement-close:hover {border-color:var(--accent);}
+#crAnnouncementPopup .cr-announcement {box-shadow:0 6px 22px rgba(0,0,0,.2);}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduce-motion) .cr-announcement {animation:cr-enter .22s ease-out both;}
+}
+/* Smaller screens keep popups in the document flow to avoid covering forms. */
+@media(max-width:720px) {
+  #crAnnouncementBanner,#crAnnouncementPopup {width:calc(100% - 28px);margin:12px auto 0;}
+  #crAnnouncementPopup {position:static;max-height:none;overflow:visible;pointer-events:auto;}
+  #crAnnouncementPopup .cr-announcement {box-shadow:none;}
+}
+/* Public site controls */
+.cr-public-bar {width:min(980px,calc(100% - 40px));margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);}
+.cr-public-status {display:inline-flex;align-items:center;gap:7px;color:var(--text-muted);text-decoration:none;}
+.cr-public-status::before {content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#888;}
+.cr-public-status[data-state="operational"]::before {background:var(--success);}
+.cr-public-status[data-state="degraded"]::before,.cr-public-status[data-state="maintenance"]::before {background:var(--warning);}
+.cr-public-status[data-state="outage"]::before {background:var(--danger);}
+.cr-public-bar button {font-size:12px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:7px 10px;cursor:pointer;}
+.cr-public-bar button:hover {color:var(--text);border-color:var(--accent);}
+#crMaintenanceNotice {width:min(980px,calc(100% - 40px));margin:12px auto 0;}
+.cr-control-section {margin:24px 0;}
+.cr-control-section h2 {margin-bottom:10px;}
+.cr-control-entry {border-bottom:1px solid var(--border-soft);padding:12px 0;}
+.cr-control-entry:last-child {border-bottom:0;}
+.cr-control-entry h3 {font-size:14px;margin:0 0 5px;}
+.cr-control-entry p {font-size:13px;color:var(--text-muted);margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.cr-control-entry small {color:var(--text-dim);}
+.cr-control-state {font-weight:600;color:var(--text);font-size:14px;}
+.cr-control-filter {margin:12px 0;}
+.cr-control-hidden,[hidden].cr-control-only {display:none!important;}
+html.cr-radio-disabled #crRadio,html.cr-radio-disabled #crRadioReopen {display:none!important;}
+.cr-feature-disabled > :not(.cr-feature-message) {display:none!important;}
+.cr-feature-message {padding:16px;border:1px solid var(--border);border-radius:5px;}
+.cr-submit-paused[aria-disabled=true] {opacity:.55;}
+.cr-template {border:1px solid var(--border);background:var(--surface-2);border-radius:5px;margin:10px 0;padding:12px;}
+.cr-template summary {font-weight:600;font-size:13px;cursor:pointer;}
+.cr-template select {margin-top:10px;}
+.cr-template p {font-size:13px;margin:8px 0 0;color:var(--text-muted);white-space:pre-line;}
+@media(max-width:600px){.cr-public-bar,#crMaintenanceNotice {width:calc(100% - 28px);}}
+
+#themeToggle,#a11yContrast,[hidden]#crLockScreen{display:none!important}
+html.high-contrast{--border-soft:#525252!important;--accent-border:#a797c7!important;--accent:#d9ceff!important;--accent-hover:#fff!important;--text-dim:#ccc!important;--success:#a7e6be!important;--danger:#ffacb1!important}
+html.high-contrast :focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.high-contrast .btn-secondary,html.high-contrast .btn-ghost{color:#fff}
+html.high-contrast .choice-card.selected,html.high-contrast .severity-opt.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#272233}
+html.high-contrast .nav-desktop a.active{box-shadow:inset 0 -2px #fff}
+#page-home .home-hero{margin-top:0}
+#page-home .simple-home-option{padding-block:17px}
+#page-home .simple-home-option:hover{background:#242424}
+#page-home .simple-home-option.primary{border-inline-start-color:#d9ceff}
+#page-home .simple-home-option strong span{color:#fff}
+#page-home .home-more h2{color:#fff;font-size:16px}
+#page-home .simple-home-links{font-size:14px}
+#page-resources{max-width:780px;margin:auto}
+#resourceList .card{padding:16px 18px}
+#resourceList a{text-decoration:underline;text-underline-offset:3px}
+#crLockScreen{width:min(590px,90%);margin:14vh auto;padding:24px;border-block:1px solid var(--border)}
+#crLockScreen p{overflow-wrap:anywhere;white-space:pre-line}
+#crControlsLink{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:none;width:44px;height:44px;border:1px solid #87878e;border-radius:50%;background:#101012;color:white;align-items:center;justify-content:center;z-index:29}
+#crControlsLink:hover,#crControlsLink:focus-visible{color:#dfceff;border-color:currentColor;outline:2px solid currentColor}
+html.locked #crControlsLink,body:has(#page-home.active) #crControlsLink{display:flex}
+html.locked body>:not(#crLockScreen):not(#crControlsLink):not(#crOwnerPanel){display:none!important}
+#crFullReview{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;max-height:55vh;overflow:auto;padding:14px}
+.cr-edit{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#crReportCount{font-variant-numeric:tabular-nums}
+#crDraftFeedback{font-size:14px;color:var(--success)}
+#crDraftFeedback:empty{display:none}
+#crReportExtras{margin-block:10px}
+#crReportExtras .field{margin-block:10px}
+@media(max-width:600px){#crLockScreen{padding:16px 0}.cr-edit button{flex:1 1 40%}}
 </style>
-</head>
+<style>.crPeople{max-width:850px;margin:auto;color:#fafafa}
+.crPeople h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.045em;margin:8px 0}
+.crPeople .eyebrow,.crPeople .peopleBack,.crPeople .goProfile{color:#d8c6ff}
+.crFilters{display:flex;flex-wrap:wrap;gap:12px}
+.crFilters label{flex:1 1 165px;min-width:0;color:#ddd}
+.crFilters label:first-child{flex-grow:1.55}
+.crFilters :is(input,select){margin-top:7px;min-height:44px;background:#101012;border:1px solid #67676b;color:white;font-size:1rem}
+#peopleCount,.personID{font:13px monospace;color:#ccc;margin:20px 0 12px}
+.personBox{display:block;color:white;background:#101012;border:1px solid #55555b;border-radius:12px;overflow:hidden;margin:16px 0 24px;overflow-wrap:anywhere}
+a.personBox:hover,a.personBox:focus-visible{color:white;border-color:#dbc4ff;text-decoration:none;outline:1px solid #dbc4ff}
+.personCover{height:102px;background:#201c2b url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iMTkwIiB2aWV3Qm94PSIwIDAgOTIwIDE5MCI+PHJlY3Qgd2lkdGg9IjkyMCIgaGVpZ2h0PSIxOTAiIGZpbGw9IiMxOTE2MjEiLz48ZyBzdHJva2U9IiNjM2E2ZmYiIHN0cm9rZS13aWR0aD0iLjg1IiBmaWxsPSJub25lIj48cGF0aCBvcGFjaXR5PSIwLjMxIiBkPSJNLTIwIDAgQyAyMzUgMzUwIDMxNSAtMjAwIDUzNCA3MCBTIDc0MCAtMTYwIDk0NSA1NiIvPjxwYXRoIG9wYWNpdHk9IjAuMzE5IiBkPSJNLTIwIDYgQyAyMzUgMzQ0IDMxNSAtMTg4IDUzNCA3NSBTIDc0MCAtMTQ5IDk0NSA2MSIvPjxwYXRoIG9wYWNpdHk9IjAuMzI4IiBkPSJNLTIwIDEyIEMgMjM1IDMzOCAzMTUgLTE3NiA1MzQgODAgUyA3NDAgLTEzOCA5NDUgNjYiLz48cGF0aCBvcGFjaXR5PSIwLjMzNjk5OTk5OTk5OTk5OTk3IiBkPSJNLTIwIDE4IEMgMjM1IDMzMiAzMTUgLTE2NCA1MzQgODUgUyA3NDAgLTEyNyA5NDUgNzEiLz48cGF0aCBvcGFjaXR5PSIwLjM0NiIgZD0iTS0yMCAyNCBDIDIzNSAzMjYgMzE1IC0xNTIgNTM0IDkwIFMgNzQwIC0xMTYgOTQ1IDc2Ii8+PHBhdGggb3BhY2l0eT0iMC4zNTUiIGQ9Ik0tMjAgMzAgQyAyMzUgMzIwIDMxNSAtMTQwIDUzNCA5NSBTIDc0MCAtMTA1IDk0NSA4MSIvPjxwYXRoIG9wYWNpdHk9IjAuMzY0IiBkPSJNLTIwIDM2IEMgMjM1IDMxNCAzMTUgLTEyOCA1MzQgMTAwIFMgNzQwIC05NCA5NDUgODYiLz48cGF0aCBvcGFjaXR5PSIwLjM3MyIgZD0iTS0yMCA0MiBDIDIzNSAzMDggMzE1IC0xMTYgNTM0IDEwNSBTIDc0MCAtODMgOTQ1IDkxIi8+PHBhdGggb3BhY2l0eT0iMC4zODIiIGQ9Ik0tMjAgNDggQyAyMzUgMzAyIDMxNSAtMTA0IDUzNCAxMTAgUyA3NDAgLTcyIDk0NSA5NiIvPjxwYXRoIG9wYWNpdHk9IjAuMzkxIiBkPSJNLTIwIDU0IEMgMjM1IDI5NiAzMTUgLTkyIDUzNCAxMTUgUyA3NDAgLTYxIDk0NSAxMDEiLz48cGF0aCBvcGFjaXR5PSIwLjQiIGQ9Ik0tMjAgNjAgQyAyMzUgMjkwIDMxNSAtODAgNTM0IDEyMCBTIDc0MCAtNTAgOTQ1IDEwNiIvPjxwYXRoIG9wYWNpdHk9IjAuNDA5IiBkPSJNLTIwIDY2IEMgMjM1IDI4NCAzMTUgLTY4IDUzNCAxMjUgUyA3NDAgLTM5IDk0NSAxMTEiLz48cGF0aCBvcGFjaXR5PSIwLjQxOCIgZD0iTS0yMCA3MiBDIDIzNSAyNzggMzE1IC01NiA1MzQgMTMwIFMgNzQwIC0yOCA5NDUgMTE2Ii8+PHBhdGggb3BhY2l0eT0iMC40MjciIGQ9Ik0tMjAgNzggQyAyMzUgMjcyIDMxNSAtNDQgNTM0IDEzNSBTIDc0MCAtMTcgOTQ1IDEyMSIvPjxwYXRoIG9wYWNpdHk9IjAuNDM2IiBkPSJNLTIwIDg0IEMgMjM1IDI2NiAzMTUgLTMyIDUzNCAxNDAgUyA3NDAgLTYgOTQ1IDEyNiIvPjxwYXRoIG9wYWNpdHk9IjAuNDQ0OTk5OTk5OTk5OTk5OTUiIGQ9Ik0tMjAgOTAgQyAyMzUgMjYwIDMxNSAtMjAgNTM0IDE0NSBTIDc0MCA1IDk0NSAxMzEiLz48cGF0aCBvcGFjaXR5PSIwLjQ1Mzk5OTk5OTk5OTk5OTk2IiBkPSJNLTIwIDk2IEMgMjM1IDI1NCAzMTUgLTggNTM0IDE1MCBTIDc0MCAxNiA5NDUgMTM2Ii8+PHBhdGggb3BhY2l0eT0iMC40NjI5OTk5OTk5OTk5OTk5NyIgZD0iTS0yMCAxMDIgQyAyMzUgMjQ4IDMxNSA0IDUzNCAxNTUgUyA3NDAgMjcgOTQ1IDE0MSIvPjxwYXRoIG9wYWNpdHk9IjAuNDcyIiBkPSJNLTIwIDEwOCBDIDIzNSAyNDIgMzE1IDE2IDUzNCAxNjAgUyA3NDAgMzggOTQ1IDE0NiIvPjxwYXRoIG9wYWNpdHk9IjAuNDgxIiBkPSJNLTIwIDExNCBDIDIzNSAyMzYgMzE1IDI4IDUzNCAxNjUgUyA3NDAgNDkgOTQ1IDE1MSIvPjxwYXRoIG9wYWNpdHk9IjAuNDkiIGQ9Ik0tMjAgMTIwIEMgMjM1IDIzMCAzMTUgNDAgNTM0IDE3MCBTIDc0MCA2MCA5NDUgMTU2Ii8+PHBhdGggb3BhY2l0eT0iMC40OTkiIGQ9Ik0tMjAgMTI2IEMgMjM1IDIyNCAzMTUgNTIgNTM0IDE3NSBTIDc0MCA3MSA5NDUgMTYxIi8+PHBhdGggb3BhY2l0eT0iMC41MDgiIGQ9Ik0tMjAgMTMyIEMgMjM1IDIxOCAzMTUgNjQgNTM0IDE4MCBTIDc0MCA4MiA5NDUgMTY2Ii8+PHBhdGggb3BhY2l0eT0iMC41MTciIGQ9Ik0tMjAgMTM4IEMgMjM1IDIxMiAzMTUgNzYgNTM0IDE4NSBTIDc0MCA5MyA5NDUgMTcxIi8+PHBhdGggb3BhY2l0eT0iMC41MjYiIGQ9Ik0tMjAgMTQ0IEMgMjM1IDIwNiAzMTUgODggNTM0IDE5MCBTIDc0MCAxMDQgOTQ1IDE3NiIvPjxwYXRoIG9wYWNpdHk9IjAuNTM0OTk5OTk5OTk5OTk5OSIgZD0iTS0yMCAxNTAgQyAyMzUgMjAwIDMxNSAxMDAgNTM0IDE5NSBTIDc0MCAxMTUgOTQ1IDE4MSIvPjxwYXRoIG9wYWNpdHk9IjAuNTQ0IiBkPSJNLTIwIDE1NiBDIDIzNSAxOTQgMzE1IDExMiA1MzQgMjAwIFMgNzQwIDEyNiA5NDUgMTg2Ii8+PHBhdGggb3BhY2l0eT0iMC41NTI5OTk5OTk5OTk5OTk5IiBkPSJNLTIwIDE2MiBDIDIzNSAxODggMzE1IDEyNCA1MzQgMjA1IFMgNzQwIDEzNyA5NDUgMTkxIi8+PHBhdGggb3BhY2l0eT0iMC41NjIiIGQ9Ik0tMjAgMTY4IEMgMjM1IDE4MiAzMTUgMTM2IDUzNCAyMTAgUyA3NDAgMTQ4IDk0NSAxOTYiLz48cGF0aCBvcGFjaXR5PSIwLjU3MSIgZD0iTS0yMCAxNzQgQyAyMzUgMTc2IDMxNSAxNDggNTM0IDIxNSBTIDc0MCAxNTkgOTQ1IDIwMSIvPjxwYXRoIG9wYWNpdHk9IjAuNTgiIGQ9Ik0tMjAgMTgwIEMgMjM1IDE3MCAzMTUgMTYwIDUzNCAyMjAgUyA3NDAgMTcwIDk0NSAyMDYiLz48cGF0aCBvcGFjaXR5PSIwLjU4OSIgZD0iTS0yMCAxODYgQyAyMzUgMTY0IDMxNSAxNzIgNTM0IDIyNSBTIDc0MCAxODEgOTQ1IDIxMSIvPjxwYXRoIG9wYWNpdHk9IjAuNTk4IiBkPSJNLTIwIDE5MiBDIDIzNSAxNTggMzE1IDE4NCA1MzQgMjMwIFMgNzQwIDE5MiA5NDUgMjE2Ii8+PHBhdGggb3BhY2l0eT0iMC42MDciIGQ9Ik0tMjAgMTk4IEMgMjM1IDE1MiAzMTUgMTk2IDUzNCAyMzUgUyA3NDAgMjAzIDk0NSAyMjEiLz48cGF0aCBvcGFjaXR5PSIwLjYxNiIgZD0iTS0yMCAyMDQgQyAyMzUgMTQ2IDMxNSAyMDggNTM0IDI0MCBTIDc0MCAyMTQgOTQ1IDIyNiIvPjxwYXRoIG9wYWNpdHk9IjAuNjI1IiBkPSJNLTIwIDIxMCBDIDIzNSAxNDAgMzE1IDIyMCA1MzQgMjQ1IFMgNzQwIDIyNSA5NDUgMjMxIi8+PHBhdGggb3BhY2l0eT0iMC42MzM5OTk5OTk5OTk5OTk5IiBkPSJNLTIwIDIxNiBDIDIzNSAxMzQgMzE1IDIzMiA1MzQgMjUwIFMgNzQwIDIzNiA5NDUgMjM2Ii8+PHBhdGggb3BhY2l0eT0iMC42NDMiIGQ9Ik0tMjAgMjIyIEMgMjM1IDEyOCAzMTUgMjQ0IDUzNCAyNTUgUyA3NDAgMjQ3IDk0NSAyNDEiLz48cGF0aCBvcGFjaXR5PSIwLjY1MTk5OTk5OTk5OTk5OTkiIGQ9Ik0tMjAgMjI4IEMgMjM1IDEyMiAzMTUgMjU2IDUzNCAyNjAgUyA3NDAgMjU4IDk0NSAyNDYiLz48L2c+PC9zdmc+") center/cover}
+#peopleDetail .personCover{height:clamp(118px,20vw,174px)}
+.personCover img,.personAvatar img{width:100%;height:100%;object-fit:cover}
+.personInfo{padding:0 clamp(16px,4vw,32px) 25px}
+.personAvatar{display:grid;place-items:center;overflow:hidden;position:relative;width:84px;height:84px;margin:-42px 0 12px;background:#e1d4ff;border:5px solid #101012;border-radius:50%;font:600 36px Georgia;color:#251939}
+.personID{float:right;margin-top:55px;max-width:55%}
+.crPeople h2{color:white;font-size:1.6rem;letter-spacing:-.03em;margin:0 0 8px}
+.personTags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.personTags span{padding:4px 10px;border:1px solid #625773;color:#e5d8ff;border-radius:5px;font-size:.85rem}
+.crPeople .personInfo p,.personStory p,.personStory li{color:#dedee2;line-height:1.7;font-size:1rem;max-width:70ch;white-space:pre-line}
+.personStory section{padding:20px 0;border-top:1px solid #4d4d52}
+.personStory ul{padding-left:22px;margin-bottom:0}
+.personStory li{margin:0 0 12px;padding-left:4px}
+.personTags span.personLink{color:#dcf4e3;border-color:#637b69}.personStory li::marker{color:#d8c6ff}
+.goProfile{font-weight:600}
+</style><style>.journal{overflow-wrap:anywhere}
+#pubCount,.paperMeta{color:#ccc;font:13px/1.6 ui-monospace,monospace;margin:22px 0 12px}
+a.paperItem{display:block;color:white;text-decoration:none;padding:20px 2px;border-top:1px solid #535158;overflow-wrap:anywhere}
+a.paperItem:hover strong,a.paperItem:focus-visible strong,.journal a,.paperLinks a{color:#dfceff;text-decoration:underline;text-underline-offset:4px}
+.paperItem strong{display:block;font-size:1.35rem;letter-spacing:-.02em;margin:8px 0}
+.paperItem span:last-child{display:block;color:#ddd;line-height:1.6}
+#pubArticle{max-width:70ch;margin:36px auto 12px}
+#pubArticle h1{line-height:1.15}
+#pubArticle .deck{font-size:1.18rem;line-height:1.6;color:#eee;border-bottom:1px solid #555;padding-bottom:24px}
+#pubArticle p.paperText{white-space:pre-line;font-size:1.05rem;line-height:1.8;color:#eee}
+#pubArticle h2{margin-top:30px}
+#pubArticle li{margin:12px 0}
+</style><style>#crControlsLink{padding:0;cursor:pointer}
+html:has(#crOwnerPanel[open]){overflow:hidden}
+#crOwnerPanel{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(1040px,93vw);max-width:100%;height:100vh;height:100dvh;max-height:100dvh;background:#0b0b0c;color:#fafafa;border:0;border-left:1px solid #525256}
+#crOwnerPanel[open]{display:flex;flex-direction:column}
+#crOwnerPanel::backdrop{background:rgba(0,0,0,.7)}
+#crOwnerTop{display:flex;gap:12px;align-items:center;padding:12px 20px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid #454549}
+#crOwnerTop strong{margin-right:auto;letter-spacing:-.3px;font-size:16px}
+#crOwnerClose{border:1px solid #777;background:#171719;color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer}
+#crOwnerClose:hover{background:#38383d}
+#crOwnerState:not(:empty){padding:12px 20px;color:#e3d6ff}
+#crOwnerHost{min-height:0;flex:1}
+#crOwnerFrame{width:100%;height:100%;border:0;display:block}
+@media(max-width:680px){#crOwnerPanel{width:100%;border:0}}
+@media(prefers-reduced-motion:no-preference){html:not(.reduce-motion) #crOwnerPanel[open]{animation:crSlideIn .2s ease-out}}
+@keyframes crSlideIn{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
+</style></head>
 <body>
+<button id="crControlsLink" type="button" aria-label="Open site controls" title="Site controls" aria-haspopup="dialog" aria-controls="crOwnerPanel">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m5 0h9M3 12h11m5 0h2M3 18h3m5 0h10"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="8.5" cy="18" r="2.5"/></svg></button>
+<dialog id="crOwnerPanel" aria-labelledby="crOwnerTitle">
+<div id="crOwnerTop"><strong id="crOwnerTitle">ClearReport · Site controls</strong><button type="button" id="crOwnerClose" aria-label="Close site controls and sign out">Close ×</button></div>
+<div role="status" id="crOwnerState"></div><div id="crOwnerHost"></div></dialog>
+<section id="crLockScreen" hidden aria-labelledby="lockTitle">
+<strong>ClearReport</strong>
+<h1 id="lockTitle" tabindex="-1">Maintenance in progress</h1>
+<p id="crLockMessage"></p>
+<p>This page checks for updates automatically. Leave this tab open to keep any unsent work.</p>
+<a href="https://www.inhope.org/" rel="noreferrer">Find a reporting hotline</a>
+</section>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#home" data-nav="home">
@@ -889,6 +1065,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
       <div class="nav-item">
         <button type="button" class="nav-drop" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">⌄</span></button>
         <div class="nav-dropdown" role="menu">
+          <a href="#updates" data-nav="updates">Service updates</a>
           <a href="#resources" data-nav="resources">Support directory</a>
           <a href="#wizard" data-nav="wizard">Quick guidance</a>
           <a href="#support" data-nav="support">Help someone else</a>
@@ -898,7 +1075,9 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
           <a href="#platforms" data-nav="platforms">Platform help</a>
           <a href="#learn" data-nav="learn">Learn</a>
           <a href="#how" data-nav="how">How it works</a>
-          <a href="#team" data-nav="team">Work with us</a>
+          <a href="#people" data-nav="people">Our team</a>
+<a href="#research" data-nav="research">Research &amp; Publications</a>
+      <a href="#team" data-nav="team">Work with us</a>
           <a href="#feedback" data-nav="feedback">Website feedback</a>
           <a href="#about" data-nav="about">About</a>
           <a href="#privacy" data-nav="privacy">Privacy</a>
@@ -932,7 +1111,8 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
   <a href="#help" data-nav="help">Common Advice</a>
   <a href="#talk" data-nav="talk">Request Support</a>
   <details class="mobile-more"><summary>More</summary>
-    <a href="#resources" data-nav="resources">Support directory</a>
+    <a href="#updates" data-nav="updates">Service updates</a>
+          <a href="#resources" data-nav="resources">Support directory</a>
     <a href="#wizard" data-nav="wizard">Quick guidance</a>
     <a href="#support" data-nav="support">Help someone else</a>
     <a href="#safetyplan" data-nav="safetyplan">Safety checklist</a>
@@ -941,13 +1121,22 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     <a href="#platforms" data-nav="platforms">Platform help</a>
     <a href="#learn" data-nav="learn">Learn</a>
     <a href="#how" data-nav="how">How it works</a>
-    <a href="#team" data-nav="team">Work with us</a>
+    <a href="#people" data-nav="people">Our team</a>
+<a href="#research" data-nav="research">Research &amp; Publications</a>
+      <a href="#team" data-nav="team">Work with us</a>
     <a href="#feedback" data-nav="feedback">Website feedback</a>
     <a href="#about" data-nav="about">About</a>
     <a href="#privacy" data-nav="privacy">Privacy</a>
   </details>
 </nav>
 
+<div id="crAnnouncementBanner" aria-label="Announcements" aria-live="polite" hidden></div>
+<div id="crAnnouncementPopup" aria-label="Announcement popups" aria-live="polite" hidden></div>
+<div class="cr-public-bar">
+  <a id="crPublicStatus" class="cr-public-status" data-state="unknown" href="#updates" data-nav="updates">Status not published</a>
+  <button type="button" id="crQuickExit" title="Leave this website. This does not clear browsing history or saved drafts.">Quick exit</button>
+</div>
+<div id="crMaintenanceNotice" class="notice cr-control-only" role="status" hidden></div>
 <main class="layout">
   <!-- HOME -->
   <section id="page-home" class="page active">
@@ -968,6 +1157,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
           <strong>Request Support <span aria-hidden="true">→</span></strong>
           <span>Send a request for personal guidance.</span>
         </a>
+        <a class="simple-home-option" href="#resources" data-nav="resources"><strong>Reporting directory <span aria-hidden="true">→</span></strong><span>Find a hotline or service by topic or country.</span></a>
       </div>
       <aside class="home-more" aria-label="More options">
         <h2>Other ways to get help</h2>
@@ -975,7 +1165,8 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
         <a class="home-tool-link" href="#wizard" data-nav="wizard">Not sure what to do? <span aria-hidden="true">→</span></a>
         <a class="home-tool-link" href="#tools" data-nav="tools">Reporting tools <span aria-hidden="true">→</span></a>
         <a class="home-tool-link" href="#platforms" data-nav="platforms">Platform-specific help <span aria-hidden="true">→</span></a>
-        <a class="home-tool-link" href="#resources" data-nav="resources">Support directory <span aria-hidden="true">→</span></a>
+        <a class="home-tool-link" href="#updates" data-nav="updates">Service updates <span aria-hidden="true">→</span></a>
+        <a class="home-tool-link" href="#safetyplan" data-nav="safetyplan">Safety checklist <span aria-hidden="true">→</span></a>
       </aside>
       </div>
       <div class="simple-home-links">
@@ -993,7 +1184,9 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     <div class="step-label"><span id="stepProgressText" aria-live="polite">Step 1 of 5 · About you</span></div>
     <div class="steps" id="stepDots" role="progressbar" aria-label="Report progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"></div>
 
-    <form id="reportForm" action="https://formspree.io/f/xnpvvyed" method="POST" enctype="multipart/form-data" novalidate>
+    <div id="crPause-reportForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
+    <p role="status" id="crDraftFeedback"></p>
+<form id="reportForm" action="https://formspree.io/f/xnpvvyed" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" value="New ClearReport Safety Report">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <input type="hidden" name="report_identity" id="hiddenIdentity" value="identified">
@@ -1112,40 +1305,126 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
             <label for="category" data-i18n="step2.category">Type of concern <span class="required">*</span></label>
             <select id="category" name="incident_category" required>
               <option value="" data-i18n="step2.catPlaceholder">Select a category</option>
-              <option value="Harassment">Harassment</option>
-              <option value="Cyberbullying">Cyberbullying</option>
-              <option value="Threats">Threats</option>
-              <option value="Death threats">Death threats</option>
-              <option value="Stalking">Stalking</option>
-              <option value="Impersonation">Impersonation</option>
-              <option value="Doxxing">Doxxing / personal info leak</option>
-              <option value="Blackmail">Blackmail / extortion</option>
-              <option value="Exploitation">Exploitation</option>
-              <option value="Grooming concerns">Grooming concerns</option>
-              <option value="Sexual harassment">Sexual harassment</option>
-              <option value="Non-consensual intimate imagery">Non-consensual intimate imagery</option>
-              <option value="Child sexual abuse material concerns">CSAM / child exploitation concerns</option>
-              <option value="Scams">Scams / fraud</option>
-              <option value="Phishing">Phishing</option>
-              <option value="Unwanted contact">Unwanted contact</option>
-              <option value="Hate speech">Hate speech</option>
-              <option value="Discrimination">Discrimination</option>
-              <option value="Account takeover">Account takeover / hijacking</option>
-              <option value="Account abuse">Account abuse</option>
-              <option value="Spam or mass messaging">Spam / mass messaging</option>
-              <option value="Raid or coordinated harassment">Raid / coordinated harassment</option>
-              <option value="Self-harm content concerns">Self-harm content concerns</option>
-              <option value="Misinformation causing harm">Misinformation causing harm</option>
-              <option value="Other">Other</option>
-            </select>
+<optgroup label="Contact, harassment and threats">
+<option value="Harassment">Harassment</option>
+<option value="Cyberbullying">Cyberbullying</option>
+<option value="Unwanted contact">Unwanted contact</option>
+<option value="Threats">Threats</option>
+<option value="Death threats">Death threats</option>
+<option value="Stalking">Stalking</option>
+<option value="Blackmail">Blackmail / extortion</option>
+<option value="Repeated contact after blocking">Repeated contact after blocking</option>
+<option value="Pressure to meet offline">Pressure to meet offline</option>
+<option value="Coercive control">Coercive control</option>
+<option value="Threats of false emergency calls">Threats of false emergency calls</option>
+</optgroup>
+<optgroup label="Child safety and exploitation">
+<option value="Grooming concerns">Grooming concerns</option>
+<option value="Exploitation">Exploitation</option>
+<option value="Child sexual abuse material concerns">CSAM / child exploitation concerns</option>
+<option value="Pressure to keep secrets">Pressure to keep secrets</option>
+<option value="Gifts used to pressure a child">Gifts used to pressure a child</option>
+<option value="Attempts to isolate a child">Attempts to isolate a child</option>
+<option value="Unsafe adult contact with a child">Unsafe adult contact with a child</option>
+<option value="Suspected trafficking or recruitment">Suspected trafficking or recruitment</option>
+</optgroup>
+<optgroup label="Sexual harassment and image abuse">
+<option value="Sexual harassment">Sexual harassment</option>
+<option value="Requests for private images">Requests for private images</option>
+<option value="Non-consensual intimate imagery">Non-consensual intimate imagery</option>
+<option value="Sextortion">Sextortion</option>
+<option value="Unwanted sexual messages">Unwanted sexual messages</option>
+<option value="Threats to share intimate images">Threats to share intimate images</option>
+<option value="Sexual deepfakes">Sexual deepfakes</option>
+</optgroup>
+<optgroup label="Privacy and identity">
+<option value="Doxxing">Doxxing / personal info leak</option>
+<option value="Location sharing without consent">Location sharing without consent</option>
+<option value="Impersonation">Impersonation</option>
+<option value="Sharing private conversations">Sharing private conversations</option>
+<option value="Unauthorized recording">Unauthorized recording</option>
+<option value="Identity theft">Identity theft</option>
+<option value="Personal data exposure">Personal data exposure</option>
+<option value="Tracking without consent">Tracking without consent</option>
+</optgroup>
+<optgroup label="Scams and financial harm">
+<option value="Scams">Scams / fraud</option>
+<option value="Phishing">Phishing</option>
+<option value="Fake support or recovery service">Fake support or recovery service</option>
+<option value="Fake giveaways">Fake giveaways</option>
+<option value="Gaming trade scams">Gaming trade scams</option>
+<option value="Payment fraud">Payment fraud</option>
+<option value="Romance scams">Romance scams</option>
+<option value="Investment scams">Investment scams</option>
+<option value="Fake jobs or sponsorships">Fake jobs or sponsorships</option>
+<option value="Subscription traps">Subscription traps</option>
+</optgroup>
+<optgroup label="Account and device security">
+<option value="Account takeover">Account takeover / hijacking</option>
+<option value="Account abuse">Account abuse</option>
+<option value="Password or login code requests">Password or login code requests</option>
+<option value="Suspicious downloads or malware">Suspicious downloads or malware</option>
+<option value="Unauthorized account access">Unauthorized account access</option>
+<option value="Malicious links or QR codes">Malicious links or QR codes</option>
+<option value="Spyware concerns">Spyware concerns</option>
+</optgroup>
+<optgroup label="Communities, gaming and moderation">
+<option value="Spam or mass messaging">Spam / mass messaging</option>
+<option value="Raid or coordinated harassment">Raid / coordinated harassment</option>
+<option value="Coordinated reporting abuse">Coordinated reporting abuse</option>
+<option value="Moderator abuse">Moderator abuse</option>
+<option value="Unsafe group or server">Unsafe group or server</option>
+<option value="Harmful voice chat">Harmful voice chat</option>
+<option value="Virtual reality boundary violations">Virtual reality boundary violations</option>
+<option value="Gaming marketplace abuse">Gaming marketplace abuse</option>
+</optgroup>
+<optgroup label="Hate and targeted abuse">
+<option value="Hate speech">Hate speech</option>
+<option value="Discrimination">Discrimination</option>
+<option value="Targeted slurs">Targeted slurs</option>
+<option value="Violent extremist recruitment">Violent extremist recruitment</option>
+<option value="Incitement to violence">Incitement to violence</option>
+</optgroup>
+<optgroup label="Harmful content and wellbeing">
+<option value="Self-harm content concerns">Self-harm content concerns</option>
+<option value="Promotion of eating disorders">Promotion of eating disorders</option>
+<option value="Dangerous challenges">Dangerous challenges</option>
+<option value="Graphic violence">Graphic violence</option>
+<option value="Animal cruelty">Animal cruelty</option>
+<option value="Encouragement of substance misuse">Encouragement of substance misuse</option>
+</optgroup>
+<optgroup label="AI and misleading content">
+<option value="Manipulated images or deepfakes">Manipulated images or deepfakes</option>
+<option value="Misinformation causing harm">Misinformation causing harm</option>
+<option value="Voice cloning">Voice cloning</option>
+<option value="Harmful chatbot interaction">Harmful chatbot interaction</option>
+<option value="AI impersonation">AI impersonation</option>
+</optgroup>
+<optgroup label="Other concerns">
+<option value="Unsure how to categorize">Unsure how to categorize</option>
+<option value="Other">Other</option>
+</optgroup>
+</select>
           </div>
           <div class="field wide">
             <label for="description" data-i18n="step2.desc">Describe what happened <span class="required">*</span></label>
+            <details id="crReportTemplates" class="cr-template">
+              <summary>Report writing prompts (optional)</summary>
+              <label for="crReportTemplateChoice" class="sr-only">Choose a template</label>
+              <select id="crReportTemplateChoice"><option value="general">General</option><option value="harassment">Harassment or bullying</option><option value="grooming">Grooming concerns</option><option value="scam">Scams and phishing</option><option value="impersonation">Impersonation</option><option value="privacy">Privacy concerns</option></select>
+              <p id="crTemplatePrompts"></p>
+              <p class="hint">Use only relevant facts. Prompts never fill or submit your report automatically.</p>
+            </details>
             <textarea id="description" name="incident_description" required minlength="20" placeholder="Describe the behaviour, relevant dates, what was said or done, and how you know. Stick to facts."></textarea>
             <span class="hint" data-i18n="step2.descHint">At least 20 characters. Avoid assumptions and unnecessary personal information.</span>
           </div>
           <div class="field wide">
-            <label for="witnesses" data-i18n="step2.context">Witnesses or other context <span class="optional">(optional)</span></label>
+            <span class="hint" id="crReportCount"></span>
+<details class="simple-optional" id="crReportExtras"><summary>Pattern and previous action (optional)</summary><div class="optional-content">
+<label class="field">How often did this happen?<select name="incident_frequency" id="crFrequency"><option value="">Unsure</option><option>Once</option><option>Several times</option><option>Daily</option><option>Weekly</option></select></label>
+<label class="field">What steps have you already taken?<textarea name="prior_actions" id="crActions" maxlength="1600" placeholder="For example, muted an account or contacted a moderator"></textarea></label>
+<label class="field">Platform ticket reference<input name="platform_reference" maxlength="100" id="crTicket" placeholder="Reference only, no login codes"></label></div></details>
+<label for="witnesses" data-i18n="step2.context">Witnesses or other context <span class="optional">(optional)</span></label>
             <textarea id="witnesses" name="witnesses_context" style="min-height:80px" placeholder="Other witnesses, relevant context, or whether the behaviour is ongoing"></textarea>
           </div>
         </div>
@@ -1572,7 +1851,10 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
       <div class="step-panel" data-step="7">
         <h2 data-i18n="step7.title">Review and submit</h2>
         <p class="hint" style="margin-bottom:14px" data-i18n="step7.sub">Check the summary below. You can go back to edit any section.</p>
-        <div id="reviewSummary"></div>
+        <div class="cr-edit" aria-label="Edit report sections">
+<button class="btn btn-ghost" type="button" data-edit-step="1">Edit identity</button><button class="btn btn-ghost" type="button" data-edit-step="2">Edit incident</button><button class="btn btn-ghost" type="button" data-edit-step="3">Edit evidence</button><button class="btn btn-ghost" type="button" data-edit-step="6">Edit contact</button></div>
+<div id="reviewSummary"></div>
+<details class="simple-optional"><summary>Preview all entered fields and filenames</summary><pre id="crFullReview" tabindex="0"></pre></details>
         <details id="qualityChecker" class="simple-optional" style="margin:14px 0; display:none">
           <summary>Optional details you can add</summary><div class="optional-content">
           <p class="hint" style="margin-bottom:8px">Optional fields that are still empty. You can submit anyway, or mark items unknown.</p>
@@ -1772,7 +2054,21 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
   </section>
 
   <!-- WORK WITH CLEARREPORT / TEAM APPLICATION -->
-  <section id="page-team" class="page">
+  <section id="page-research" class="page crPeople journal">
+<div class="eyebrow">ClearReport</div><h1>Research &amp; Publications</h1>
+<p class="lead">Articles and research notes on online safety in games and communities.</p>
+<div class="crFilters"><label>Search articles<input type="search" id="pubQuery" placeholder="Title, author or keyword"></label><label>Topic<select id="pubTopic"></select></label></div>
+<p role="status" id="pubCount"></p><div id="pubList"></div>
+</section>
+<section id="page-article" class="page crPeople journal"><a class="peopleBack" href="#research" data-nav="research">← Research &amp; Publications</a><article id="pubArticle"></article></section>
+<section id="page-people" class="page crPeople">
+<div class="eyebrow">ClearReport</div><h1>Our team</h1>
+<p class="lead">Meet the people who build ClearReport and research online safety.</p>
+<div class="crFilters"><label>Search the team<input id="peopleQ" type="search" placeholder="Name, role, ID or organization"></label><label>Department<select id="peopleDept"></select></label><label>Role<select id="peopleRole"></select></label><label>Relationship<select id="peopleLink"><option value="">All relationships</option><option value="both">Affiliated/Partnered</option><option>Affiliated</option><option>Partnered</option><option>Independent</option></select></label></div>
+<p role="status" id="peopleCount"></p><button class="btn btn-ghost" type="button" id="resetPeople" hidden>Clear filters</button><div id="peopleList"></div>
+</section>
+<section id="page-profile" class="page crPeople"><a class="peopleBack" href="#people" data-nav="people">← Our team</a><div id="peopleDetail"></div></section>
+<section id="page-team" class="page">
     <div class="eyebrow">Collaborate</div>
     <h1>Work With ClearReport</h1>
     <p class="lead">People interested in helping improve ClearReport can submit an application for consideration. Roles are voluntary unless separately agreed in writing. Submitting an application does not guarantee acceptance, payment, employment, or an official position.</p>
@@ -1786,7 +2082,8 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     </div>
 
     <div id="teamFormWrap" style="display:none; margin-top:8px">
-      <form id="teamForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
+      <div id="crPause-teamForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
+    <form id="teamForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
         <input type="hidden" name="_subject" value="ClearReport Team Application">
         <input type="hidden" name="submission_type" value="team_application">
         <input type="hidden" name="form_version" value="ClearReport/1.2-team">
@@ -1833,17 +2130,128 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
             </div>
             <div class="field wide">
               <label for="team_position">Position of interest <span class="required">*</span></label>
-              <select id="team_position" name="position_interest" required>
+              <span class="hint">These are areas of interest. Selecting a role does not create a position or grant access.</span><select id="team_position" name="position_interest" required>
                 <option value="">Select…</option>
-                <option value="Report Reviewer">Report Reviewer</option>
-                <option value="Community Support">Community Support</option>
-                <option value="Website Developer">Website Developer</option>
-                <option value="UI/UX Designer">UI/UX Designer</option>
-                <option value="Translation and Localization">Translation and Localization</option>
-                <option value="Documentation Writer">Documentation Writer</option>
-                <option value="Safety Research">Safety Research</option>
-                <option value="Other">Other</option>
-              </select>
+<optgroup label="Research &amp; development">
+<option value="Independent Researcher">Independent Researcher</option>
+<option value="Researcher">Researcher</option>
+<option value="Safety Research">Safety Research</option>
+<option value="Online Safety Researcher">Online Safety Researcher</option>
+<option value="Research Assistant">Research Assistant</option>
+<option value="Research Coordinator">Research Coordinator</option>
+<option value="Data Analyst">Data Analyst</option>
+<option value="User Researcher">User Researcher</option>
+</optgroup>
+<optgroup label="Child safety &amp; safeguarding">
+<option value="Child Safety Researcher">Child Safety Researcher</option>
+<option value="Safeguarding Lead">Safeguarding Lead</option>
+<option value="Youth Safety Educator">Youth Safety Educator</option>
+<option value="Grooming Prevention Researcher">Grooming Prevention Researcher</option>
+<option value="Family Safety Advisor">Family Safety Advisor</option>
+<option value="Child Protection Specialist">Child Protection Specialist</option>
+</optgroup>
+<optgroup label="Trust &amp; safety">
+<option value="Trust and Safety Analyst">Trust and Safety Analyst</option>
+<option value="Safety Operations Lead">Safety Operations Lead</option>
+<option value="Platform Policy Specialist">Platform Policy Specialist</option>
+<option value="Risk Analyst">Risk Analyst</option>
+<option value="Escalation Coordinator">Escalation Coordinator</option>
+<option value="Abuse Prevention Specialist">Abuse Prevention Specialist</option>
+</optgroup>
+<optgroup label="Moderation &amp; community">
+<option value="Community Moderator">Community Moderator</option>
+<option value="Content Moderator">Content Moderator</option>
+<option value="Community Manager">Community Manager</option>
+<option value="Moderator Trainer">Moderator Trainer</option>
+<option value="Gaming Safety Specialist">Gaming Safety Specialist</option>
+<option value="Community Support">Community Support</option>
+<option value="Appeals Reviewer">Appeals Reviewer</option>
+</optgroup>
+<optgroup label="Reports &amp; evidence">
+<option value="Report Reviewer">Report Reviewer</option>
+<option value="Reviewer">Reviewer</option>
+<option value="Intake Coordinator">Intake Coordinator</option>
+<option value="Case Coordinator">Case Coordinator</option>
+<option value="Digital Evidence Analyst">Digital Evidence Analyst</option>
+<option value="Evidence Documentation Assistant">Evidence Documentation Assistant</option>
+<option value="Quality Reviewer">Quality Reviewer</option>
+</optgroup>
+<optgroup label="Support &amp; wellbeing">
+<option value="Support">Support</option>
+<option value="Support Volunteer">Support Volunteer</option>
+<option value="Peer Support Coordinator">Peer Support Coordinator</option>
+<option value="Victim Support Liaison">Victim Support Liaison</option>
+<option value="Digital Wellbeing Educator">Digital Wellbeing Educator</option>
+<option value="Resource Directory Maintainer">Resource Directory Maintainer</option>
+</optgroup>
+<optgroup label="Privacy &amp; security">
+<option value="Privacy Researcher">Privacy Researcher</option>
+<option value="Data Protection Coordinator">Data Protection Coordinator</option>
+<option value="Security Engineer">Security Engineer</option>
+<option value="Account Safety Specialist">Account Safety Specialist</option>
+<option value="Identity Protection Researcher">Identity Protection Researcher</option>
+<option value="Incident Response Coordinator">Incident Response Coordinator</option>
+</optgroup>
+<optgroup label="Fraud &amp; impersonation">
+<option value="Scam Researcher">Scam Researcher</option>
+<option value="Fraud Analyst">Fraud Analyst</option>
+<option value="Phishing Analyst">Phishing Analyst</option>
+<option value="Impersonation Researcher">Impersonation Researcher</option>
+<option value="Social Engineering Researcher">Social Engineering Researcher</option>
+</optgroup>
+<optgroup label="Emerging risks">
+<option value="AI Safety Researcher">AI Safety Researcher</option>
+<option value="Synthetic Media Analyst">Synthetic Media Analyst</option>
+<option value="Disinformation Researcher">Disinformation Researcher</option>
+<option value="Online Harassment Researcher">Online Harassment Researcher</option>
+<option value="Hate Speech Researcher">Hate Speech Researcher</option>
+<option value="Extremism Prevention Researcher">Extremism Prevention Researcher</option>
+</optgroup>
+<optgroup label="Education &amp; outreach">
+<option value="Safety Educator">Safety Educator</option>
+<option value="Workshop Facilitator">Workshop Facilitator</option>
+<option value="School Liaison">School Liaison</option>
+<option value="Parent Outreach Coordinator">Parent Outreach Coordinator</option>
+<option value="Training Coordinator">Training Coordinator</option>
+<option value="Digital Literacy Specialist">Digital Literacy Specialist</option>
+</optgroup>
+<optgroup label="Policy &amp; ethics">
+<option value="Policy Researcher">Policy Researcher</option>
+<option value="Ethics Reviewer">Ethics Reviewer</option>
+<option value="Transparency Analyst">Transparency Analyst</option>
+<option value="Accessibility Advocate">Accessibility Advocate</option>
+<option value="Community Guidelines Writer">Community Guidelines Writer</option>
+</optgroup>
+<optgroup label="Engineering &amp; design">
+<option value="Programmer">Programmer</option>
+<option value="Website Developer">Website Developer</option>
+<option value="Frontend Developer">Frontend Developer</option>
+<option value="Backend Developer">Backend Developer</option>
+<option value="UI/UX Designer">UI/UX Designer</option>
+<option value="Accessibility Tester">Accessibility Tester</option>
+<option value="Software Tester">Software Tester</option>
+<option value="Site Maintainer">Site Maintainer</option>
+</optgroup>
+<optgroup label="Communications &amp; language">
+<option value="Documentation Writer">Documentation Writer</option>
+<option value="Editor">Editor</option>
+<option value="Translation and Localization">Translation and Localization</option>
+<option value="Translator">Translator</option>
+<option value="Communications Coordinator">Communications Coordinator</option>
+<option value="Content Designer">Content Designer</option>
+</optgroup>
+<optgroup label="Operations &amp; partnerships">
+<option value="Volunteer Coordinator">Volunteer Coordinator</option>
+<option value="Project Manager">Project Manager</option>
+<option value="Partnership Coordinator">Partnership Coordinator</option>
+<option value="External Advisor">External Advisor</option>
+<option value="Community Liaison">Community Liaison</option>
+<option value="Partner Representative">Partner Representative</option>
+</optgroup>
+<optgroup label="Other">
+<option value="Other">Other</option>
+</optgroup>
+</select>
             </div>
           </div>
           <div class="step-actions">
@@ -1940,8 +2348,44 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     <details class="help-topic"><summary>Preserve evidence</summary><div class="help-body">See the <a href="#evidence" data-nav="evidence">Evidence Guide</a>. Prefer full-screen captures with timestamps, profile URLs, and usernames. Do not alter original files.</div></details>
   </section>
 
+  <section id="page-updates" class="page">
+    <h1>Service updates</h1>
+    <p class="lead">Public notices, website availability and safety information.</p>
+    <div class="card cr-control-section">
+      <h2>Service status</h2>
+      <p class="cr-control-state" id="crStatusText"></p>
+      <p id="crStatusMessage" class="hint"></p>
+      <p id="crStatusUpdated" class="hint"></p>
+      <p class="hint">Status is published manually; it is not an automatic uptime monitor.</p>
+      <h3 style="margin-top:16px">Support availability</h3>
+      <p class="cr-control-state" id="crSupportState"></p>
+      <p id="crSupportMessage" class="hint"></p>
+    </div>
+    <div class="card cr-control-section">
+      <h2>Notification center</h2>
+      <p class="hint">Current announcements, including any you dismissed.</p>
+      <div id="crNotificationList"><p class="hint">No active announcements.</p></div>
+    </div>
+    <div class="card cr-control-section">
+      <h2>Safety alerts</h2>
+      <div id="crAlertsList"></div>
+    </div>
+    <div class="card cr-control-section">
+      <h2>Scam warnings</h2>
+      <p class="hint">Published warnings and sources. This is not a complete list of all scams.</p>
+      <label for="crScamSearch">Search warnings</label>
+      <input id="crScamSearch" class="cr-control-filter" type="search" placeholder="Search a topic">
+      <div id="crScamsList"></div>
+    </div>
+    <div class="card cr-control-section">
+      <h2>Website changes</h2>
+      <div id="crUpdatesList"></div>
+    </div>
+  </section>
+
   <!-- REPORTING TOOLS -->
   <section id="page-tools" class="page">
+    <div id="crFeature-tools" class="cr-feature-message cr-control-only" hidden><h1>Temporarily unavailable</h1><p>This feature has been paused by the site operator.</p><a href="#home" data-nav="home">Return home</a></div>
     <h1>Reporting tools</h1>
     <p class="lead">Prepare information before submitting a report. These tools do not send anything to ClearReport.</p>
     <div class="tool-links">
@@ -2098,13 +2542,16 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
   <!-- RESOURCES -->
   <section id="page-resources" class="page">
     <div class="eyebrow">Directory</div>
-    <h1>Support resource directory</h1>
+    <h1>Reporting directory</h1>
     <p class="lead">External organisations. Verify numbers and sites before use. ClearReport does not operate these services.</p>
     <div class="field" style="max-width:320px;margin-bottom:14px">
-      <label for="resourceFilter">Filter</label>
+      <label for="resourceFilter">Search by service, country or topic</label>
       <input id="resourceFilter" placeholder="Search topic or country…">
     </div>
+    <p role="status" id="directoryCount"></p>
     <div id="resourceList">
+    <div class="card resource-item" data-tags="denmark danmark dk csam child exploitation images reportit"><h3>Red Barnet · Denmark</h3><p>Report suspected child sexual abuse material online.</p><a href="https://redbarnet.dk/anmelddet/" rel="noreferrer" target="_blank">AnmeldDet på dansk</a> · <a href="https://redbarnet.dk/reportit/" rel="noreferrer" target="_blank">Report in English</a></div>
+    <div class="card resource-item" data-tags="usa united states grooming cybertipline child safety"><h3>NCMEC CyberTipline · US</h3><p>Report suspected child sexual exploitation.</p><a href="https://report.cybertip.org/" rel="noreferrer" target="_blank">Open CyberTipline</a></div>
       <div class="card resource-item" data-tags="international child online safety"><h3>INHOPE</h3><p style="font-size:13px;color:var(--text-muted)">Network of hotlines against child sexual abuse material · <a href="https://www.inhope.org/" target="_blank" rel="noopener">inhope.org</a></p></div>
       <div class="card resource-item" data-tags="international online safety education"><h3>Internet Watch Foundation</h3><p style="font-size:13px;color:var(--text-muted)">UK-based reporting of online child sexual abuse content · <a href="https://www.iwf.org.uk/" target="_blank" rel="noopener">iwf.org.uk</a></p></div>
       <div class="card resource-item" data-tags="international cyberbullying mental"><h3>Childline (UK)</h3><p style="font-size:13px;color:var(--text-muted)">Support for under-19s in the UK · <a href="https://www.childline.org.uk/" target="_blank" rel="noopener">childline.org.uk</a></p></div>
@@ -2114,6 +2561,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
 
   <!-- LEARN / EDUCATION -->
   <section id="page-learn" class="page">
+    <div id="crFeature-learn" class="cr-feature-message cr-control-only" hidden><h1>Temporarily unavailable</h1><p>This feature has been paused by the site operator.</p><a href="#home" data-nav="home">Return home</a></div>
     <div class="eyebrow">Education</div>
     <h1>Educational center</h1>
     <p class="lead">Short guides and optional quizzes. No graphic content. No victim-blaming.</p>
@@ -2139,6 +2587,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     <h1>Request Support</h1>
     <p class="lead">Request personal guidance from ClearReport. <strong>Live two-way chat, worker assignment, and availability status require a secure backend that is not provided by Formspree alone.</strong> Submitting this form sends a request for consideration — it does not guarantee an instant reply or an assigned worker.</p>
     <div class="notice">Applying or requesting support does not grant anyone access to private reports. Workers must be separately authorised. ClearReport workers are not emergency responders.</div>
+    <div id="crPause-talkForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
     <form id="talkForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
       <input type="hidden" name="_subject" value="ClearReport Support Request">
       <input type="hidden" name="submission_type" value="support_request">
@@ -2179,6 +2628,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
     <div class="eyebrow">Site</div>
     <h1>Website support &amp; feedback</h1>
     <p class="lead">Report broken features or suggest improvements. This is not for safety incidents — use Submit a Report for those.</p>
+    <div id="crPause-feedbackForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
     <form id="feedbackForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
       <input type="hidden" name="_subject" value="ClearReport Website Feedback">
       <input type="hidden" name="submission_type" value="website_feedback">
@@ -2256,7 +2706,7 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
 
   <!-- ABOUT -->
   <section id="page-about" class="page">
-    <div class="eyebrow" data-i18n="about.eyebrow">About</div>
+    <a href="#people" data-nav="people">Meet our team →</a><div class="eyebrow" data-i18n="about.eyebrow">About</div>
     <h1 data-i18n="about.title">About ClearReport</h1>
     <p class="lead" data-i18n="about.lead">ClearReport is an independent online safety reporting service operated by Rayward.</p>
     <div class="card">
@@ -2388,6 +2838,8 @@ h1 {font-size:clamp(28px,4vw,36px);letter-spacing:-.025em;}
       <a href="#about" data-nav="about">About</a>
       <a href="#privacy" data-nav="privacy">Privacy</a>
       <a href="#feedback" data-nav="feedback">Feedback</a>
+      <a href="#people" data-nav="people">Our team</a>
+<a href="#research" data-nav="research">Research &amp; Publications</a>
       <a href="#team" data-nav="team">Work with us</a>
       <button type="button" id="crRadioReopen" class="footer-control">Radio</button>
     </div>
@@ -2812,10 +3264,153 @@ function motionBehavior() {
   return document.documentElement.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 }
 
-const VALID_PAGES = ['home', 'report', 'support', 'team', 'help', 'wizard', 'safetyplan', 'evidence', 'platforms', 'resources', 'learn', 'talk', 'feedback', 'how', 'privacy', 'about', 'staff', 'tools'];
+function publicRoster(rows){
+ if(!Array.isArray(rows))return rows;
+ return rows.map(p=>p?.id==='CR-001'&&p.title==='Mewkiz'?{...p,title:'Zakarie Lok',bio:typeof p.bio==='string'?p.bio.replace('I’m Mewkiz,','I’m Zakarie Lok,'):p.bio}:p);
+}
+const seedPeople=[{
+"id":"CR-001","title":"Zakarie Lok","department":"Research & development","roles":"Founder, Programmer, Independent Researcher",
+"message":"I created ClearReport to make it easier to explain what happened online, especially when a conversation moves between games, servers and private messages.",
+"bio":"I’m Zakarie Lok, the person behind ClearReport. Right now I run the site on my own. I design the pages, write the code and research online safety in gaming communities.\n\nOne question guides my work. If someone leaves a game and the conversation continues on Discord, how can they explain the whole story without starting over? That’s why a single report can include several platforms and a timeline.",
+"work":"As founder, I decide what ClearReport should cover and how to explain its limits.\nAs programmer, I build the report form, evidence organizer and safety tools. I work on mobile layouts and keyboard navigation so people can use them on different devices.\nAs an independent researcher, I study how unwanted contact, impersonation and pressure to keep secrets can develop across platforms. I use those questions to shape the guidance and reporting options.",
+"research":"How requests for secrecy, gifts or pressure to move into private chats can affect a person’s boundaries.\nHow impersonators use familiar names and fake support messages to gain trust.\nHow to record dates, account IDs and message context while leaving unrelated personal details out.\nHow friends can describe what they saw and distinguish it from what someone told them.",
+"limits":"A username can change or be copied. A screenshot can miss part of a conversation. I want reports to make clear what someone observed and where they’re unsure. A report alone doesn’t establish guilt. I can’t ban accounts on other platforms or guarantee an investigation.",
+"photo":"","banner":""
+}]
+;
+const paperFields={id:48,title:140,topic:70,author:32,summary:450,body:30000,sources:4000,date:10};
+function safeCitation(value){
+ try{let u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&/^https:\/\//i.test(value)&&!/[\s<>]/.test(value)}catch{return false}
+}
+const citations=p=>p.sources.split('\n').map(s=>s.trim()).filter(Boolean);
+function validatePaper(p){
+ for(const [key,n] of Object.entries(paperFields))if(typeof p?.[key]!=='string'||p[key].length>n||(key!=='sources'&&!p[key].trim()))throw Error('Check article '+key+' (up to '+n+' characters).');
+ if(!/^[a-z0-9][a-z0-9-]*$/.test(p.id)||!/^[\w-]+$/.test(p.author))throw Error('Check article link and author ID.');
+ if(!/^\d{4}-\d\d-\d\d$/.test(p.date)||!Number.isFinite(Date.parse(p.date))||new Date(p.date).toISOString().slice(0,10)!==p.date)throw Error('Choose a valid date.');
+ if(!citations(p).every(safeCitation))throw Error('Use one complete HTTPS source link per line.');
+ return true
+}
+function paperNode(root,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;root.append(e);return e}
+function articleContent(root,p){
+ for(let chunk of p.body.split(/\n\s*\n/)){
+  const part=chunk.trim();if(!part)continue;
+  const heading=part.startsWith('## ');
+  paperNode(root,heading?'h2':'p',heading?part.slice(3):part,'paperText')
+ }
+ if(citations(p).length){
+  paperNode(root,'h2','Sources');
+  let list=paperNode(root,'ol');
+  for(const s of citations(p)){
+   let row=paperNode(list,'li');
+   if(!safeCitation(s)){row.textContent=s;continue}
+   let a=paperNode(row,'a',s);a.href=s;a.target='_blank';a.rel='noopener noreferrer'
+  }
+ }
+}
+const journal=(()=>{
+ const get=id=>document.getElementById(id),q=get('pubQuery'),topic=get('pubTopic'),list=get('pubList'),detail=get('pubArticle');
+ let rows=[],authors=[],active='',sig='',ready=false;
+ const person=p=>authors.find(a=>a?.id===p.author&&typeof a.title==='string');
+ const byline=p=>person(p)?.title||'ClearReport contributor';
+ function entry(host,p){
+  let a=paperNode(host,'a','','paperItem');a.href='#article/'+p.id;
+  paperNode(a,'span',p.topic+' · '+p.date+' · '+byline(p),'paperMeta');
+  paperNode(a,'strong',p.title);paperNode(a,'span',p.summary)
+ }
+ function render(){
+  list.replaceChildren();let term=q.value.trim().toLowerCase();
+  let results=rows.filter(p=>(!topic.value||topic.value===p.topic)&&[p.title,p.topic,p.body,p.summary,byline(p)].join(' ').toLowerCase().includes(term));
+  get('pubCount').textContent=!ready?'Loading publications…':!rows.length?'No publications yet.':!results.length?'No results. Try a different topic or keyword.':results.length+' publication'+(results.length===1?'':'s');
+  results.forEach(p=>entry(list,p))
+ }
+ function open(id){
+  active=id;detail.replaceChildren();let p=rows.find(p=>p.id===id);
+  if(!p){paperNode(detail,'h1',ready?'Article unavailable':'Loading article…');return}
+  paperNode(detail,'div',p.topic,'eyebrow');paperNode(detail,'h1',p.title);
+  let meta=paperNode(detail,'div',p.date+' · ','paperMeta');
+  if(person(p))paperNode(meta,'a',byline(p)).href='#profile/'+p.author;
+  else paperNode(meta,'span',byline(p));
+  paperNode(detail,'p',p.summary,'deck');articleContent(detail,p)
+ }
+ function profile(id,story){
+  let section=paperNode(story,'section','','paperLinks');paperNode(section,'h2','Publications');
+  rows.filter(p=>p.author===id).forEach(p=>entry(section,p));
+  paperNode(section,'a','Browse all research →').href='#research'
+ }
+ function update(items,people){
+  const next=JSON.stringify([items,people]);if(next===sig)return false;
+  sig=next;ready=true;authors=Array.isArray(people)?people:[];
+  let ids=new Set();
+  rows=(Array.isArray(items)?items:[]).slice(0,100).filter(p=>{try{validatePaper(p);if(ids.has(p.id))return false;ids.add(p.id);return true}catch{return false}}).sort((a,b)=>b.date.localeCompare(a.date));
+  let old=topic.value;topic.replaceChildren();paperNode(topic,'option','All topics').value='';
+  const topics=[...new Set(rows.map(p=>p.topic))].sort();
+  for(let t of topics)paperNode(topic,'option',t).value=t;
+  topic.value=topics.includes(old)?old:'';render();if(active)open(active);return true
+ }
+ function failed(){if(!ready){get('pubCount').textContent='Publications could not load. Check your connection.';if(active)detail.textContent='Article could not load. Check your connection.'}}
+ q.oninput=render;topic.onchange=render;render();
+ if(location.protocol==='file:')failed();
+ return {open,update,profile,failed}
+})();
+const teamDirectory=(()=>{
+ const relationship=p=>['Independent','Affiliated','Partnered','Affiliated/Partnered'].includes(p.relationship)?p.relationship:'';
+ const org=p=>relationship(p)&&relationship(p)!=='Independent'&&typeof p.organization==='string'?p.organization.trim():'';
+ const by=id=>document.getElementById(id),link=by('peopleLink'),q=by('peopleQ'),dept=by('peopleDept'),role=by('peopleRole'),holder=by('peopleList'),detail=by('peopleDetail');
+ let members=[],signature='',current='';
+ function add(parent,tag,txt='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=txt;parent.append(e);return e}
+ const tags=p=>p.roles.split(',').map(s=>s.trim()).filter(Boolean);
+ function picture(box,path){
+  if(typeof path!=='string'||!/^team\/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)$/i.test(path))return;
+  let img=document.createElement('img');img.alt='';img.onload=()=>box.replaceChildren(img);img.src='./'+path
+ }
+ function card(parent,p,full){
+  let box=add(parent,full?'article':'a','','personBox');
+  if(!full)box.href='#profile/'+p.id;
+  const cover=add(box,'div','','personCover');picture(cover,p.banner);
+  const info=add(box,'div','','personInfo');
+  add(info,'span',p.id,'personID');
+  const avatar=add(info,'div',Array.from(p.title)[0].toUpperCase(),'personAvatar');avatar.setAttribute('aria-hidden','true');picture(avatar,p.photo);
+  add(info,'div',p.department,'eyebrow');add(info,full?'h1':'h2',p.title);
+  let wrap=add(info,'div','','personTags');tags(p).forEach(t=>add(wrap,'span',t));
+  if(relationship(p))add(wrap,'span',relationship(p)+(org(p)?' · '+org(p):''),'personLink');
+  add(info,'p',p.message);if(!full)add(info,'span','View full profile →','goProfile')
+ }
+ function profile(id){
+  current=id;detail.replaceChildren();let p=members.find(x=>x.id===id);
+  if(!p){add(detail,'h1','Profile unavailable');add(detail,'p','Check the team directory for current profiles.');return}
+  card(detail,p,true);const story=add(detail,'div','','personStory');
+  for(const [key,title,bullets] of [['bio','About me'],['work','What I do for ClearReport',true],['research','What I research',true],['limits','How I approach reports']]){
+    if(!p[key])continue;
+    let section=add(story,'section');add(section,'h2',title);
+    if(bullets){let ul=add(section,'ul');p[key].split('\n').filter(Boolean).forEach(t=>add(ul,'li',t))}
+    else add(section,'p',p[key])
+  }
+  journal.profile(id,story)
+ }
+ function filter(){
+  const term=q.value.trim().toLowerCase();holder.replaceChildren();
+  let selected=members.filter(p=>(!dept.value||p.department===dept.value)&&(!role.value||tags(p).includes(role.value))&&(!link.value||(link.value==='both'?['Affiliated','Partnered','Affiliated/Partnered'].includes(relationship(p)):relationship(p)===link.value))&&[p.title,p.id,p.roles,p.department,relationship(p),org(p)].join(' ').toLowerCase().includes(term));
+  by('peopleCount').textContent=selected.length?selected.length+' team member'+(selected.length===1?'':'s'):members.length?'No matches. Try a different name or filter.':'No profiles listed.';
+  by('resetPeople').hidden=!(term||dept.value||role.value||link.value);
+  selected.forEach(p=>card(holder,p,false))
+ }
+ function options(box,all,items){let old=box.value;box.replaceChildren();add(box,'option',all).value='';for(let t of [...new Set(items)].sort())add(box,'option',t).value=t;box.value=items.includes(old)?old:''}
+ function update(rows){
+  const next=JSON.stringify(rows);if(next===signature)return;signature=next;
+  members=(Array.isArray(rows)?rows:[]).slice(0,100).filter(p=>p&&typeof p.id==='string'&&/^[\w-]{1,32}$/.test(p.id)&&['title','roles','department','message'].every(k=>typeof p[k]==='string'&&p[k].trim())&&['work','research','bio','limits'].every(k=>!p[k]||typeof p[k]==='string'));
+  options(dept,'All departments',members.map(p=>p.department));options(role,'All roles',members.flatMap(tags));filter();if(current)profile(current)
+ }
+ by('resetPeople').onclick=()=>{q.value=dept.value=role.value=link.value='';filter()};
+ q.oninput=filter;link.onchange=dept.onchange=role.onchange=filter;update(seedPeople);
+ return {update,profile}
+})();
+
+const VALID_PAGES = ['home','people','research', 'report', 'support', 'team', 'help', 'wizard', 'safetyplan', 'evidence', 'platforms', 'resources', 'learn', 'talk', 'feedback', 'how', 'privacy', 'about', 'staff', 'tools', 'updates'];
 
 function showPage(id, opts) {
-  if (!id || !VALID_PAGES.includes(id)) id = 'home';
+  if(/^article\/[a-z0-9-]{1,48}$/.test(id)){journal.open(id.slice(8));id="article"}
+  else if(/^profile\/[a-zA-Z0-9_-]{1,32}$/.test(id)){teamDirectory.profile(id.slice(8));id='profile'}
+  else if (!id || !VALID_PAGES.includes(id)) id = 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const page = document.getElementById('page-' + id);
   if (page) page.classList.add('active');
@@ -3021,6 +3616,8 @@ let identity = 'identified';
 let pathway = 'self';
 function setIdentity(val) {
   identity = val;
+  const reporter=document.getElementById('reporter_name');
+  reporter.disabled=val==='anonymous';if(reporter.disabled)reporter.value='';
   document.getElementById('hiddenIdentity').value = val;
   document.getElementById('choiceIdentified').classList.toggle('selected', val === 'identified');
   document.getElementById('choiceAnonymous').classList.toggle('selected', val === 'anonymous');
@@ -3136,6 +3733,7 @@ function makeField(platform, key, label, placeholder='') {
 }
 function renderCards() {
   const cards = document.getElementById('platformCards');
+  const previous=new Map([...cards.querySelectorAll('input')].map(x=>[x.name,x.value]));
   cards.innerHTML = '';
   [...selected].forEach(platform => {
     const s = specs[platform] || {username:'Username', display:'Display name', id:'User ID', profile:'Profile URL'};
@@ -3153,6 +3751,7 @@ function renderCards() {
     el.open = true;
     el.innerHTML = `<summary>${esc(platform)} account details</summary><div class="platform-card-body"><div class="grid-2">${fields}</div></div>`;
     cards.appendChild(el);
+    el.querySelectorAll('input').forEach(x=>{if(previous.has(x.name))x.value=previous.get(x.name)});
   });
   const summary = document.getElementById('platformSummary');
   summary.textContent = selected.size ? `${selected.size} platform${selected.size===1?'':'s'} added. Expand each section to enter account details.` : t('step3.none');
@@ -3224,6 +3823,14 @@ function renderReview() {
   const box = document.getElementById('reviewSummary');
   if (!box) return;
   const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const preview=[];
+  for(const field of document.getElementById('reportForm').elements){
+    if(!field.name||field.disabled||field.type==='hidden'||field.name==='_gotcha'||(field.type==='checkbox'&&!field.checked))continue;
+    const value=field.type==='file'?[...field.files].map(f=>f.name).join(', '):field.value;
+    if(value)preview.push(field.name.replaceAll('_',' ')+': '+value);
+  }
+  timeline.forEach((item,i)=>preview.push('Event '+(i+1)+' · '+[item.date,item.time,item.platform,item.desc].filter(Boolean).join(' · ')));
+  document.getElementById('crFullReview').textContent=preview.join('\n\n');
   const cat = v('category');
   const sev = document.getElementById('hiddenSeverity').value;
   const desc = v('description');
@@ -3275,6 +3882,13 @@ function renderReview() {
     </div>`;
 }
 
+function reportCounter(){
+ const value=document.getElementById('description').value.trim().length;
+ document.getElementById('crReportCount').textContent=value<20?(20-value)+' more characters needed':value+' characters';
+}
+document.getElementById('description').addEventListener('input',reportCounter);
+document.querySelectorAll('[data-edit-step]').forEach(b=>b.onclick=()=>goStep(Number(b.dataset.editStep)));
+document.getElementById('reportForm').addEventListener('reset',()=>setTimeout(reportCounter,0));
 /* Drafts */
 const DRAFT_KEY = 'cr-draft-v1';
 function saveDraft() {
@@ -3305,10 +3919,13 @@ function saveDraft() {
     instagram: val('instagramContact'),
     preferred_contact: val('preferredContact'),
     other: val('otherContact'),
+    extra:Object.fromEntries(['crFrequency','crActions','crTicket','reporting_for','report_type_select','prior_ref_input'].map(id=>[id,val(id)])),
+    accounts:Object.fromEntries([...document.querySelectorAll('#platformCards input')].map(x=>[x.name,x.value])),
     platforms: [...selected],
     timeline
   };
   localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+  document.getElementById('crDraftFeedback').textContent='Draft saved on this browser. Reattach files when you return.';
   const st = document.getElementById('status');
   if (st) { st.textContent = t('draft.saved'); st.className = 'success'; }
 }
@@ -3346,12 +3963,18 @@ function loadDraft() {
     set('instagramContact', d.instagram);
     set('preferredContact', d.preferred_contact);
     set('otherContact', d.other);
-    if (Array.isArray(d.platforms)) { selected.clear(); d.platforms.forEach(p => selected.add(p)); renderCards(); }
+    if (Array.isArray(d.platforms)) { selected.clear(); d.platforms.filter(p=>Object.hasOwn(specs,p)).forEach(p => selected.add(p)); renderCards(); }
+    for(const id of ['crFrequency','crActions','crTicket','reporting_for','report_type_select','prior_ref_input'])set(id,d.extra?.[id]);
+    if(d.extra?.reporting_for)setPathway(d.extra.reporting_for==='Myself'?'self':'third_party');
+    document.getElementById('report_type_select').dispatchEvent(new Event('change'));
+    document.querySelectorAll('#platformCards input').forEach(x=>{if(typeof d.accounts?.[x.name]==='string')x.value=d.accounts[x.name]});
+    document.getElementById('crDraftFeedback').textContent='Draft restored. Reattach any files before submitting.';
     if (Array.isArray(d.timeline)) { timeline = d.timeline; renderTimeline(); }
     if (d.step) goStep(d.step);
   } catch(e) {}
 }
 function deleteDraft() {
+  document.getElementById('crDraftFeedback').textContent='Saved draft deleted. The open form is unchanged.';
   localStorage.removeItem(DRAFT_KEY);
   const st = document.getElementById('status');
   if (st) { st.textContent = t('draft.deleted'); st.className = ''; }
@@ -3523,6 +4146,9 @@ form.addEventListener('submit', async e => {
       lastSubmitHash = fp;
       lastSubmitAt = Date.now();
       form.reset();
+      document.getElementById('crDraftFeedback').textContent='';
+      document.getElementById('crFullReview').textContent='';
+      document.getElementById('reviewSummary').replaceChildren();
       selected.clear();
       timeline = [];
       setIdentity('identified');
@@ -3729,7 +4355,7 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
 
 /* Accessibility display modes */
 document.getElementById('a11yLarge')?.addEventListener('click', () => document.documentElement.classList.toggle('large-text'));
-document.getElementById('a11yContrast')?.addEventListener('click', () => document.documentElement.classList.toggle('high-contrast'));
+document.getElementById('a11yContrast')?.addEventListener('click', () => document.documentElement.classList.add('high-contrast'));
 const motionSetting = document.getElementById('a11yMotion');
 function updateMotionSetting() {
   const reduced = document.documentElement.classList.contains('reduce-motion');
@@ -3744,7 +4370,7 @@ motionSetting?.addEventListener('click', () => {
   updateMotionSetting();
 });
 document.getElementById('a11yReset')?.addEventListener('click', () => {
-  document.documentElement.classList.remove('large-text', 'high-contrast', 'reduce-motion');
+  document.documentElement.classList.remove('large-text', 'reduce-motion');
   try { localStorage.removeItem('cr-reduce-motion'); } catch (_) {}
   updateMotionSetting();
 });
@@ -3830,11 +4456,12 @@ document.getElementById('evExport')?.addEventListener('click', () => {
 
 /* Resource filter */
 document.getElementById('resourceFilter')?.addEventListener('input', e => {
-  const q = e.target.value.toLowerCase();
+  const words=e.target.value.toLowerCase().trim().split(/\s+/);let count=0;
   document.querySelectorAll('.resource-item').forEach(card => {
     const t = (card.dataset.tags + ' ' + card.textContent).toLowerCase();
-    card.style.display = !q || t.includes(q) ? '' : 'none';
+    card.hidden=!words.every(word=>t.includes(word));if(!card.hidden)count++;
   });
+  document.getElementById('directoryCount').textContent=count?count+' matching services and guides':'No matches. Try a different country or topic.';
 });
 
 /* Quiz */
@@ -4071,7 +4698,7 @@ renderEvidence();
 
 /* Init */
 (function init() {
-  const savedTheme = localStorage.getItem('cr-theme') || 'dark';
+  const savedTheme = 'dark';
   setTheme(savedTheme);
   const savedLang = localStorage.getItem('cr-lang');
   if (savedLang && LANGS.some(l => l.code === savedLang)) {
@@ -4083,8 +4710,8 @@ renderEvidence();
   updateStepProgress();
   renderCards();
   const hash = (location.hash || '#home').replace(/^#/, '') || 'home';
-  showPage(VALID_PAGES.includes(hash) ? hash : 'home', { instant: true });
-  loadDraft();
+  showPage(hash, { instant: true });
+  loadDraft();reportCounter();
 })();
 </script>
 <script>
@@ -4222,7 +4849,336 @@ renderEvidence();
 })();
 
 </script>
-</body>
-</html>
+<script>
+/* Public announcements: static GitHub Pages JSON, no credentials or report data. */
+(function initAnnouncements() {
+  'use strict';
+  const banner = document.getElementById('crAnnouncementBanner');
+  const popup = document.getElementById('crAnnouncementPopup');
+  if (!banner || !popup) return;
+  const priorities = {info: 0, warning: 1, critical: 2};
+  const labels = {info: 'Announcement', warning: 'Important notice', critical: 'Critical notice'};
+  const storageKey = 'clearreport.announcementDismissals.v1';
+  const period = 30000;
+  let dismissed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved)) dismissed = new Set(saved.filter(v => typeof v === 'string').slice(-80));
+  } catch (_) {}
+  let items = [];
+  let lastRendered = null;
+  let inFlight = false;
+  function timestamp(value) {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/i.test(value)) return NaN;
+    return Date.parse(value);
+  }
+  function normalize(payload) {
+    if (!payload || !Array.isArray(payload.announcements)) throw new Error('Invalid announcement feed');
+    const seen = new Set();
+    const result = [];
+    for (const raw of payload.announcements.slice(0, 100)) {
+      if (!raw || typeof raw !== 'object' || raw.enabled !== true) continue;
+      if (typeof raw.id !== 'string' || !/^[a-z0-9._-]{1,80}$/i.test(raw.id) || seen.has(raw.id)) continue;
+      if (typeof raw.title !== 'string' || typeof raw.message !== 'string') continue;
+      const title = raw.title.trim().slice(0, 140);
+      const message = raw.message.trim().slice(0, 2400);
+      if (!title || !message) continue;
+      const start = timestamp(raw.startsAt), end = timestamp(raw.expiresAt);
+      if (Number.isNaN(start) || Number.isNaN(end) || (start !== null && end !== null && start >= end)) continue;
+      const priority = Object.hasOwn(priorities, raw.priority) ? raw.priority : 'info';
+      const display = raw.display === 'popup' ? 'popup' : 'banner';
+      const dismissible = raw.dismissible !== false;
+      const revision = Number.isSafeInteger(raw.revision) && raw.revision >= 1 ? raw.revision : 1;
+      const key = JSON.stringify([raw.id, revision, title, message, priority, display, dismissible, start, end]);
+      seen.add(raw.id);
+      result.push({id:raw.id, title, message, priority, display, dismissible, start, end, key});
+    }
+    return result.sort((a,b) => priorities[b.priority] - priorities[a.priority]);
+  }
+  function active(now, includeDismissed = false) {
+    return items.filter(a => (a.start === null || now >= a.start) &&
+      (a.end === null || now < a.end) && (includeDismissed || !a.dismissible || !dismissed.has(a.key)));
+  }
+  function dismiss(item) {
+    if (!item.dismissible) return;
+    dismissed.add(item.key);
+    dismissed = new Set([...dismissed].slice(-80));
+    try { localStorage.setItem(storageKey, JSON.stringify([...dismissed])); } catch (_) {}
+    render();
+  }
+  function makeNotice(item) {
+    const el = document.createElement('article');
+    el.className = 'cr-announcement cr-announcement-' + item.priority;
+    const top = document.createElement('div');
+    top.className = 'cr-announcement-top';
+    const copy = document.createElement('div');
+    copy.className = 'cr-announcement-copy';
+    const label = document.createElement('span');
+    label.className = 'cr-announcement-label';
+    label.textContent = labels[item.priority];
+    const title = document.createElement('h2');
+    title.textContent = item.title;
+    copy.append(label, title);
+    top.append(copy);
+    if (item.dismissible) {
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'cr-announcement-close';
+      close.textContent = 'Dismiss';
+      close.setAttribute('aria-label', 'Dismiss announcement: ' + item.title);
+      close.addEventListener('click', () => dismiss(item));
+      top.append(close);
+    }
+    const message = document.createElement('p');
+    message.className = 'cr-announcement-message';
+    // Never use HTML injection or turn notice content into executable links.
+    message.textContent = item.message;
+    el.append(top, message);
+    return el;
+  }
+  function render() {
+    const now = Date.now();
+    const visible = active(now);
+    const allActive = active(now, true);
+    const signature = JSON.stringify([visible.map(a => a.key), allActive.map(a => a.key)]);
+    if (signature === lastRendered) return;
+    lastRendered = signature;
+    const banners = [], popups = [];
+    for (const item of visible) (item.display === 'popup' ? popups : banners).push(makeNotice(item));
+    banner.replaceChildren(...banners);
+    popup.replaceChildren(...popups);
+    banner.hidden = banners.length === 0;
+    popup.hidden = popups.length === 0;
+    const notificationList = document.getElementById('crNotificationList');
+    if(notificationList){
+      const entries=allActive.map(item=>{
+        const el=document.createElement('article');el.className='cr-control-entry';
+        const title=document.createElement('h3');title.textContent=item.title;
+        const label=document.createElement('small');label.textContent=labels[item.priority]+(dismissed.has(item.key)?' · Dismissed':'');
+        const message=document.createElement('p');message.textContent=item.message;
+        el.append(title,label,message);return el;
+      });
+      if(!entries.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='No active announcements.';entries.push(empty);}
+      notificationList.replaceChildren(...entries);
+    }
+  }
+  async function poll() {
+    if (inFlight) return;
+    inFlight = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      // Relative URL works at both github.io project paths and custom domains.
+      const url = new URL('./announcements.json', window.location.href);
+      url.searchParams.set('_', String(Date.now()));
+      const response = await fetch(url.href, {cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal});
+      if (!response.ok) throw new Error('Announcement feed unavailable');
+      const text = await response.text();
+      if (text.length > 256000) throw new Error('Announcement feed too large');
+      items = normalize(JSON.parse(text));
+    } catch (_) {
+      // Retain the last valid feed if GitHub Pages is temporarily unavailable.
+      // Expiration still applies and the reporting service continues normally.
+    } finally {
+      clearTimeout(timeout);
+      inFlight = false;
+      render();
+    }
+  }
+  render();
+  if (!/^https?:$/.test(window.location.protocol)) return;
+  poll();
+  setInterval(poll, period);
+  setInterval(render, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+})();
 
-                
+</script>
+<script>
+/* Public display controls only. This is not server-side authentication or enforcement. */
+(function initPublicControls(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const stateNames={unknown:'Status not published',operational:'Operational',degraded:'Degraded',maintenance:'Maintenance',outage:'Outage'};
+  const availabilityNames={accepting:'Accepting requests',limited:'Limited availability',unavailable:'Requests paused'};
+  const defaults={service:{status:'unknown',message:'',updatedAt:null},maintenance:{enabled:false,message:'Report submissions are temporarily paused.',pauseReports:true,pauseSupport:true,pauseApplications:true,pauseFeedback:false},features:{reportingTools:true,education:true,radio:true,supportRequests:true,teamApplications:true,quickExit:true,reportTemplates:true},support:{availability:'accepting',message:''},updates:[],safetyAlerts:[],scamWarnings:[]};
+  const text=(x,max=2000)=>typeof x==='string'?x.trim().slice(0,max):'';
+  const choice=(value,options,fallback)=>typeof value==='string'&&Object.prototype.hasOwnProperty.call(options,value)?value:fallback;
+  function normalize(raw) {
+    if(!raw?.maintenance||typeof raw.maintenance!=='object'||Array.isArray(raw.maintenance))throw Error('Missing maintenance settings');
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid config');
+    const config=JSON.parse(JSON.stringify(defaults));
+    const service=raw.service||{},m=raw.maintenance||{},f=raw.features||{},support=raw.support||{};
+    config.service={status:choice(service.status,stateNames,'unknown'),message:text(service.message),updatedAt:text(service.updatedAt,50)||null};
+    config.maintenance.lockSite=m.lockSite===true;
+    config.maintenance.lockMessage=text(m.lockMessage)||'ClearReport is temporarily unavailable.';
+    config.maintenance.enabled=m.enabled===true||config.maintenance.lockSite;
+    config.maintenance.message=text(m.message)||defaults.maintenance.message;
+    for(const key of ['pauseReports','pauseSupport','pauseApplications','pauseFeedback'])if(typeof m[key]==='boolean')config.maintenance[key]=m[key];
+    for(const key of Object.keys(config.features))if(typeof f[key]==='boolean')config.features[key]=f[key];
+    config.support={availability:choice(support.availability,availabilityNames,'accepting'),message:text(support.message)};
+    for(const name of ['updates','safetyAlerts','scamWarnings']){
+      if(!Array.isArray(raw[name]))continue;
+      config[name]=raw[name].slice(0,100).map(row=>({title:text(row?.title,140),message:text(row?.message,4000),date:text(row?.date,50),category:text(row?.category,80),source:text(row?.source,240)})).filter(row=>row.title&&row.message);
+    }
+    return config;
+  }
+  let config=defaults,last='',checked=false,inFlight=false;
+  const forms={reportForm:['pauseReports',null],talkForm:['pauseSupport','supportRequests'],teamForm:['pauseApplications','teamApplications'],feedbackForm:['pauseFeedback',null]};
+  function pauseReason(id){
+    if(config.maintenance.lockSite)return config.maintenance.lockMessage;
+    const rules=forms[id];if(!rules)return '';
+    if(config.maintenance.enabled&&config.maintenance[rules[0]])return config.maintenance.message;
+    if(rules[1]&&!config.features[rules[1]])return 'This form is temporarily unavailable.';
+    if(id==='talkForm'&&config.support.availability==='unavailable')return 'Support requests are currently paused.';
+    return '';
+  }
+  function displayRows(id,rows,empty,filter=''){
+    const query=filter.trim().toLowerCase();
+    const matches=rows.filter(row=>[row.title,row.message,row.category,row.source].join(' ').toLowerCase().includes(query));
+    const host=$(id);
+    const nodes=matches.map(row=>{
+      const el=document.createElement('article');el.className='cr-control-entry';
+      const title=document.createElement('h3');title.textContent=row.title;el.append(title);
+      if(row.date||row.category){const small=document.createElement('small');small.textContent=[row.date,row.category].filter(Boolean).join(' · ');el.append(small);}
+      const p=document.createElement('p');p.textContent=row.message;el.append(p);
+      if(row.source){const source=document.createElement('small');source.textContent='Source: '+row.source;el.append(source);}
+      return el;
+    });
+    if(!nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=query?'No matching entries.':empty;nodes.push(p);}
+    host.replaceChildren(...nodes);
+  }
+  function apply(){
+    const sig=JSON.stringify(config)+checked;
+    if(sig===last)return;last=sig;
+    const locked=!!config.maintenance.lockSite;
+    const changed=document.documentElement.classList.contains('locked')!==locked;
+    $('crLockMessage').textContent=config.maintenance.lockMessage||'';
+    $('crLockScreen').hidden=!locked;
+    document.documentElement.classList.toggle('locked',locked);
+    if(changed&&locked){
+      document.querySelectorAll('dialog[open]:not(#crOwnerPanel)').forEach(d=>d.close());
+      document.querySelectorAll('.modal-backdrop.open').forEach(d=>d.classList.remove('open'));
+      $('crRadioFrame').src='about:blank';
+      $('lockTitle').focus();
+    }
+    const serviceState=config.maintenance.enabled?'maintenance':config.service.status;
+    $('crPublicStatus').dataset.state=serviceState;
+    $('crPublicStatus').textContent=stateNames[serviceState];
+    $('crStatusText').textContent=stateNames[serviceState];
+    $('crStatusMessage').textContent=config.service.message|| (checked?'Status is set manually by the site operator.':'No published status has been loaded.');
+    $('crStatusUpdated').textContent=config.service.updatedAt?'Last operator update: '+config.service.updatedAt:'No operator update time published.';
+    $('crMaintenanceNotice').hidden=!config.maintenance.enabled;
+    $('crMaintenanceNotice').textContent=config.maintenance.message;
+    $('crSupportState').textContent=availabilityNames[config.support.availability]+(!config.features.supportRequests?' (form unavailable)':'');
+    $('crSupportMessage').textContent=config.support.message;
+    $('crQuickExit').classList.toggle('cr-control-hidden',!config.features.quickExit);
+    $('crReportTemplates').classList.toggle('cr-control-hidden',!config.features.reportTemplates);
+    const routes={tools:'reportingTools',learn:'education'};
+    for(const [route,flag] of Object.entries(routes)){
+      const hidden=!config.features[flag];
+      document.querySelectorAll('[data-nav="'+route+'"]').forEach(a=>a.classList.toggle('cr-control-hidden',hidden));
+      $('page-'+route).classList.toggle('cr-feature-disabled',hidden);
+      $('crFeature-'+route).hidden=!hidden;
+    }
+    if(!config.features.radio&&!document.documentElement.classList.contains('cr-radio-disabled')){
+      $('crRadioClose')?.click(); // stop the existing player through its normal control
+    }
+    document.documentElement.classList.toggle('cr-radio-disabled',!config.features.radio);
+    for(const id of Object.keys(forms)){
+      const form=$(id),reason=pauseReason(id),msg=$('crPause-'+id);
+      msg.hidden=!reason;msg.textContent=reason;
+      for(const button of form.querySelectorAll('button[type="submit"],input[type="submit"]')){
+        button.classList.toggle('cr-submit-paused',!!reason);
+        if(reason)button.setAttribute('aria-disabled','true');else button.removeAttribute('aria-disabled');
+      }
+    }
+    displayRows('crUpdatesList',config.updates,'No updates published.');
+    displayRows('crAlertsList',config.safetyAlerts,'No safety alerts published.');
+    displayRows('crScamsList',config.scamWarnings,'No scam warnings published.',$('crScamSearch').value);
+  }
+  // Capture before the existing report/support/application AJAX handlers. Pausing
+  // is a public UI control, not a way to disable the Formspree endpoint itself.
+  document.addEventListener('submit',event=>{
+    const reason=pauseReason(event.target?.id);
+    if(!reason)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    const msg=$('crPause-'+event.target.id);
+    msg.hidden=false;msg.textContent=reason;
+    msg.scrollIntoView({block:'center',behavior:'instant'});msg.focus({preventScroll:true});
+  },true);
+  $('crScamSearch').addEventListener('input',()=>displayRows('crScamsList',config.scamWarnings,'No scam warnings published.',$('crScamSearch').value));
+  $('crQuickExit').addEventListener('click',()=>location.replace('https://www.wikipedia.org/'));
+  const templates={
+    general:'What happened?\nWhen and where did it happen?\nWhat did you personally observe?\nWhat information is still unknown?',
+    harassment:'What unwanted contact or behaviour occurred?\nHow often did it happen?\nWhich account or platform was involved?\nWhat steps have you already taken?',
+    grooming:'What concerning behaviour did you personally observe?\nIs there pressure, secrecy, or unwanted contact?\nWhen did this happen?\nWhat is known versus uncertain?',
+    scam:'What was offered or requested?\nWhere did the contact occur?\nWas any account or money affected?\nWhat relevant non-sensitive details are available?',
+    impersonation:'Which profile appears to be impersonating someone?\nWhat makes you believe it is impersonation?\nWhen was it noticed?\nWhat information can be verified?',
+    privacy:'What information was shared without permission?\nWhere was it posted?\nWhen did you notice it?\nWhat steps have you taken?'
+  };
+  $('crReportTemplateChoice').addEventListener('change',()=>{$('crTemplatePrompts').textContent=templates[$('crReportTemplateChoice').value]||templates.general;});
+  $('crTemplatePrompts').textContent=templates.general;
+  async function poll(){
+    if(inFlight)return;inFlight=true;
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+    try{
+      const url=new URL('./config.json',window.location.href);url.searchParams.set('_',Date.now().toString());
+      const response=await fetch(url.href,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
+      if(!response.ok)throw Error('Feed unavailable');
+      const body=await response.text();if(body.length>256000)throw Error('Feed too large');
+      const raw=JSON.parse(body);config=normalize(raw);checked=true;apply();const people=publicRoster(raw.people??seedPeople);
+      const refreshed=journal.update(raw.publications,people);
+      teamDirectory.update(people);
+      if(refreshed&&location.hash.startsWith('#profile/'))teamDirectory.profile(location.hash.slice(9));
+    }catch(_){journal.failed()}finally{clearTimeout(timeout);inFlight=false;}
+  }
+  apply();
+  if(/^https?:$/.test(location.protocol)){
+    poll();setInterval(poll,30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+  }
+})();
+
+</script>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const modal=by('crOwnerPanel'),trigger=by('crControlsLink'),host=by('crOwnerHost'),status=by('crOwnerState');
+ let frame=null;
+ function closePanel(){
+  if(!modal.open)return;
+  try{
+   if(frame?.contentWindow?.crAllowClose?.()===false)return;
+  }catch{if(!confirm('The editor is unreachable. Close it and discard any unsaved edits?'))return}
+  modal.close();host.replaceChildren();frame=null;trigger.focus()
+ }
+ trigger.addEventListener('click',()=>{
+  if(modal.open)return;
+  modal.showModal();
+  status.textContent='Loading controls…';
+  frame=document.createElement('iframe');
+  frame.title='ClearReport owner controls';
+  frame.id='crOwnerFrame';
+  frame.referrerPolicy='no-referrer';
+  frame.addEventListener('load',()=>{
+   try{
+    if(!frame||!modal.open)return;
+    const editor=frame.contentWindow;
+    if(typeof editor.crAllowClose!=='function')throw Error();
+    status.textContent=editor.crPanelReady?'':'Open the live GitHub Pages site to sign in.';
+    if(editor.crPanelReady)editor.focusOwnerInput();
+   }catch{status.textContent='Check that both HTML files are updated. Reload the page and try again.'}
+  });
+  frame.src='./controls.html?panel=1';
+  host.replaceChildren(frame)
+ });
+ by('crOwnerClose').addEventListener('click',closePanel);
+ modal.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
+ window.addEventListener('message',e=>{
+  if(frame&&e.source===frame.contentWindow&&e.origin===location.origin&&e.data==='clearreport:close')closePanel()
+ });
+})();
+</script></body>
+</html>
