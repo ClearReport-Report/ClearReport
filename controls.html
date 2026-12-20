@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; script-src 'sha256-aJCYfzD+EjJwyFmeJYSmocsw1R6pYwxRaOG5y9WADxs='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; script-src 'sha256-MEBqJO1bLyM0DV8cuwlxePEzspadj9Dc88ElJdUQdeQ='; style-src 'unsafe-inline'">
 <title>ClearReport • Site controls</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#fafafa;font:15px/1.5 system-ui;color-scheme:dark}header,.row,nav,.toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #444;padding:16px 5%;font-size:19px;letter-spacing:-.6px}header b{margin-right:auto}b span{color:#d1baff}main{max-width:1180px;width:92%;margin:36px auto}small,.tag{font:12px monospace;letter-spacing:1px;text-transform:uppercase;color:#d1baff}h1{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-1.6px}p{color:#ccc;margin:6px 0 16px}h2{font-size:20px;margin:0 0 12px}nav{margin:24px 0;border-bottom:1px solid #555;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #666;background:#111;border-radius:6px;padding:10px 13px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:white;background:#29282b}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#ccc}nav [aria-pressed=true]{border-color:#d1baff;color:white}button.primary{color:#101010;background:#e1d3ff;border-color:#e1d3ff}button.primary:hover{background:white}section,aside{min-width:0}article,aside{padding:22px;border:1px solid #454549;background:#171719;border-radius:10px;margin-bottom:16px}aside{position:sticky;top:16px} .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}label{display:block;font-weight:550;margin:14px 0}input,textarea,select{display:block;width:100%;margin-top:7px;font-weight:400;background:#09090a}textarea{resize:vertical;min-height:94px}.toggle{justify-content:space-between;margin:0;padding:13px 0;border-top:1px solid #39393a;cursor:pointer}.toggle input{appearance:none;cursor:pointer;border-radius:30px;width:44px;background:#38383d;padding:3px;margin:0}.toggle input:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white;transition:transform .16s}.toggle input:checked{background:#d1baff}.toggle input:checked:before{transform:translateX(18px);background:#121212}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #decaff;outline-offset:3px}.row>*{flex:1;min-width:0}.row button{flex:auto}.danger,#error{color:#ffb5a8}.mock{background:#050505;padding:16px;border:1px solid #555;border-radius:6px;margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}.mock p{margin-bottom:0}.mock h2{margin-top:10px}.popup{margin:20px 6%;border-top:3px solid #cdb3ff}.warning{border-color:#ffd483}.critical{border-color:#ff938a}.status{border-top:1px solid #494949;padding:10px 0;display:flex;justify-content:space-between;gap:6px}.ok{color:#b4edc1}#note{color:#dccaff}button:disabled{opacity:.5;cursor:default}
@@ -130,10 +130,98 @@ const defaults=[{
   ]
 }
 ];
+const publicRoutes={centre:'Safety Intelligence Centre',check:'Check a situation',follow:'Update a report',ask:'Ask anonymously',trust:'Transparency centre',research:'Research',people:'Our team',platforms:'Platform help',support:'Support a friend',safetyplan:'Safety plan',resources:'Reporting directory',updates:'Service updates',wizard:'Quick guidance',tools:'Reporting tools',learn:'Learn',evidence:'Evidence guide',about:'About',team:'Work with us',feedback:'Website feedback',help:'Common advice',report:'Submit a report',talk:'Request support',how:'How it works'};
+const mainActions={report:['Submit a Report','Tell us what happened to you or someone else.'],help:['Common Advice','Find practical guidance for online safety concerns.'],talk:['Request Support','Send a request for personal guidance.'],resources:['Reporting directory','Find a hotline or service by topic or country.']};
+const layoutDefaults={heading:'',intro:'',notice:'This page is under maintenance. Please try again later.',links:['centre','check','follow','ask','trust'],locks:[]};
+const publicFeeds={months:'Monthly transparency reports',figures:'Online safety statistics',partners:'Partnerships',plans:'Public roadmap'};
+function readLayout(raw){
+ const x=raw?.layout||{},v=structuredClone(layoutDefaults);
+ for(const id of Object.keys(mainActions))for(const k of [id+'Label',id+'Text'])v[k]=typeof x[k]==='string'?x[k].trim():'';
+ for(const k of ['heading','intro','notice'])if(typeof x[k]==='string')v[k]=x[k].trim();
+ for(const k of ['links','locks'])if(Array.isArray(x[k]))v[k]=[...new Set(x[k].filter(id=>Object.hasOwn(publicRoutes,id)))];
+ return v
+}
+function layoutEditor(){
+ const x=readLayout(data[0]);
+ function edit(){data[0].layout=x;change()}
+ const box=card('Homepage','Leave text empty to use the translated defaults. Custom text appears in all languages.');
+ for(const [k,label,n] of [['heading','Heading',80],['intro','Introduction',300],['notice','Page maintenance message',240]]){
+  const input=field(box,x,k,label,k==='intro'?'area':'text',n);
+  input.oninput=()=>{x[k]=input.value;edit()}
+ }
+ const actions=card('Main actions','Change the text visitors see on each of the four homepage buttons.');
+ for(const [id,defaults] of Object.entries(mainActions)){
+  for(const [key,caption,n,placeholder] of [[id+'Label',publicRoutes[id]+' · button',52,defaults[0]],[id+'Text','Description',140,defaults[1]]]){
+   const input=field(actions,x,key,caption,'text',n);input.placeholder=placeholder;input.oninput=()=>{x[key]=input.value;edit()}
+  }
+ }
+ const links=card('Homepage shortcuts','Choose the order of the links below the main actions.');
+ for(const [i,id] of x.links.entries()){
+  const row=el(links,'div','','row');el(row,'strong',publicRoutes[id]);
+  for(const d of [-1,1])btn(row,d<0?'Up':'Down',()=>{x.links.splice(i+d,0,x.links.splice(i,1)[0]);edit();draw()}).disabled=!x.links[i+d];
+  btn(row,'Remove',()=>{x.links.splice(i,1);edit();draw()})
+ }
+ const free=Object.keys(publicRoutes).filter(id=>!x.links.includes(id));
+ if(free.length){const sel=el(el(links,'label','Add shortcut'),'select');for(const id of free)el(sel,'option',publicRoutes[id]).value=id;
+ btn(links,'Add link',()=>{x.links.push(sel.value);edit();draw()})}
+ const locks=card('Page maintenance','Check a page to pause access in the visitor interface. Public files remain readable. Use Maintenance for broader submission pauses.');
+ for(const id of Object.keys(publicRoutes)){
+  const input=el(el(locks,'label',publicRoutes[id],'toggle'),'input');input.type='checkbox';input.checked=x.locks.includes(id);
+  input.onchange=()=>{x.locks=x.locks.filter(v=>v!==id);if(input.checked)x.locks.push(id);edit()}
+ }
+ show()
+}
+async function historyGet(s,path,raw=false){
+ const r=await fetch('https://api.github.com/repos/'+s.repo+'/'+path,{headers:{Authorization:'Bearer '+s.token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(25000)});
+ if(!r.ok)throw Error('Version unavailable. GitHub returned '+r.status);
+ return raw?r.text():r.json()
+}
+function revisions(){
+ const box=card('Version history','Load one of the last 20 changes as a draft. Review it before publishing. Restoring settings includes articles, people and maintenance controls.');
+ preview.replaceChildren();$('#exports').replaceChildren();
+ if(!session){el(box,'p','Connect to GitHub to view history.');return}
+ const s=session,files=[...names,'index.html'],list=el(box,'div');
+ for(const [i,name] of files.entries())btn(box,name,async()=>{
+  if(session!==s||busy||!trustedHost())return;
+  list.replaceChildren();setBusy(true);$('main').inert=true;
+  try{
+   const commits=await historyGet(s,'commits?sha=main&path='+name+'&per_page=20');
+   if(!commits.length)throw Error('No versions found.');
+   el(list,'h3',name);
+   for(const c of commits){
+    if(!/^[a-f0-9]{40}$/.test(c.sha))continue;
+    el(list,'p',c.commit.author.date.slice(0,10)+' · '+c.sha.slice(0,7)+' · '+c.commit.message.split('\n')[0].slice(0,90));
+    btn(list,'Load as draft',async()=>{
+     if(session!==s||busy||!trustedHost())return;
+     if(pending().length||siteDirty()||edited)return note('','Finish your pending edits first.');
+     if(!confirm('Load '+name+' from '+c.sha.slice(0,7)+'? Auto-publish will turn off.'))return;
+     auto.checked=false;clearTimeout(timer);setBusy(true);$('main').inert=true;
+     try{
+      const text=await historyGet(s,'contents/'+name+'?ref='+c.sha,true);
+      if(session!==s)return;
+      if(i===2){
+       checkHTML(text);
+       const live=await request(s,2);
+       if(!live.sha||live.encoding!=='base64'||!live.content)throw Error('Current HTML too large for restore. Use GitHub history.');
+       const base=new TextDecoder().decode(Uint8Array.from(atob(live.content),v=>v.charCodeAt(0)));
+       site={base,value:text,sha:live.sha};tab=7
+      }else{
+       const obj=JSON.parse(text);validate(obj,i);data[i]=obj;dirty[i]=true;idx=0;tab=i;
+       if(!i){draft=null;originalId=''}
+      }
+      draw();note('Version loaded locally. Review it before publishing.');statusLine.textContent='Restore pending. Auto-publish is off.'
+     }catch(e){note('',e.message)}finally{setBusy(false)}
+    })
+   }
+  }catch(e){note('',e.message)}finally{setBusy(false)}
+ })
+ box.append(list)
+}
+
 let data=structuredClone(defaults),tab=1,idx=0,group='updates',dirty=[false,false];
-const $=s=>document.querySelector(s),section=$('section'),preview=$('#preview'),names=['config.json','announcements.json'],tabs=['Maintenance','Announcements','Features','Service & support','News & alerts','Our team','Research','Website HTML'],groups={updates:'Site updates',safetyAlerts:'Safety alerts',scamWarnings:'Scam warnings'};
+const $=s=>document.querySelector(s),section=$('section'),preview=$('#preview'),names=['config.json','announcements.json'],tabs=['Maintenance','Announcements','Features','Service & support','News & alerts','Our team','Research','Website HTML','Homepage & pages','History'],groups={...publicFeeds,updates:'Site updates',safetyAlerts:'Safety alerts',scamWarnings:'Scam warnings'};
 const statuses=['unknown','operational','degraded','maintenance','outage'],availability=['accepting','limited','unavailable'];
-const file=()=>Number(tab===1),list=()=>tab===5?data[0].people:tab===1?data[1].announcements:data[0][group];
+const file=()=>Number(tab===1),list=()=>tab===5?data[0].people:tab===1?data[1].announcements:(data[0][group]||[]);
 function el(parent,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
 function btn(parent,title,fn,cls=''){let b=el(parent,'button',title,cls);b.onclick=fn;return b}
 function note(msg='',err=''){$('#note').textContent=msg;$('#error').textContent=err}
@@ -231,20 +319,23 @@ function writer(){
   const f=upload.files[0];if(!f)return;
   try{if(f.size>500000)throw Error();const raw=JSON.parse(await f.text()),copy={};
    for(const [k,n] of Object.entries(paperFields)){if(typeof raw[k]!=='string'||raw[k].length>n)throw Error();copy[k]=raw[k]}
-   if(edited&&!confirm('Replace this draft?'))return;
+   if(raw.publishAt&&Number.isFinite(Date.parse(raw.publishAt)))copy.publishAt=new Date(raw.publishAt).toISOString();if(edited&&!confirm('Replace this draft?'))return;
    const existing=data[0].publications?.find(p=>p.id===copy.id);
    if(existing&&!confirm('Open as an edit of “'+existing.title+'”?'))return;
    draft=copy;originalId=existing?.id||'';edited=true;tab=6;draw()
   }catch{note('','Select a ClearReport article draft file.')}
  };
  const posts=data[0].publications||[];
- if(posts.length){el(box,'h3','Published articles');for(const p of posts)btn(box,p.title,()=>switchPaper(p)).style.cssText='display:block;margin:6px 0;overflow-wrap:anywhere'}
+ if(posts.length){el(box,'h3','Published and scheduled');for(const p of posts)btn(box,(Date.parse(p.publishAt)>Date.now()?'Scheduled · ':'')+p.title,()=>switchPaper(p)).style.cssText='display:block;margin:6px 0;overflow-wrap:anywhere'}
  box=card(originalId?'Edit publication':'New article');
  function input(k,label,type='text'){
   const node=field(box,draft,k,label,type,paperFields[k]);
   node.oninput=()=>{draft[k]=node.value;edited=true;paperPreview()};return node
  }
- input('title','Article title');input('topic','Topic');input('date','Publication date · visible immediately on publish','date');
+ input('title','Article title');input('topic','Topic');input('date','Article date','date');
+ const when=field(box,draft,'publishAt','Show on site from · local time (optional)','datetime-local');
+ when.oninput=()=>{draft.publishAt=when.value?new Date(when.value).toISOString():null;edited=true;paperPreview()};
+ el(box,'p','Scheduled text will be public in GitHub immediately. The site lists it after the selected time. Keep private drafts on your device.');
  let author=el(el(box,'label','Author'),'select');el(author,'option','Choose team member').value='';
  for(let p of data[0].people||[])el(author,'option',p.title).value=p.id;
  author.value=draft.author;author.onchange=()=>{draft.author=author.value;edited=true;paperPreview()};
@@ -364,7 +455,7 @@ function draw(){
 
  section.replaceChildren();$('nav').replaceChildren();tabs.forEach((t,i)=>btn($('nav'),t,()=>{tab=i;idx=0;draw()}).setAttribute('aria-pressed',i===tab));
  let {maintenance:m,features:f,support:s,service:v}=data[0],box;
- if(tab===7){websiteEditor();return}
+ if(tab===8){layoutEditor();return}if(tab===9){revisions();return}if(tab===7){websiteEditor();return}
  if(tab===6){writer();return}
  if(tab===0){
  box=card('Schedule maintenance','Select local times. The schedule automatically expires. Manual locks and pauses below stay in effect until you switch them off.');
@@ -377,7 +468,7 @@ function draw(){
  box=card('Site lock','Replace the visitor interface with a maintenance screen. Direct Formspree requests remain possible.');
  field(box,m,'lockSite','Lock entire site');field(box,m,'lockMessage','Lock screen message','area');
  box=card('Pause individual forms','These choices take effect when maintenance mode is on. The site lock overrides them.');
- field(box,m,'enabled','Maintenance mode');for(let k of ['pauseReports','pauseSupport','pauseApplications','pauseFeedback'])field(box,m,k);
+ field(box,m,'enabled','Maintenance mode');for(let k of ['pauseReports','pauseSupport','pauseApplications','pauseFeedback'])field(box,m,k,k==='pauseFeedback'?'Pause feedback and anonymous questions':pretty(k));
  field(box,m,'message','Maintenance notice','area')
  }else if(tab===2){box=card('Visitor features','Choose which tools visitors can use.');Object.keys(defaults[0].features).forEach(k=>field(box,f,k))}
  else if(tab===3){box=card('Public service status','Changing the status label alone leaves forms open. Use Maintenance to pause submissions.');
@@ -386,10 +477,10 @@ function draw(){
  else{
  let a=tab===1,people=tab===5;
  if(people)data[0].people??=structuredClone(seedPeople);
- let rows=list();box=card(tabs[tab]);if(people)el(box,'p','All published profiles and IDs are public. Get permission first. A listing grants no site access. Keep the ID unchanged so shared links work.');if(!a&&!people)pick(box,'Feed',Object.values(groups),Object.keys(groups).indexOf(group),i=>{group=Object.keys(groups)[i];idx=0;draw()});
+ let rows=list();box=card(tabs[tab]);if(tab===4&&Object.hasOwn(publicFeeds,group))el(box,'p','Use verified information and aggregate counts only. Add the month or reporting period and a public HTTPS source where available.');if(people)el(box,'p','All published profiles and IDs are public. Get permission first. A listing grants no site access. Keep the ID unchanged so shared links work.');if(!a&&!people)pick(box,'Feed',Object.values(groups),Object.keys(groups).indexOf(group),i=>{group=Object.keys(groups)[i];idx=0;draw()});
  if(rows.length){pick(box,'Selected entry',rows.map((r,i)=>(i+1)+' · '+(r.title||'Untitled')),idx,i=>{idx=i;draw()});box.querySelector('label:last-child select').id='records'}
  let row=el(box,'div','','row');
- btn(row,a?'+ New announcement':'+ Add',()=>{rows.unshift(people?{id:'CR-'+String(1+Math.max(0,...rows.map(r=>Number(/^CR-(\d{1,8})$/.exec(r.id)?.[1]||0)))).padStart(3,'0'),title:'',roles:'',department:'',message:''}:a?{...defaults[1].announcements[0],id:'notice-'+Date.now(),title:'',message:''}:{title:'',message:'',date:local(Date.now()).slice(0,10)});idx=0;draw();change()}).disabled=rows.length>=100;
+ btn(row,a?'+ New announcement':'+ Add',()=>{if(!a&&!people)data[0][group]=rows;rows.unshift(people?{id:'CR-'+String(1+Math.max(0,...rows.map(r=>Number(/^CR-(\d{1,8})$/.exec(r.id)?.[1]||0)))).padStart(3,'0'),title:'',roles:'',department:'',message:''}:a?{...defaults[1].announcements[0],id:'notice-'+Date.now(),title:'',message:''}:{title:'',message:'',date:local(Date.now()).slice(0,10)});idx=0;draw();change()}).disabled=rows.length>=100;
  if(rows.length){
  for(let d of [-1,1])btn(row,d<0?'Move up':'Move down',()=>{rows.splice(idx+d,0,rows.splice(idx,1)[0]);idx+=d;draw();change()}).disabled=!rows[idx+d];
  btn(row,'Delete',()=>{if(confirm('Delete this entry?')){rows.splice(idx,1);idx=Math.max(0,idx-1);draw();change()}},'danger');
@@ -435,11 +526,12 @@ function draw(){
  show()
 }
 function show(){
- if(tab===7)return;
+ if(tab===7||tab===9)return;
  if(tab===6){paperPreview();return}
  preview.replaceChildren();let {maintenance:m,service:v,support:s,features:f}=data[0],locked=m.lockSite;
  function mock(tag,title,message,cls=''){let box=el(preview,'div','','mock '+cls);el(box,'small',tag);el(box,'h2',title);if(message)el(box,'p',message)}
- if(tab===5){let r=list()[idx];if(r){mock(r.id+' · '+r.department,r.title||'New member',[r.roles,r.relationship,r.organization].filter(Boolean).join(' · '));for(let k of ['message','bio','work','research','limits'])if(r[k])el(preview,'p',r[k],'mock');el(preview,'p','#profile/'+r.id)}else el(preview,'p','No profiles listed.')}
+ if(tab===8){const x=readLayout(data[0]);mock('Homepage',x.heading||'ClearReport',x.intro||'Report harmful online behavior or find advice on what to do next.');for(const [id,labels] of Object.entries(mainActions)){let a=el(preview,'div','','mock');el(a,'strong',(x[id+'Label']||labels[0])+' →');el(a,'p',x[id+'Text']||labels[1])}for(let id of x.links)if(!x.locks.includes(id))el(preview,'p',publicRoutes[id]+' →','mock');if(x.locks.length)el(preview,'p','Paused pages · '+x.locks.map(k=>publicRoutes[k]).join(', '))}
+ else if(tab===5){let r=list()[idx];if(r){mock(r.id+' · '+r.department,r.title||'New member',[r.roles,r.relationship,r.organization].filter(Boolean).join(' · '));for(let k of ['message','bio','work','research','limits'])if(r[k])el(preview,'p',r[k],'mock');el(preview,'p','#profile/'+r.id)}else el(preview,'p','No profiles listed.')}
  else if(tab===1||tab===4){let r=list()[idx];if(r){let state=!r.enabled?'Disabled':Date.parse(r.startsAt)>Date.now()?'Scheduled':Date.parse(r.expiresAt)<=Date.now()?'Expired':'Active';
  mock(tab===1?[state,r.priority,r.display].join(' · '):[groups[group],r.date,r.category].filter(Boolean).join(' · '),r.title||'Untitled',r.message||'Your message',tab===1?r.priority+' '+r.display:'');if(tab===4&&r.source)el(preview.lastChild,'p',r.source);if(tab===1&&r.dismissible)el(preview.lastChild,'small','Dismiss');if(locked)el(preview,'p','Site lock is enabled.')}
  else el(preview,'p','No entries in this feed.')}
@@ -465,6 +557,10 @@ function validate(doc,i){
  const validDate=t=>t==null||t===''||typeof t==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?(Z|[+-]\d\d:\d\d)$/i.test(t)&&Number.isFinite(Date.parse(t));
  check(doc&&typeof doc==='object'&&!Array.isArray(doc),'Expected a settings object.');
  check(JSON.stringify(doc,null,2).length+1<=256000,'File exceeds the site size limit.');
+ if(!i&&doc.layout){
+ for(const k of ['links','locks'])check(Array.isArray(doc.layout[k])&&doc.layout[k].every(id=>Object.hasOwn(publicRoutes,id)),'Check page names.');
+ for(const k of ['heading','intro','notice'])check(typeof doc.layout[k]==='string'&&doc.layout[k].length<=300,'Check homepage text.');
+ }
  if(!i&&doc.maintenance){
   const m=doc.maintenance;
   for(let k of ['start','end'])check(validDate(m[k]),'Invalid maintenance time.');
@@ -473,7 +569,7 @@ function validate(doc,i){
  }
  if(!i&&doc.publications!==undefined){
  check(Array.isArray(doc.publications)&&doc.publications.length<=100,'Up to 100 publications.');
- let ids=new Set();for(let item of doc.publications){validatePaper(item);check(!ids.has(item.id),'Duplicate publication link.');ids.add(item.id)}
+ let ids=new Set();for(let item of doc.publications){validatePaper(item);check(validDate(item.publishAt),'Invalid publication time.');check(!ids.has(item.id),'Duplicate publication link.');ids.add(item.id)}
  }
  if(!i){for(let k of ['service','maintenance','features','support']){
  let o=doc[k];check(o&&typeof o==='object'&&!Array.isArray(o),'Missing '+k);
@@ -492,6 +588,7 @@ function validate(doc,i){
  for(let k of ['photo','banner'])check(!p[k]||typeof p[k]==='string'&&/^team\/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)$/i.test(p[k]),prefix+'Use a local image path like team/photo.jpg');
  }}
  for(let key of i?['announcements']:Object.keys(groups)){
+ if(!i&&Object.hasOwn(publicFeeds,key)&&doc[key]===undefined)continue;
  let rows=doc[key],seen=new Set();check(Array.isArray(rows)&&rows.length<=100,'Expected up to 100 entries in '+key);
  rows.forEach((r,j)=>{let prefix=key+' entry '+(j+1)+' · ';
  for(let [k,n] of Object.entries({title:140,message:i?2400:4000,...i?{}:{date:50,category:80,source:240}})){
