@@ -12,7 +12,9 @@
     "pauseApplications": true,
     "pauseFeedback": false,
     "lockSite": false,
-    "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon."
+    "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon.",
+    "scheduled": false,
+    "scheduleLock": false
   },
   "features": {
     "reportingTools": true,
@@ -39,8 +41,34 @@
       "message": "Added public service status, an announcement center, report templates and configurable maintenance controls."
     }
   ],
-  "safetyAlerts": [],
-  "scamWarnings": [],
+  "safetyAlerts": [
+    {
+      "title": "Online Grooming and Manipulation in Gaming Communities",
+      "message": "Be cautious of individuals who offer virtual currency, gifts, exclusive roles or special privileges in exchange for private conversations, personal information or images.\n\nWarning signs include requests for secrecy, pressure to move conversations to private platforms, emotional manipulation and attempts to isolate someone from their friends.\n\nNever feel obligated to provide anything in return for gifts. Report suspicious behaviour through official platform tools Or ClearReport.",
+      "date": "2026-12-20",
+      "category": "Child Safety and Grooming Prevention"
+    }
+  ],
+  "scamWarnings": [
+    {
+      "title": "Malicious Game Downloads",
+      "message": "Someone may contact you through Discord asking you to test a game they are developing. The download could contain malicious software designed to steal personal information or compromise your accounts.\n\nAvoid running unfamiliar executable files, even when sent by a friend's account. Their account may have been compromised",
+      "date": "2026-12-20",
+      "category": "Malware and Account Theft"
+    },
+    {
+      "title": "Fake Roblox Verification and Account Theft",
+      "message": "Scammers may invite you to Discord servers that require Roblox account verification through fraudulent websites. These websites may imitate official Roblox login pages and attempt to steal your account credentials.\n\nNever share browser cookies, verification codes, passwords or recovery information. Avoid scanning QR codes or running scripts provided by strangers.\n\nAlways access Roblox through its official website or application. If you suspect your account has been compromised, change your password, sign out of other sessions and enable two-step verification.",
+      "date": "2026-12-20",
+      "category": "Phishing and Account Theft"
+    },
+    {
+      "title": "Fake Discord Staff and Account Suspension Scam",
+      "message": "Scammers may contact you claiming they accidentally reported your Discord account and that you must contact a supposed staff member to prevent suspension. They may provide convincing screenshots, fake support tickets or urgent deadlines.",
+      "date": "2026-12-20",
+      "category": "Impersonation and phishing"
+    }
+  ],
   "people": [
     {
       "id": "CR-001",
@@ -67,6 +95,41 @@
       "date": "2026-12-20",
       "body": "Online friendships can be just as meaningful as friendships in real life. People meet through games, social media and online communities every day. Unfortunately, these environments can also be used by individuals who want to manipulate, control or exploit others.\n\nOnline manipulation often begins with ordinary conversations. Someone might share your interests, offer emotional support or make you feel particularly important. Over time, their behaviour may change, and they may begin testing your boundaries.\n\nThey might become uncomfortable when you spend time with other friends, ask you to keep conversations private or make you feel guilty for refusing certain requests. Some individuals use gifts, money or virtual items to create a sense of obligation.\n\nGrooming can involve gradually building trust with a young person to prepare them for exploitation or abuse. This process can happen over days, weeks, months or even longer. The person responsible may present themselves as a friend, romantic partner or trusted member of a community.\n\nOne of the difficulties with recognising grooming is that the person experiencing it may genuinely care about and trust the individual involved. They may believe that others misunderstand their relationship or feel responsible for protecting it.\n\nThis is why approaching someone with accusations or demanding that they immediately end a friendship can sometimes make them less willing to discuss what is happening.\n\nIf you are concerned about a friend, try asking how they feel about the relationship. Listen to their experiences without judging them. Remind them that they are allowed to refuse requests, spend time with other people and make their own decisions. If a minor may be at risk, involve a trusted adult or an appropriate safeguarding service.\n\nIf someone is pressuring you personally, remember that you do not owe them anything because they have given you attention, gifts or emotional support.\n\nYou can end a conversation, block an account or leave a community whenever you feel uncomfortable. Where safe, preserve relevant messages, usernames, profile links and dates. Never download, save or redistribute sexual images involving minors.\n\nReport concerning behaviour through the platform's official reporting system and speak with someone you trust. If someone is in immediate danger, contact local emergency services.\n\nIt is also important to understand that individual warning signs do not automatically establish that someone is engaging in grooming. Context, repeated behaviour and available evidence should always be considered. Public accusations without sufficient evidence can cause additional harm.\n\nOnline safety is a shared responsibility. Platform operators, community moderators, parents, trusted adults and individual users all have a role in creating safer online environments.\n\nNobody deserves to be manipulated, threatened or exploited. Regardless of how long you have known someone or what you have previously agreed to, you always have the right to change your mind and establish new boundaries.",
       "sources": "https://learning.nspcc.org.uk/safeguarding-child-protection/grooming\nhttps://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/online-grooming/\nhttps://www.esafety.gov.au/report/how-to-collect-evidence"
+    }
+  ],
+  "layout": {
+    "heading": "",
+    "intro": "",
+    "notice": "This page is under maintenance. Please try again later.",
+    "links": [
+      "centre",
+      "check",
+      "follow",
+      "ask",
+      "trust"
+    ],
+    "locks": [],
+    "reportLabel": "",
+    "reportText": "",
+    "helpLabel": "",
+    "helpText": "",
+    "talkLabel": "",
+    "talkText": "",
+    "resourcesLabel": "",
+    "resourcesText": ""
+  },
+  "months": [
+    {
+      "title": "December 2026 Transparency Report",
+      "message": "ClearReport is establishing its monthly transparency reporting process. Future reports will include submission volumes, common safety concerns and service improvements while protecting reporter privacy.",
+      "date": "2026-12-20"
+    }
+  ],
+  "plans": [
+    {
+      "title": "Upcoming ClearReport Improvements",
+      "message": "Planned improvements include CAPTCHA protection, improved reporting accessibility, expanded safety research, additional platform guides, multilingual support and enhanced transparency reporting.",
+      "date": "2026-12-20"
     }
   ]
 }
