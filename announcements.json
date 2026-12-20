@@ -14,7 +14,7 @@
     },
     {
       "id": "maintenance-example",
-      "enabled": false,
+      "enabled": true,
       "title": "Scheduled maintenance",
       "message": "Some website features may be temporarily unavailable.",
       "priority": "warning",
