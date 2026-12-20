@@ -1,0 +1,490 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; script-src 'sha256-fNwK07MQdZdpVjygiN9cWFYems4GfVMqLNBTRqHk9kg='; style-src 'unsafe-inline'">
+<title>ClearReport • Site controls</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#fafafa;font:15px/1.5 system-ui;color-scheme:dark}header,.row,nav,.toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #444;padding:16px 5%;font-size:19px;letter-spacing:-.6px}header b{margin-right:auto}b span{color:#d1baff}main{max-width:1180px;width:92%;margin:36px auto}small,.tag{font:12px monospace;letter-spacing:1px;text-transform:uppercase;color:#d1baff}h1{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-1.6px}p{color:#ccc;margin:6px 0 16px}h2{font-size:20px;margin:0 0 12px}nav{margin:24px 0;border-bottom:1px solid #555;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #666;background:#111;border-radius:6px;padding:10px 13px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:white;background:#29282b}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#ccc}nav [aria-pressed=true]{border-color:#d1baff;color:white}button.primary{color:#101010;background:#e1d3ff;border-color:#e1d3ff}button.primary:hover{background:white}section,aside{min-width:0}article,aside{padding:22px;border:1px solid #454549;background:#171719;border-radius:10px;margin-bottom:16px}aside{position:sticky;top:16px} .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}label{display:block;font-weight:550;margin:14px 0}input,textarea,select{display:block;width:100%;margin-top:7px;font-weight:400;background:#09090a}textarea{resize:vertical;min-height:94px}.toggle{justify-content:space-between;margin:0;padding:13px 0;border-top:1px solid #39393a;cursor:pointer}.toggle input{appearance:none;cursor:pointer;border-radius:30px;width:44px;background:#38383d;padding:3px;margin:0}.toggle input:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white;transition:transform .16s}.toggle input:checked{background:#d1baff}.toggle input:checked:before{transform:translateX(18px);background:#121212}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #decaff;outline-offset:3px}.row>*{flex:1;min-width:0}.row button{flex:auto}.danger,#error{color:#ffb5a8}.mock{background:#050505;padding:16px;border:1px solid #555;border-radius:6px;margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}.mock p{margin-bottom:0}.mock h2{margin-top:10px}.popup{margin:20px 6%;border-top:3px solid #cdb3ff}.warning{border-color:#ffd483}.critical{border-color:#ff938a}.status{border-top:1px solid #494949;padding:10px 0;display:flex;justify-content:space-between;gap:6px}.ok{color:#b4edc1}#note{color:#dccaff}button:disabled{opacity:.5;cursor:default}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}aside{position:static}article,aside{padding:16px}nav button{padding:10px 7px}.row label{flex-basis:100%;margin:4px 0}header small{display:none}main{margin:20px auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}body:not(.connected) main{max-width:510px;margin-top:8vh}body:not(.connected) nav,body:not(.connected) .grid,body:not(.connected) #intro,#load{display:none!important}#sync{overflow-wrap:anywhere}header a{color:white;font-size:14px}
+body.inside header,body.inside main>h1,body.inside #intro{display:none}
+body.inside.connected main{margin:14px auto 50px}
+body.inside.connected main>article{margin-top:0!important;padding:14px 18px}
+body.inside #online h2{font-size:15px;overflow-wrap:anywhere}
+body.inside #online .toggle{font-size:14px;padding:9px 0}
+body.inside nav{margin:12px 0 16px}
+body.inside #sync{font-size:14px}
+body.inside #key{font-size:16px}
+body.inside #connect{width:100%}
+body.inside:not(.connected) main{margin-top:clamp(16px,7vh,80px)}
+@media(max-width:500px){body.inside #online button{font-size:13px;padding:10px}body.inside article{padding:14px}}
+</style>
+<header><b>Clear<span>Report</span></b><a href="./index.html">Back to site</a><button id="load">Import JSON</button><input hidden style="display:none" type=file multiple accept=".json" id="files"></header>
+<main><h1>Site controls</h1><p id="intro">Connect to load your current settings. Enable auto-publish to commit edits after 10 seconds of inactivity.</p>
+<article style="margin:22px auto 0">
+<div id="setup" hidden><h2>Connect to GitHub</h2>
+<p>ClearReport-Report/ClearReport · main</p>
+<label>Fine-grained GitHub token<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Only for this session"></label>
+<p>Site owners only. Use a token limited to this repository with Contents read and write. The token goes directly to GitHub and stays in memory for this session. Decline any browser prompt to save it.</p>
+<button disabled class="primary" id="connect">Connect &amp; load settings</button></div>
+<div id="online" hidden><h2 id="target"></h2><label class="toggle">Auto-publish changes<input id="auto" type="checkbox" autocomplete="off"></label>
+<button class="primary" id="publish">Publish now</button> <button id="disconnect">Disconnect</button></div>
+<div id="sync" role="status" style="margin-top:12px;color:#dfcfff;overflow-wrap:anywhere">Enter your token to open the editor.</div></article>
+<nav aria-label="Settings"></nav><div class="grid"><section></section><aside><small>Visitor preview</small><div id="preview"></div>
+<div id="exports"></div><p role="alert" id="error"></p><p role="status" id="note">Using bundled settings.</p>
+<p>Use downloads for backups. All published settings are public.</p></aside></div></main>
+<script>
+function publicRoster(rows){
+ if(!Array.isArray(rows))return rows;
+ return rows.map(p=>p?.id==='CR-001'&&p.title==='Mewkiz'?{...p,title:'Zakarie Lok',bio:typeof p.bio==='string'?p.bio.replace('I’m Mewkiz,','I’m Zakarie Lok,'):p.bio}:p);
+}
+const rolesByDepartment={"Research & development": ["Independent Researcher", "Researcher", "Safety Research", "Online Safety Researcher", "Research Assistant", "Research Coordinator", "Data Analyst", "User Researcher"], "Child safety & safeguarding": ["Child Safety Researcher", "Safeguarding Lead", "Youth Safety Educator", "Grooming Prevention Researcher", "Family Safety Advisor", "Child Protection Specialist"], "Trust & safety": ["Trust and Safety Analyst", "Safety Operations Lead", "Platform Policy Specialist", "Risk Analyst", "Escalation Coordinator", "Abuse Prevention Specialist"], "Moderation & community": ["Community Moderator", "Content Moderator", "Community Manager", "Moderator Trainer", "Gaming Safety Specialist", "Community Support", "Appeals Reviewer"], "Reports & evidence": ["Report Reviewer", "Reviewer", "Intake Coordinator", "Case Coordinator", "Digital Evidence Analyst", "Evidence Documentation Assistant", "Quality Reviewer"], "Support & wellbeing": ["Support", "Support Volunteer", "Peer Support Coordinator", "Victim Support Liaison", "Digital Wellbeing Educator", "Resource Directory Maintainer"], "Privacy & security": ["Privacy Researcher", "Data Protection Coordinator", "Security Engineer", "Account Safety Specialist", "Identity Protection Researcher", "Incident Response Coordinator"], "Fraud & impersonation": ["Scam Researcher", "Fraud Analyst", "Phishing Analyst", "Impersonation Researcher", "Social Engineering Researcher"], "Emerging risks": ["AI Safety Researcher", "Synthetic Media Analyst", "Disinformation Researcher", "Online Harassment Researcher", "Hate Speech Researcher", "Extremism Prevention Researcher"], "Education & outreach": ["Safety Educator", "Workshop Facilitator", "School Liaison", "Parent Outreach Coordinator", "Training Coordinator", "Digital Literacy Specialist"], "Policy & ethics": ["Policy Researcher", "Ethics Reviewer", "Transparency Analyst", "Accessibility Advocate", "Community Guidelines Writer"], "Engineering & design": ["Programmer", "Website Developer", "Frontend Developer", "Backend Developer", "UI/UX Designer", "Accessibility Tester", "Software Tester", "Site Maintainer"], "Communications & language": ["Documentation Writer", "Editor", "Translation and Localization", "Translator", "Communications Coordinator", "Content Designer"], "Operations & partnerships": ["Volunteer Coordinator", "Project Manager", "Partnership Coordinator", "External Advisor", "Community Liaison", "Partner Representative"], "Leadership & affiliation": ["Founder", "Co-founder", "Director", "Team Lead", "Rayward worker"]};
+const seedPeople=[{
+"id":"CR-001","title":"Zakarie Lok","department":"Research & development","roles":"Founder, Programmer, Independent Researcher",
+"message":"I created ClearReport to make it easier to explain what happened online, especially when a conversation moves between games, servers and private messages.",
+"bio":"I’m Zakarie Lok, the person behind ClearReport. Right now I run the site on my own. I design the pages, write the code and research online safety in gaming communities.\n\nOne question guides my work. If someone leaves a game and the conversation continues on Discord, how can they explain the whole story without starting over? That’s why a single report can include several platforms and a timeline.",
+"work":"As founder, I decide what ClearReport should cover and how to explain its limits.\nAs programmer, I build the report form, evidence organizer and safety tools. I work on mobile layouts and keyboard navigation so people can use them on different devices.\nAs an independent researcher, I study how unwanted contact, impersonation and pressure to keep secrets can develop across platforms. I use those questions to shape the guidance and reporting options.",
+"research":"How requests for secrecy, gifts or pressure to move into private chats can affect a person’s boundaries.\nHow impersonators use familiar names and fake support messages to gain trust.\nHow to record dates, account IDs and message context while leaving unrelated personal details out.\nHow friends can describe what they saw and distinguish it from what someone told them.",
+"limits":"A username can change or be copied. A screenshot can miss part of a conversation. I want reports to make clear what someone observed and where they’re unsure. A report alone doesn’t establish guilt. I can’t ban accounts on other platforms or guarantee an investigation.",
+"photo":"","banner":""
+}]
+;
+
+const defaults=[{
+  "service": {
+    "status": "unknown",
+    "message": "",
+    "updatedAt": null
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": "Report submissions are temporarily paused. You can still read advice and prepare a draft.",
+    "pauseReports": true,
+    "pauseSupport": true,
+    "pauseApplications": true,
+    "pauseFeedback": false,
+    "lockSite": false,
+    "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon."
+  },
+  "features": {
+    "reportingTools": true,
+    "education": true,
+    "radio": true,
+    "supportRequests": true,
+    "teamApplications": true,
+    "quickExit": true,
+    "reportTemplates": true
+  },
+  "support": {
+    "availability": "accepting",
+    "message": "Support requests can be submitted. Response times are not guaranteed."
+  },
+  "updates": [
+    {
+      "date": "2026-12-18",
+      "title": "Reporting improvements",
+      "message": "High contrast, searchable reporting services and a full report preview are now available."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Website controls and updates",
+      "message": "Added public service status, an announcement center, report templates and configurable maintenance controls."
+    }
+  ],
+  "safetyAlerts": [],
+  "scamWarnings": []
+}
+,{
+  "announcements": [
+    {
+      "id": "welcome-update",
+      "enabled": false,
+      "title": "Welcome to ClearReport",
+      "message": "The announcement system is now available.",
+      "priority": "info",
+      "display": "banner",
+      "dismissible": true,
+      "startsAt": null,
+      "expiresAt": null,
+      "revision": 1
+    },
+    {
+      "id": "maintenance-example",
+      "enabled": false,
+      "title": "Scheduled maintenance",
+      "message": "Some website features may be temporarily unavailable.",
+      "priority": "warning",
+      "display": "popup",
+      "dismissible": true,
+      "startsAt": null,
+      "expiresAt": null,
+      "revision": 1
+    }
+  ]
+}
+];
+let data=structuredClone(defaults),tab=1,idx=0,group='updates',dirty=[false,false];
+const $=s=>document.querySelector(s),section=$('section'),preview=$('#preview'),names=['config.json','announcements.json'],tabs=['Maintenance','Announcements','Features','Service & support','News & alerts','Our team','Research'],groups={updates:'Site updates',safetyAlerts:'Safety alerts',scamWarnings:'Scam warnings'};
+const statuses=['unknown','operational','degraded','maintenance','outage'],availability=['accepting','limited','unavailable'];
+const file=()=>Number(tab===1),list=()=>tab===5?data[0].people:tab===1?data[1].announcements:data[0][group];
+function el(parent,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+function btn(parent,title,fn,cls=''){let b=el(parent,'button',title,cls);b.onclick=fn;return b}
+function note(msg='',err=''){$('#note').textContent=msg;$('#error').textContent=err}
+function card(title,desc){let box=el(section,'article');el(box,'h2',title);if(desc)el(box,'p',desc);return box}
+const pretty=s=>s.replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase());
+function local(t){if(!t)return '';let d=new Date(t);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,23)}
+function change(){dirty[file()]=true;note('Unsaved edits in '+names[file()]);show();schedule()}
+function field(box,obj,key,label=pretty(key),type='text',limit=2000){
+ let toggle=typeof obj[key]==='boolean',select=Array.isArray(type),wrap=el(box,'label',label,toggle?'toggle':''),input=el(wrap,select?'select':type==='area'?'textarea':'input');
+ if(select)type.forEach(x=>el(input,'option',pretty(x)).value=x);
+ else if(type!=='area')input.type=toggle?'checkbox':type;
+ if(toggle)input.checked=obj[key];else input.value=type==='datetime-local'?local(obj[key]):obj[key]??'';
+ if(type==='datetime-local')input.step='any';if(type==='number')input.min=1;input.maxLength=limit;
+ input.oninput=()=>{let v=input.value;obj[key]=toggle?input.checked:type==='number'?Number(v):type==='datetime-local'?v?new Date(v).toISOString():null:v;change();if(key==='title')$('#records').options[idx].textContent=(idx+1)+' · '+(v||'Untitled')};
+ return input
+}
+function pick(box,caption,items,selected,fn){let s=el(el(box,'label',caption),'select');items.forEach(x=>el(s,'option',x));s.selectedIndex=selected;s.onchange=()=>fn(s.selectedIndex)}
+const paperFields={id:48,title:140,topic:70,author:32,summary:450,body:30000,sources:4000,date:10};
+function safeCitation(value){
+ try{let u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&/^https:\/\//i.test(value)&&!/[\s<>]/.test(value)}catch{return false}
+}
+const citations=p=>p.sources.split('\n').map(s=>s.trim()).filter(Boolean);
+function validatePaper(p){
+ for(const [key,n] of Object.entries(paperFields))if(typeof p?.[key]!=='string'||p[key].length>n||(key!=='sources'&&!p[key].trim()))throw Error('Check article '+key+' (up to '+n+' characters).');
+ if(!/^[a-z0-9][a-z0-9-]*$/.test(p.id)||!/^[\w-]+$/.test(p.author))throw Error('Check article link and author ID.');
+ if(!/^\d{4}-\d\d-\d\d$/.test(p.date)||!Number.isFinite(Date.parse(p.date))||new Date(p.date).toISOString().slice(0,10)!==p.date)throw Error('Choose a valid date.');
+ if(!citations(p).every(safeCitation))throw Error('Use one complete HTTPS source link per line.');
+ return true
+}
+function paperNode(root,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;root.append(e);return e}
+function articleContent(root,p){
+ for(let chunk of p.body.split(/\n\s*\n/)){
+  const part=chunk.trim();if(!part)continue;
+  const heading=part.startsWith('## ');
+  paperNode(root,heading?'h2':'p',heading?part.slice(3):part,'paperText')
+ }
+ if(citations(p).length){
+  paperNode(root,'h2','Sources');
+  let list=paperNode(root,'ol');
+  for(const s of citations(p)){
+   let row=paperNode(list,'li');
+   if(!safeCitation(s)){row.textContent=s;continue}
+   let a=paperNode(row,'a',s);a.href=s;a.target='_blank';a.rel='noopener noreferrer'
+  }
+ }
+}
+let draft=null,edited=false,originalId='';
+function newPaper(){
+ return {id:'post-'+Date.now().toString(36),author:data[0].people?.[0]?.id||'',title:'',topic:'',summary:'',date:local(Date.now()).slice(0,10),body:'',sources:''}
+}
+function switchPaper(p){
+ if(edited&&!confirm('Discard the changes in this draft?'))return;
+ draft=p?structuredClone(p):newPaper();originalId=p?.id||'';edited=false;draw();note('Only Publish article or Update article can send this draft to GitHub.')
+}
+function paperPreview(){
+ preview.replaceChildren();$('#exports').replaceChildren();if(!draft)return;
+ let reader=el(preview,'div','','mock');
+ el(reader,'small',draft.topic||'Topic');el(reader,'h2',draft.title||'Untitled article');
+ el(reader,'p',(data[0].people?.find(p=>p.id===draft.author)?.title||'Choose an author')+' · '+draft.date);
+ el(reader,'strong',draft.summary);articleContent(reader,draft)
+}
+async function commitArticle(remove=false){
+ if(!session||busy)return;
+ const s=session;
+ try{
+  if(pending().length)throw Error('Publish your other settings first. This article draft stays here.');
+  let next=structuredClone(data[0]);next.publications??=[];
+  if(remove){if(!originalId)return;next.publications=next.publications.filter(p=>p.id!==originalId)}
+  else{
+   validatePaper(draft);
+   if(!next.people?.some(p=>p.id===draft.author))throw Error('Select a current author.');
+   if(!originalId&&next.publications.some(p=>p.id===draft.id))throw Error('This link is already in use.');
+   if(originalId)next.publications=next.publications.map(p=>p.id===originalId?structuredClone(draft):p);
+   else next.publications.unshift(structuredClone(draft))
+  }
+  validate(next,0);
+  if(!confirm(remove?'Remove this article from the site? Earlier commits remain in GitHub history.':'Publish “'+draft.title+'” publicly on GitHub?'))return;
+  setBusy(true);$('main').inert=true;statusLine.textContent='Saving publication…';
+  let text=serial(next);
+  const result=await request(s,0,{branch:s.branch,message:remove?'Remove ClearReport article':'Publish ClearReport article',sha:s.sha[0],content:encode(text)});
+  if(!result.content?.sha)throw Error('Confirm the commit on GitHub before retrying.');
+  s.sha[0]=result.content.sha;s.original[0]=text;data[0]=next;dirty[0]=false;edited=false;
+  if(remove){draft=null;originalId=''}else originalId=draft.id;
+  statusLine.textContent='Committed. Waiting for GitHub Pages to deploy.';draw();note(remove?'Article removed.':'Article committed. Link after deployment is #article/'+originalId)
+ }catch(err){note('',err.message);statusLine.textContent='Article change unconfirmed. Verify on GitHub before retrying.'}
+ finally{setBusy(false)}
+}
+function writer(){
+ if(!draft)draft=newPaper();
+ let box=card('Research & Publications','Drafts stay in this tab, even with auto-publish on. Download a copy before closing. Never include private reports or identifying evidence.');
+ const bar=el(box,'div','','row');btn(bar,'New article',()=>switchPaper(null));
+ btn(bar,'Download draft',()=>{let a=document.createElement('a');a.download='article-draft.json';a.href=URL.createObjectURL(new Blob([serial(draft)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
+ const upload=el(el(box,'label','Open local draft'),'input');upload.type='file';upload.accept='.json';
+ upload.onchange=async()=>{
+  const f=upload.files[0];if(!f)return;
+  try{if(f.size>500000)throw Error();const raw=JSON.parse(await f.text()),copy={};
+   for(const [k,n] of Object.entries(paperFields)){if(typeof raw[k]!=='string'||raw[k].length>n)throw Error();copy[k]=raw[k]}
+   if(edited&&!confirm('Replace this draft?'))return;
+   const existing=data[0].publications?.find(p=>p.id===copy.id);
+   if(existing&&!confirm('Open as an edit of “'+existing.title+'”?'))return;
+   draft=copy;originalId=existing?.id||'';edited=true;tab=6;draw()
+  }catch{note('','Select a ClearReport article draft file.')}
+ };
+ const posts=data[0].publications||[];
+ if(posts.length){el(box,'h3','Published articles');for(const p of posts)btn(box,p.title,()=>switchPaper(p)).style.cssText='display:block;margin:6px 0;overflow-wrap:anywhere'}
+ box=card(originalId?'Edit publication':'New article');
+ function input(k,label,type='text'){
+  const node=field(box,draft,k,label,type,paperFields[k]);
+  node.oninput=()=>{draft[k]=node.value;edited=true;paperPreview()};return node
+ }
+ input('title','Article title');input('topic','Topic');input('date','Publication date · visible immediately on publish','date');
+ let author=el(el(box,'label','Author'),'select');el(author,'option','Choose team member').value='';
+ for(let p of data[0].people||[])el(author,'option',p.title).value=p.id;
+ author.value=draft.author;author.onchange=()=>{draft.author=author.value;edited=true;paperPreview()};
+ input('id','Link ending · lowercase letters, digits and hyphens').readOnly=!!originalId;
+ input('summary','Short summary','area');
+ input('body','Article · separate paragraphs with blank lines. Start a heading with ## followed by a space.','area').style.minHeight='320px';
+ input('sources','Sources · one HTTPS link per line (optional)','area');
+ const actions=el(box,'div','','row');btn(actions,originalId?'Update article':'Publish article',()=>commitArticle(),'primary');if(originalId)btn(actions,'Remove article',()=>commitArticle(true),'danger');
+ el(box,'p','Published text and previous versions are public in GitHub history.');paperPreview()
+}
+function draw(){
+ section.replaceChildren();$('nav').replaceChildren();tabs.forEach((t,i)=>btn($('nav'),t,()=>{tab=i;idx=0;draw()}).setAttribute('aria-pressed',i===tab));
+ let {maintenance:m,features:f,support:s,service:v}=data[0],box;
+ if(tab===6){writer();return}
+ if(tab===0){
+ box=card('Site lock','Replace the visitor interface with a maintenance screen. Direct Formspree requests remain possible.');
+ field(box,m,'lockSite','Lock entire site');field(box,m,'lockMessage','Lock screen message','area');
+ box=card('Pause individual forms','These choices take effect when maintenance mode is on. The site lock overrides them.');
+ field(box,m,'enabled','Maintenance mode');for(let k of ['pauseReports','pauseSupport','pauseApplications','pauseFeedback'])field(box,m,k);
+ field(box,m,'message','Maintenance notice','area')
+ }else if(tab===2){box=card('Visitor features','Choose which tools visitors can use.');Object.keys(defaults[0].features).forEach(k=>field(box,f,k))}
+ else if(tab===3){box=card('Public service status','Changing the status label alone leaves forms open. Use Maintenance to pause submissions.');
+ field(box,v,'status','Status',statuses);field(box,v,'message','Status message','area');field(box,v,'updatedAt','Updated at · local time','datetime-local');
+ box=card('Support desk','Unavailable pauses support requests. Limited still accepts them.');field(box,s,'availability','Availability',availability);field(box,s,'message','Support message','area')}
+ else{
+ let a=tab===1,people=tab===5;
+ if(people)data[0].people??=structuredClone(seedPeople);
+ let rows=list();box=card(tabs[tab]);if(people)el(box,'p','All published profiles and IDs are public. Get permission first. A listing grants no site access. Keep the ID unchanged so shared links work.');if(!a&&!people)pick(box,'Feed',Object.values(groups),Object.keys(groups).indexOf(group),i=>{group=Object.keys(groups)[i];idx=0;draw()});
+ if(rows.length){pick(box,'Selected entry',rows.map((r,i)=>(i+1)+' · '+(r.title||'Untitled')),idx,i=>{idx=i;draw()});box.querySelector('label:last-child select').id='records'}
+ let row=el(box,'div','','row');
+ btn(row,a?'+ New announcement':'+ Add',()=>{rows.unshift(people?{id:'CR-'+String(1+Math.max(0,...rows.map(r=>Number(/^CR-(\d{1,8})$/.exec(r.id)?.[1]||0)))).padStart(3,'0'),title:'',roles:'',department:'',message:''}:a?{...defaults[1].announcements[0],id:'notice-'+Date.now(),title:'',message:''}:{title:'',message:'',date:local(Date.now()).slice(0,10)});idx=0;draw();change()}).disabled=rows.length>=100;
+ if(rows.length){
+ for(let d of [-1,1])btn(row,d<0?'Move up':'Move down',()=>{rows.splice(idx+d,0,rows.splice(idx,1)[0]);idx+=d;draw();change()}).disabled=!rows[idx+d];
+ btn(row,'Delete',()=>{if(confirm('Delete this entry?')){rows.splice(idx,1);idx=Math.max(0,idx-1);draw();change()}},'danger');
+ let r=rows[idx];box=card('Entry '+(idx+1));if(a)field(box,r,'enabled','Enable announcement');
+ if(people){
+ field(box,r,'title','Public name','text',80);field(box,r,'id','Public staff ID','text',32);
+ const deptField=field(box,r,'department','Department','text',80);
+ deptField.setAttribute('list','deptChoices');let choices=el(box,'datalist');choices.id='deptChoices';
+ for(let name of Object.keys(rolesByDepartment))el(choices,'option').value=name;
+ const roleField=field(box,r,'roles','Roles · separate custom roles with commas','text',240);
+ const roleChoice=el(el(box,'label','Add a role'),'select');
+ el(roleChoice,'option','Choose a role…').value='';
+ for(let [dept,items] of Object.entries(rolesByDepartment)){
+  const g=el(roleChoice,'optgroup');g.label=dept;
+  for(let item of items)el(g,'option',item).value=item
+ }
+ roleChoice.onchange=()=>{
+  const value=roleChoice.value;roleChoice.value='';if(!value)return;
+  const items=r.roles.split(',').map(x=>x.trim()).filter(Boolean);
+  if(!items.some(x=>x.toLowerCase()===value.toLowerCase()))items.push(value);
+  if(items.join(', ').length>240){note('','Roles must fit within 240 characters.');return}
+  if(!r.department.trim())deptField.value=r.department=Object.keys(rolesByDepartment).find(k=>rolesByDepartment[k].includes(value));
+  roleField.value=r.roles=items.join(', ');change()
+ };
+ el(box,'p','Affiliated/Partnered refers to this person’s relationship with ClearReport. Only list confirmed relationships with permission.');
+ let rel=el(el(box,'label','Public relationship'),'select');
+ for(let v of ['','Independent','Affiliated','Partnered','Affiliated/Partnered'])el(rel,'option',v||'Unlisted').value=v;
+ rel.value=r.relationship||'';
+ rel.onchange=()=>{r.relationship=rel.value;if(!rel.value||rel.value==='Independent')delete r.organization;draw();change()};
+ if(r.relationship&&r.relationship!=='Independent')field(box,r,'organization','Organization or project (optional)','text',120);
+ field(box,r,'message','Short introduction','area',600);
+ for(let [k,label] of [['bio','About me'],['work','What I do · one item per line'],['research','Research · one item per line'],['limits','Approach to reports']])field(box,r,k,label,'area',4000);
+ el(box,'p','Optional images. Upload to the team folder on GitHub, then enter a path like team/profile.webp. Use simple filenames without spaces.');
+ field(box,r,'photo','Profile picture');field(box,r,'banner','Profile banner');
+ }else{
+ field(box,r,'title','Title','text',140);field(box,r,'message','Message','area',a?2400:4000);
+ if(a){row=el(box,'div','','row');field(row,r,'priority','Priority',['info','warning','critical']);field(row,r,'display','Display',['banner','popup']);field(box,r,'dismissible','Allow dismissal');
+ el(box,'p','Optional schedule in your local time. Leave both blank to run continuously.');
+ field(box,r,'startsAt','Start','datetime-local');field(box,r,'expiresAt','End','datetime-local');
+ field(box,r,'id','Unique ID','text',80);field(box,r,'revision','Revision · increase to show again','number')
+ }else{field(box,r,'date','Date','text',50);field(box,r,'category','Category','text',80);field(box,r,'source','Source','text',240)}
+ }}}
+ show()
+}
+function show(){
+ if(tab===6){paperPreview();return}
+ preview.replaceChildren();let {maintenance:m,service:v,support:s,features:f}=data[0],locked=m.lockSite;
+ function mock(tag,title,message,cls=''){let box=el(preview,'div','','mock '+cls);el(box,'small',tag);el(box,'h2',title);if(message)el(box,'p',message)}
+ if(tab===5){let r=list()[idx];if(r){mock(r.id+' · '+r.department,r.title||'New member',[r.roles,r.relationship,r.organization].filter(Boolean).join(' · '));for(let k of ['message','bio','work','research','limits'])if(r[k])el(preview,'p',r[k],'mock');el(preview,'p','#profile/'+r.id)}else el(preview,'p','No profiles listed.')}
+ else if(tab===1||tab===4){let r=list()[idx];if(r){let state=!r.enabled?'Disabled':Date.parse(r.startsAt)>Date.now()?'Scheduled':Date.parse(r.expiresAt)<=Date.now()?'Expired':'Active';
+ mock(tab===1?[state,r.priority,r.display].join(' · '):[groups[group],r.date,r.category].filter(Boolean).join(' · '),r.title||'Untitled',r.message||'Your message',tab===1?r.priority+' '+r.display:'');if(tab===4&&r.source)el(preview.lastChild,'p',r.source);if(tab===1&&r.dismissible)el(preview.lastChild,'small','Dismiss');if(locked)el(preview,'p','Site lock is enabled.')}
+ else el(preview,'p','No entries in this feed.')}
+ else{
+ mock('ClearReport',locked?'Site locked':m.enabled?'Maintenance':v.status==='unknown'?'Status not published':pretty(v.status),locked?m.lockMessage:m.enabled?m.message:v.message);
+ if(tab===3&&!locked)mock('Support',pretty(s.availability),s.message);
+ for(let [k,off] of Object.entries({Reports:false,Support:!f.supportRequests||s.availability==='unavailable',Applications:!f.teamApplications,Feedback:false})){
+ let paused=locked||off||m.enabled&&m['pause'+k],row=el(preview,'div',k,'status');el(row,'span',paused?'Paused':'Open',paused?'danger':'ok')}
+ if(tab===2)el(preview,'p',Object.keys(defaults[0].features).filter(k=>f[k]).map(pretty).join(' · ')||'All features off')
+ }
+ let ex=$('#exports');ex.replaceChildren();for(let i of [file(),1-file()])btn(ex,'Download '+names[i]+(dirty[i]?' •':''),()=>save(i),i===file()?'primary':'').style.cssText='width:100%;margin:6px 0'
+}
+function validate(doc,i){
+ function check(ok,msg){if(!ok)throw Error(names[i]+' — '+msg)}
+ const validDate=t=>t==null||t===''||typeof t==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?(Z|[+-]\d\d:\d\d)$/i.test(t)&&Number.isFinite(Date.parse(t));
+ check(doc&&typeof doc==='object'&&!Array.isArray(doc),'Expected a settings object.');
+ check(JSON.stringify(doc,null,2).length+1<=256000,'File exceeds the site size limit.');
+ if(!i&&doc.publications!==undefined){
+ check(Array.isArray(doc.publications)&&doc.publications.length<=100,'Up to 100 publications.');
+ let ids=new Set();for(let item of doc.publications){validatePaper(item);check(!ids.has(item.id),'Duplicate publication link.');ids.add(item.id)}
+ }
+ if(!i){for(let k of ['service','maintenance','features','support']){
+ let o=doc[k];check(o&&typeof o==='object'&&!Array.isArray(o),'Missing '+k);
+ for(let [key,d] of Object.entries(defaults[0][k]))check(key==='updatedAt'?validDate(o[key]):typeof o[key]===typeof d&&(typeof d!=='string'||o[key].length<=2000),'Check '+k+' / '+key)}
+ check(statuses.includes(doc.service.status)&&availability.includes(doc.support.availability),'Invalid status or support availability.')}
+ if(!i&&doc.people!==undefined){
+ check(Array.isArray(doc.people)&&doc.people.length<=100,'Use up to 100 team members.');
+ let ids=new Set();
+ for(const [j,p] of doc.people.entries()){
+ const prefix='Team member '+(j+1)+' · ';
+ check(p&&typeof p.id==='string'&&/^[\w-]{1,32}$/.test(p.id)&&!ids.has(p.id.toLowerCase()),prefix+'Provide a unique ID using letters, numbers, underscores or hyphens.');ids.add(p.id.toLowerCase());
+ for(let [k,n] of Object.entries({title:80,roles:240,department:80,message:600}))check(typeof p[k]==='string'&&p[k].replaceAll(',','').trim()&&p[k].length<=n,prefix+'Check '+k);
+ check(['','Independent','Affiliated','Partnered','Affiliated/Partnered'].includes(p.relationship??''),prefix+'Check relationship.');
+ check(!p.organization||(typeof p.organization==='string'&&p.organization.length<=120&&p.relationship&&p.relationship!=='Independent'),prefix+'Check organization.');
+ for(let k of ['bio','work','research','limits'])check(p[k]==null||typeof p[k]==='string'&&p[k].length<=4000,prefix+'Check '+k);
+ for(let k of ['photo','banner'])check(!p[k]||typeof p[k]==='string'&&/^team\/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)$/i.test(p[k]),prefix+'Use a local image path like team/photo.jpg');
+ }}
+ for(let key of i?['announcements']:Object.keys(groups)){
+ let rows=doc[key],seen=new Set();check(Array.isArray(rows)&&rows.length<=100,'Expected up to 100 entries in '+key);
+ rows.forEach((r,j)=>{let prefix=key+' entry '+(j+1)+' · ';
+ for(let [k,n] of Object.entries({title:140,message:i?2400:4000,...i?{}:{date:50,category:80,source:240}})){
+ let required=k==='title'||k==='message',val=r?.[k];check(!required&&val==null||typeof val==='string'&&(!required||val.trim())&&val.length<=n,prefix+'Check '+k)}
+ if(i){check(typeof r.id==='string'&&/^[a-z0-9._-]{1,80}$/i.test(r.id)&&!seen.has(r.id),prefix+'Use a unique ID with letters, numbers, dots, underscores or hyphens.');seen.add(r.id);
+ check(typeof r.enabled==='boolean'&&typeof r.dismissible==='boolean'&&['info','warning','critical'].includes(r.priority)&&['banner','popup'].includes(r.display)&&Number.isSafeInteger(r.revision)&&r.revision>=1,prefix+'Check display settings and revision.');
+ check(validDate(r.startsAt)&&validDate(r.expiresAt)&&(!r.startsAt||!r.expiresAt||Date.parse(r.startsAt)<Date.parse(r.expiresAt)),prefix+'End must be after start.')}
+ })}
+}
+function save(i){try{
+ validate(data[i],i);if(!i&&data[0].maintenance.lockSite&&!confirm('This export locks the entire visitor site once published. Continue?'))return;
+ let link=document.createElement('a');link.download=names[i];link.href=URL.createObjectURL(new Blob([JSON.stringify(data[i],null,2)+'\n'],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);dirty[i]=false;show();note('Backup downloaded. Publishing is separate.')
+ }catch(e){note('',e.message)}}
+$('#load').onclick=()=>$('#files').click();
+$('#files').onchange=async e=>{
+ let files=Array.from(e.target.files);e.target.value='';if(!files.length)return;
+ try{let next=new Map();for(let f of files){if(f.size>1500000)throw Error('File too large.');let doc=JSON.parse(await f.text()),i=Number(Array.isArray(doc?.announcements));if(next.has(i))throw Error('Choose one file of each type.');validate(doc,i);next.set(i,doc)}
+ if([...next.keys()].some(i=>dirty[i])&&!confirm('Replace unsaved edits for the imported files?'))return;
+ for(let [i,doc] of next){data[i]=doc;dirty[i]=false}idx=0;tab=next.has(0)?0:1;draw();note('Imported '+[...next.keys()].map(i=>names[i]).join(' and '))}
+ catch(err){note('Nothing imported.',err instanceof SyntaxError?'Invalid JSON. Check your file.':err.message)}
+};
+let session=null,busy=false,timer,deadline=0;
+const statusLine=$('#sync'),auto=$('#auto');
+const serial=d=>JSON.stringify(d,null,2)+'\n';
+function pending(){return session?[0,1].filter(i=>serial(data[i])!==session.original[i]):[]}
+function setBusy(value){
+ busy=value;
+ for(const id of ['#connect','#publish','#disconnect','#auto','#load'])$(id).disabled=value;
+ $('#load').disabled=value||!!session;
+ $('main').inert=value&&!session;
+}
+const inside=window.top!==window.self;
+function trustedHost(){
+ if(location.origin!=='https://clearreport-report.github.io'||location.pathname!=='/ClearReport/controls.html')return false;
+ if(!inside)return true;
+ try{
+  return window.parent===window.top&&window.parent.location.origin===location.origin&&
+   ['/ClearReport/','/ClearReport/index.html'].includes(window.parent.location.pathname)&&
+   window.frameElement?.id==='crOwnerFrame'&&window.parent.document.getElementById('crOwnerFrame')===window.frameElement
+ }catch{return false}
+}
+const allowed=trustedHost();
+document.body.classList.toggle('inside',inside);
+if(inside){
+ window.crPanelReady=allowed;
+ window.focusOwnerInput=()=>{if(allowed)$('#key').focus()};
+ window.crAllowClose=()=>{
+  if(busy){statusLine.textContent='Wait for GitHub to finish before closing.';return false}
+  if((edited||dirty.some(Boolean)||pending().length)&&!confirm('Close and sign out? Unpublished settings and the article draft will be lost.'))return false;
+  clearTimeout(timer);auto.checked=false;session=null;$('#key').value='';draft=null;edited=false;
+  window.onbeforeunload=null;return true
+ };
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();window.parent.postMessage('clearreport:close',location.origin)}})
+}
+function displaySession(){
+ document.body.classList.toggle('connected',!!session);
+ $('#setup').hidden=!!session||!allowed;
+ $('#online').hidden=!session;
+ $('#connect').disabled=!allowed||busy;
+}
+async function request(s,i,body){
+ const url=i===-1?'https://api.github.com/repos/'+s.repo:'https://api.github.com/repos/'+s.repo+'/contents/'+s.folder+names[i]+(body?'':'?ref='+encodeURIComponent(s.branch));
+ const control=new AbortController(),timeout=setTimeout(()=>control.abort(),25000);
+ try{
+ const res=await fetch(url,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+s.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal});
+ if(!res.ok)throw Error((names[i]||'GitHub')+' · '+({401:'Check the token or its expiry.',403:'Check Contents write permission, branch rules and API limits.',404:'Check repository, branch, folder, token access and that both JSON files exist.',409:'GitHub changed since you connected. Download your edits, reconnect and reconcile changes.',422:'Check branch rules and the current file version.'}[res.status]||'GitHub returned '+res.status));
+ return await res.json()
+ }finally{clearTimeout(timeout)}
+}
+function decode(x){if(x.type!=='file'||x.encoding!=='base64'||!x.sha)throw Error('Expected a regular JSON file.');return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(x.content),c=>c.charCodeAt(0))))}
+function encode(text){let bytes=new TextEncoder().encode(text),out='';for(let j=0;j<bytes.length;j+=8192)out+=String.fromCharCode(...bytes.subarray(j,j+8192));return btoa(out)}
+async function connect(){
+ if(busy||session||!allowed||!trustedHost())return;
+ const s={repo:'ClearReport-Report/ClearReport',branch:'main',folder:'',token:$('#key').value.trim()};
+ $('#key').value='';
+ if(!s.token){statusLine.textContent='Enter your GitHub token.';return}
+ setBusy(true);statusLine.textContent='Reading both files from GitHub…';
+ try{
+ const repo=await request(s,-1);
+ if(repo.full_name?.toLowerCase()!==s.repo.toLowerCase()||repo.permissions?.push!==true)throw Error('This GitHub account needs write access to ClearReport.');
+ const files=await Promise.all([0,1].map(i=>request(s,i))),next=files.map(decode);
+ next.forEach((doc,i)=>validate(doc,i));
+ next[0].people=publicRoster(next[0].people??structuredClone(seedPeople));s.sha=files.map(x=>x.sha);s.original=next.map(serial);session=s;displaySession();data=next;dirty=[false,false];idx=0;auto.checked=false;
+ $('#setup').hidden=true;$('#online').hidden=false;$('#target').textContent=s.repo+' · '+s.branch+' / '+s.folder;
+ draw();note('Downloads are local backups.');statusLine.textContent='Connected. Auto-publish is off.'
+ }catch(err){statusLine.textContent='Connection failed. '+err.message}finally{setBusy(false)}
+}
+function schedule(){
+ clearTimeout(timer);deadline=0;
+ if(!session||!auto.checked||busy)return;
+ if(!pending().length){statusLine.textContent='Up to date.';return}
+ deadline=Date.now()+10000;statusLine.textContent='Publishing in 10 seconds. Keep editing to restart the timer or turn off auto-publish to cancel.';
+ timer=setTimeout(()=>publish(true),10000)
+}
+async function publish(automatic=false){
+ if(!session||busy||automatic&&!auto.checked)return;
+ clearTimeout(timer);deadline=0;
+ const s=session,changed=pending(),saved=[];
+ if(!changed.length){statusLine.textContent='Up to date.';return}
+ try{
+ for(const i of changed)validate(data[i],i);
+ if(changed.includes(0)&&data[0].maintenance.lockSite&&!JSON.parse(s.original[0]).maintenance.lockSite&&!confirm('Publish the full site lock? This will close the visitor interface.')){auto.checked=false;statusLine.textContent='Publish cancelled. Auto-publish is off.';return}
+ setBusy(true);
+ const snapshot=data.map(serial);
+ for(const i of changed){
+ statusLine.textContent='Committing '+names[i]+'…';
+ const result=await request(s,i,{branch:s.branch,message:'Update ClearReport '+names[i],sha:s.sha[i],content:encode(snapshot[i])});
+ if(!result.content?.sha)throw Error('Check the latest commit before retrying.');
+ s.sha[i]=result.content.sha;s.original[i]=snapshot[i];dirty[i]=serial(data[i])!==snapshot[i];saved.push(names[i])
+ }
+ statusLine.textContent='Committed '+saved.join(' and ')+'. GitHub Pages still needs to deploy.';show();note(pending().length?'New edits pending.':'All edits committed.')
+ }catch(err){auto.checked=false;statusLine.textContent=(saved.length?'Committed '+saved.join(', ')+'. ':'')+'Auto-publish off. '+err.message+' Check GitHub before retrying.'}
+ finally{setBusy(false);if(auto.checked&&pending().length)schedule()}
+}
+$('#connect').onclick=connect;
+$('#publish').onclick=()=>publish(false);
+auto.onchange=()=>{
+ if(auto.checked&&!confirm('Automatically commit valid edits to '+session.repo+' on '+session.branch+' after 10 seconds without changes?'))auto.checked=false;
+ schedule();if(!auto.checked)statusLine.textContent='Auto-publish off. Use Publish now to commit edits.'
+};
+$('#disconnect').onclick=()=>{
+ if(inside){window.parent.postMessage('clearreport:close',location.origin);return}
+ if(busy||edited&&!confirm("Discard the article draft and disconnect?"))return;
+ draft=null;edited=false;originalId="";section.replaceChildren();preview.replaceChildren();tab=1;
+ clearTimeout(timer);auto.checked=false;for(const i of pending())dirty[i]=true;session=null;displaySession();$('#setup').hidden=false;$('#online').hidden=true;setBusy(false);statusLine.textContent='Disconnected. Your edits remain in this tab.';show()
+};
+window.onbeforeunload=e=>{if(edited||busy||dirty.some(Boolean)||pending().length){e.preventDefault();e.returnValue=true}};
+window.addEventListener('pagehide',()=>{clearTimeout(timer);session=null;auto.checked=false;$('#key').value='';setBusy(false);displaySession();statusLine.textContent='Disconnected.'});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+$('#key').onkeydown=e=>{if(e.key==='Enter')connect()};
+displaySession();
+if(!allowed)statusLine.textContent='Sign-in is available only on the official ClearReport GitHub Pages address.';
+</script></html>
