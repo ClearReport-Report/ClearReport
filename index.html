@@ -1034,6 +1034,47 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 @media(max-width:680px){#crOwnerPanel{width:100%;border:0}}
 @media(prefers-reduced-motion:no-preference){html:not(.reduce-motion) #crOwnerPanel[open]{animation:crSlideIn .2s ease-out}}
 @keyframes crSlideIn{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
+</style><style>#page-report{max-width:730px}
+#page-report h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.04em}
+#page-report>.lead{font-size:15px;margin-bottom:20px}
+#page-report .step-panel{background:#101112;border:1px solid #444649;border-radius:10px;padding:clamp(16px,3vw,30px)}
+#page-report .step-panel h2{font-size:21px;letter-spacing:-.026em;margin:0 0 16px}
+#page-report label{font-size:14px}
+#page-report .hint,#page-report .choice-card p{color:#c3c6cb;font-size:13px;line-height:1.55}
+#page-report :is(select,textarea,input:not([type=checkbox])){background:#060707;border:1px solid #65676b;border-radius:6px;min-height:44px;font-size:16px}
+#page-report :is(input,textarea,select):focus{outline:2px solid #dad2f3;outline-offset:2px}
+#page-report .choice-card{border:1px solid #67686c;border-radius:7px;background:#111214;padding:16px}
+#page-report .choice-card.selected{background:#1c1c22;border-color:#efeff2;box-shadow:inset 3px 0 #f4f4f6}
+#page-report .choice-card.selected h3:after{content:"✓";float:right}
+#page-report .choice-card h3{margin:0 0 6px}
+#page-report [hidden],#crDraftFeedback:empty{display:none!important}
+#page-report #description{min-height:130px;line-height:1.5}
+#page-report .simple-optional{margin:0;border:0;border-top:1px solid #434447;border-radius:0;background:transparent;min-width:0}
+#page-report .simple-optional>summary{padding:14px 0;font-size:14px}
+#page-report .optional-content{padding:4px 0 18px}
+#page-report .step-actions{margin-top:16px;gap:8px;align-items:center}
+#page-report .step-actions .btn{min-height:44px;justify-content:center;border-radius:6px;padding:10px 16px}
+#page-report .step-actions :is([data-next],#submitBtn){background:#f2f2ef;color:#101111;border-color:#f2f2ef}
+#page-report .step-actions :is([data-next],#submitBtn):hover{background:#dfd7f0}
+#page-report .cr-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+#page-report .cr-shortcuts button{background:#17181b;color:#eee;border:1px solid #67686c;border-radius:5px;font:inherit;font-size:13px;padding:6px 11px;cursor:pointer}
+#page-report .cr-shortcuts button:hover,#page-report .cr-shortcuts button[aria-pressed=true]{color:#111;background:#e6e5ec}
+#page-report .cr-counter{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#page-report .cr-group{margin:18px 0 8px;font-size:12px;letter-spacing:.075em;text-transform:uppercase;color:#ccc}
+#page-report .review-block{background:transparent;padding:16px 0;border:0;border-top:1px solid #444}
+#page-report .review-row{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6;font-size:14px}
+#page-report .step-label{color:#eee;font-weight:600}
+#page-report #stepDots{margin-bottom:18px}
+#page-report .step-panel [id]{scroll-margin-top:90px}
+@media(max-width:600px){#page-report .step-actions .right{flex-wrap:wrap}#page-report .grid-2{grid-template-columns:minmax(0,1fr)}#page-report .step-actions .btn{padding-inline:10px}}
+#newsCount{background:#e2d9fb;color:#17151e;padding:3px 7px;border-radius:5px}
+#crSchedule{width:min(980px,92%);margin:12px auto;color:#f5e1b5;font-size:14px}
+#newsTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+#newsTools input{flex:2 1 200px}#newsTools select{flex:1 1 145px}
+#newsFeed article{border-top:1px solid #545456;padding:21px 0;overflow-wrap:anywhere}
+#newsFeed h2{margin:8px 0}#newsFeed p{white-space:pre-wrap}
+#newsFeed small{color:#d7c8f1}
+#newsFeed button{margin-right:8px}
 </style></head>
 <body>
 <button id="crControlsLink" type="button" aria-label="Open site controls" title="Site controls" aria-haspopup="dialog" aria-controls="crOwnerPanel">
@@ -1044,7 +1085,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 <section id="crLockScreen" hidden aria-labelledby="lockTitle">
 <strong>ClearReport</strong>
 <h1 id="lockTitle" tabindex="-1">Maintenance in progress</h1>
-<p id="crLockMessage"></p>
+<p id="crLockMessage"></p><p id="lockTimer" hidden></p>
 <p>This page checks for updates automatically. Leave this tab open to keep any unsent work.</p>
 <a href="https://www.inhope.org/" rel="noreferrer">Find a reporting hotline</a>
 </section>
@@ -1065,7 +1106,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
       <div class="nav-item">
         <button type="button" class="nav-drop" aria-expanded="false" aria-haspopup="true">More <span aria-hidden="true">⌄</span></button>
         <div class="nav-dropdown" role="menu">
-          <a href="#updates" data-nav="updates">Service updates</a>
+          <a href="#updates" data-nav="updates">What’s new</a>
           <a href="#resources" data-nav="resources">Support directory</a>
           <a href="#wizard" data-nav="wizard">Quick guidance</a>
           <a href="#support" data-nav="support">Help someone else</a>
@@ -1111,7 +1152,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   <a href="#help" data-nav="help">Common Advice</a>
   <a href="#talk" data-nav="talk">Request Support</a>
   <details class="mobile-more"><summary>More</summary>
-    <a href="#updates" data-nav="updates">Service updates</a>
+    <a href="#updates" data-nav="updates">What’s new</a>
           <a href="#resources" data-nav="resources">Support directory</a>
     <a href="#wizard" data-nav="wizard">Quick guidance</a>
     <a href="#support" data-nav="support">Help someone else</a>
@@ -1134,9 +1175,9 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 <div id="crAnnouncementPopup" aria-label="Announcement popups" aria-live="polite" hidden></div>
 <div class="cr-public-bar">
   <a id="crPublicStatus" class="cr-public-status" data-state="unknown" href="#updates" data-nav="updates">Status not published</a>
-  <button type="button" id="crQuickExit" title="Leave this website. This does not clear browsing history or saved drafts.">Quick exit</button>
+  <a href="#updates" data-nav="updates">Updates <span id="newsCount" hidden></span></a><button type="button" id="crQuickExit" title="Leave this website. This does not clear browsing history or saved drafts.">Quick exit</button>
 </div>
-<div id="crMaintenanceNotice" class="notice cr-control-only" role="status" hidden></div>
+<p id="crSchedule" hidden></p><div id="crMaintenanceNotice" class="notice cr-control-only" role="status" hidden></div>
 <main class="layout">
   <!-- HOME -->
   <section id="page-home" class="page active">
@@ -1165,7 +1206,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         <a class="home-tool-link" href="#wizard" data-nav="wizard">Not sure what to do? <span aria-hidden="true">→</span></a>
         <a class="home-tool-link" href="#tools" data-nav="tools">Reporting tools <span aria-hidden="true">→</span></a>
         <a class="home-tool-link" href="#platforms" data-nav="platforms">Platform-specific help <span aria-hidden="true">→</span></a>
-        <a class="home-tool-link" href="#updates" data-nav="updates">Service updates <span aria-hidden="true">→</span></a>
+        <a class="home-tool-link" href="#updates" data-nav="updates">What’s new <span aria-hidden="true">→</span></a>
         <a class="home-tool-link" href="#safetyplan" data-nav="safetyplan">Safety checklist <span aria-hidden="true">→</span></a>
       </aside>
       </div>
@@ -1179,10 +1220,10 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   <!-- REPORT -->
   <section id="page-report" class="page">
     <h1 data-i18n="report.title">Submit a safety report</h1>
-    <p class="lead" data-i18n="report.lead">Tell us what happened. You can go back or save a draft on this device.</p>
+    <p class="lead" data-i18n="report.lead">You can report anonymously. Review everything before you send it.</p>
 
-    <div class="step-label"><span id="stepProgressText" aria-live="polite">Step 1 of 5 · About you</span></div>
-    <div class="steps" id="stepDots" role="progressbar" aria-label="Report progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"></div>
+    <div class="step-label"><span id="stepProgressText" aria-live="polite">Step 1 of 3 · Incident</span></div>
+    <div class="steps" id="stepDots" role="progressbar" aria-label="Report progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1"></div>
 
     <div id="crPause-reportForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
     <p role="status" id="crDraftFeedback"></p>
@@ -1210,31 +1251,12 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 
       <!-- Step 1: Identity -->
       <div class="step-panel active" data-step="1">
-        <h2 data-i18n="step1.title">Reporting identity</h2>
-        <p class="hint" style="margin-bottom:14px" data-i18n="step1.sub">Choose whether this report is identified or anonymous. Anonymous reports do not require a name or contact details, but complete technical anonymity cannot be guaranteed.</p>
-        <div class="choice-grid">
-          <div class="choice-card selected" data-identity="identified" id="choiceIdentified" role="button" tabindex="0" aria-pressed="true">
-            <h3 data-i18n="step1.identified">Identified report</h3>
-            <p data-i18n="step1.identifiedDesc">You may provide a name and at least one contact method so the review team can follow up if needed.</p>
-          </div>
-          <div class="choice-card" data-identity="anonymous" id="choiceAnonymous" role="button" tabindex="0" aria-pressed="false">
-            <h3 data-i18n="step1.anonymous">Anonymous report</h3>
-            <p data-i18n="step1.anonymousDesc">No name or contact required. Hosting and form providers may still process technical information such as IP address.</p>
-          </div>
-        </div>
-        <div id="identifiedFields">
-          <div class="grid-2">
-            <div class="field">
-              <label for="reporter_name" data-i18n="step1.name">Your name <span class="optional">(optional)</span></label>
-              <input id="reporter_name" name="reporter_name" autocomplete="name" placeholder="Name or alias">
-            </div>
-          </div>
-        </div>
+        <h2 data-i18n="step2.title">Incident information</h2>
+        <div class="notice" id="safeguardingNotice" style="display:none">Separate what you saw from what someone told you. If anyone is in immediate danger, contact local emergency services.</div>
 
-        <h2 style="margin-top:28px">Who are you reporting for?</h2>
-        <p class="hint" style="margin-bottom:12px">You do not need to be the person directly affected. ClearReport accepts third-party safeguarding concerns.</p>
-        <div class="field" style="margin-bottom:16px">
-          <label for="reporting_for">Reporting for <span class="required">*</span></label>
+        <div class="grid-2">
+          <div class="field">
+          <label for="reporting_for">Who is this about? <span class="required">*</span></label>
           <select id="reporting_for" name="reporting_for" required>
             <option value="">Select…</option>
             <option value="Myself">Myself</option>
@@ -1249,59 +1271,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
             <option value="Other">Other</option>
           </select>
         </div>
-        <div class="choice-grid" style="margin-bottom:16px" hidden>
-          <div class="choice-card selected" data-pathway="self" id="pathwaySelf">
-            <h3>My own experience</h3>
-            <p>I am reporting something that happened to me directly.</p>
-          </div>
-          <div class="choice-card" data-pathway="third_party" id="pathwayThird">
-            <h3>Someone else's safety</h3>
-            <p>I am raising a concern about another person's online safety (third-party safeguarding).</p>
-          </div>
-        </div>
-        <div class="notice" id="safeguardingNotice" style="display:none">
-          <strong>Safeguarding notice:</strong>
-          ClearReport accepts reports from people who are concerned about someone else's online safety. You do not need to be the person directly affected to raise a concern.
-          You do not need to prove that grooming or exploitation has occurred. Describe what you have observed and distinguish facts from suspicions.
-          If someone may be in immediate danger, contact local emergency services or an appropriate child protection service. Do not rely on this form as an emergency response service.
-        </div>
-
-        <div class="step-actions">
-          <button type="button" class="btn btn-ghost" id="saveDraftBtn" data-i18n="draft.save">Save draft</button>
-          <div class="right">
-            <button type="button" class="btn" data-next data-i18n="nav.next">Continue</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 2: Incident -->
-      <div class="step-panel" data-step="2">
-        <h2 data-i18n="step2.title">Incident information</h2>
-        <p class="hint" style="margin-bottom:14px" data-i18n="step2.sub">Describe what happened. Stick to what you personally observed or can document.</p>
-        <div class="grid-2">
-          <div class="field">
-            <label for="report_type_select">Report type <span class="required">*</span></label>
-            <select id="report_type_select" name="report_type_select" required>
-              <option value="">Select report type…</option>
-              <option value="Individual">Report an individual</option>
-              <option value="Suspicious account">Report a suspicious account</option>
-              <option value="Suspicious community">Report a suspicious community</option>
-              <option value="Suspicious website">Report a suspicious website</option>
-              <option value="Multiple related incidents">Report multiple related incidents</option>
-              <option value="Safeguarding concern">Report a safeguarding concern</option>
-              <option value="Potential scam">Report a potential scam</option>
-              <option value="Privacy violation">Report a privacy violation</option>
-              <option value="Platform abuse">Report a platform abuse concern</option>
-              <option value="Additional information">Submit additional information about an earlier report</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="field" id="priorRefField" style="display:none">
-            <label for="prior_ref_input">Earlier report reference <span class="optional">(optional)</span></label>
-            <input id="prior_ref_input" name="prior_report_ref_input" placeholder="e.g. CR-2026-000001 if you have one">
-            <span class="hint">Only if you previously received a reference. Leave blank if unsure.</span>
-          </div>
-          <div class="field">
+        <div class="field">
             <label for="category" data-i18n="step2.category">Type of concern <span class="required">*</span></label>
             <select id="category" name="incident_category" required>
               <option value="" data-i18n="step2.catPlaceholder">Select a category</option>
@@ -1406,29 +1376,76 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 </optgroup>
 </select>
           </div>
-          <div class="field wide">
+          <div class="cr-shortcuts wide" role="group" aria-label="Common concerns"><button type="button" data-concern="Harassment">Harassment</button><button type="button" data-concern="Grooming concerns">Grooming</button><button type="button" data-concern="Scams">Scam</button><button type="button" data-concern="Threats">Threats</button><button type="button" data-concern="Unsure how to categorize">Unsure</button></div><div class="field wide">
             <label for="description" data-i18n="step2.desc">Describe what happened <span class="required">*</span></label>
-            <details id="crReportTemplates" class="cr-template">
-              <summary>Report writing prompts (optional)</summary>
+            <textarea id="description" name="incident_description" required minlength="20" placeholder="What did you see or experience? Include where and when, if you know." aria-describedby="crReportCount"></textarea>
+            <div class="cr-counter"><span class="hint" data-i18n="step2.descHint">At least 20 characters. Leave out passwords and private images.</span>
+          <span class="hint" id="crReportCount"></span>
+</div><details id="crReportTemplates" class="cr-template">
+              <summary>Need help writing this?</summary>
               <label for="crReportTemplateChoice" class="sr-only">Choose a template</label>
               <select id="crReportTemplateChoice"><option value="general">General</option><option value="harassment">Harassment or bullying</option><option value="grooming">Grooming concerns</option><option value="scam">Scams and phishing</option><option value="impersonation">Impersonation</option><option value="privacy">Privacy concerns</option></select>
               <p id="crTemplatePrompts"></p>
               <p class="hint">Use only relevant facts. Prompts never fill or submit your report automatically.</p>
             </details>
-            <textarea id="description" name="incident_description" required minlength="20" placeholder="Describe the behaviour, relevant dates, what was said or done, and how you know. Stick to facts."></textarea>
-            <span class="hint" data-i18n="step2.descHint">At least 20 characters. Avoid assumptions and unnecessary personal information.</span>
+            </div>
+          </div>
+        <h3 class="cr-group">Optional details</h3><details class="simple-optional" id="crAccounts"><summary>Platforms and usernames</summary><div class="optional-content"><div class="platform-tools">
+          <p class="hint" id="platformSummary" data-i18n="step3.none">No platforms added yet.</p>
+          <button class="btn btn-secondary" type="button" id="openPlatformPicker" data-i18n="step3.add">＋ Add platforms</button>
+        </div>
+        <div id="platformCards" class="platform-cards" aria-live="polite"></div>
+        </div></details><details class="simple-optional"><summary>Add evidence (optional)</summary><div class="optional-content">
+        <p class="hint" style="margin-bottom:14px" data-i18n="step5.sub">Share material that supports the report, if available. Do not upload intimate images of minors or passwords.</p>
+        <div class="grid-2">
+          <div class="field wide">
+            <label for="evidence" data-i18n="step5.links">Evidence links <span class="optional">(optional)</span></label>
+            <textarea id="evidence" name="evidence_links" style="min-height:90px" placeholder="Paste links to screenshots, videos, or relevant public pages. One link per line."></textarea>
+            <span class="hint" data-i18n="step5.linksHint">Make sure links can be accessed by the reviewer. Do not post evidence publicly.</span>
           </div>
           <div class="field wide">
-            <span class="hint" id="crReportCount"></span>
-<details class="simple-optional" id="crReportExtras"><summary>Pattern and previous action (optional)</summary><div class="optional-content">
+            <label for="files" data-i18n="step5.files">Attach files <span class="optional">(optional)</span></label>
+            <input id="files" name="evidence_files" type="file" multiple accept="image/png,image/jpeg,image/webp,video/mp4,application/pdf,.txt">
+            <span class="hint" data-i18n="step5.filesHint">PNG, JPG, WEBP, MP4, PDF, TXT. Reasonable size limits apply via the form provider. Never upload nude or sexual images of anyone under 18.</span>
+            <div id="fileList" class="file-list"></div>
+          </div>
+        </div>
+        </div></details>
+        <details class="simple-optional"><summary>Add a timeline (optional)</summary><div class="optional-content">
+        <p class="hint" style="margin-bottom:14px" data-i18n="step4.sub">Add one or more events if the behaviour happened over time. All fields are optional.</p>
+        <div id="timelineList" class="timeline-list"></div>
+        <button type="button" class="btn btn-secondary" id="addTimelineEvent" data-i18n="step4.add">＋ Add event</button>
+        </div></details>
+        <details class="simple-optional" id="moreIncident"><summary>Witnesses, safeguarding or an earlier report</summary><div class="grid-2 optional-content"><div class="field">
+            <label for="report_type_select">Report type</label><select id="report_type_select" name="report_type_select" required>
+              <option value="New report" selected>New report</option>
+              <option value="Individual">Report an individual</option>
+              <option value="Suspicious account">Report a suspicious account</option>
+              <option value="Suspicious community">Report a suspicious community</option>
+              <option value="Suspicious website">Report a suspicious website</option>
+              <option value="Multiple related incidents">Report multiple related incidents</option>
+              <option value="Safeguarding concern">Report a safeguarding concern</option>
+              <option value="Potential scam">Report a potential scam</option>
+              <option value="Privacy violation">Report a privacy violation</option>
+              <option value="Platform abuse">Report a platform abuse concern</option>
+              <option value="Additional information">Submit additional information about an earlier report</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" id="priorRefField" style="display:none">
+            <label for="prior_ref_input">Earlier report reference <span class="optional">(optional)</span></label>
+            <input id="prior_ref_input" name="prior_report_ref_input" placeholder="e.g. CR-2026-000001 if you have one">
+            <span class="hint">Only if you previously received a reference. Leave blank if unsure.</span>
+          </div>
+          <div class="field wide">
+            <details class="simple-optional wide" id="crReportExtras"><summary>Pattern and previous action (optional)</summary><div class="optional-content">
 <label class="field">How often did this happen?<select name="incident_frequency" id="crFrequency"><option value="">Unsure</option><option>Once</option><option>Several times</option><option>Daily</option><option>Weekly</option></select></label>
 <label class="field">What steps have you already taken?<textarea name="prior_actions" id="crActions" maxlength="1600" placeholder="For example, muted an account or contacted a moderator"></textarea></label>
 <label class="field">Platform ticket reference<input name="platform_reference" maxlength="100" id="crTicket" placeholder="Reference only, no login codes"></label></div></details>
 <label for="witnesses" data-i18n="step2.context">Witnesses or other context <span class="optional">(optional)</span></label>
             <textarea id="witnesses" name="witnesses_context" style="min-height:80px" placeholder="Other witnesses, relevant context, or whether the behaviour is ongoing"></textarea>
           </div>
-        </div>
-        <details class="simple-optional"><summary>More incident details (optional)</summary><div class="grid-2 optional-content">
+        <details class="simple-optional wide"><summary>More incident details (optional)</summary><div class="grid-2 optional-content">
           <div class="field">
             <label for="subcategory">More specific type <span class="optional">(optional)</span></label>
             <input id="subcategory" name="incident_subcategory" placeholder="e.g. repeated DMs, fake profile, voice chat, etc.">
@@ -1518,8 +1535,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
           </div>
         </div></details>
 
-        <!-- Third-party safeguarding block -->
-        <details id="safeguardingBlock" class="simple-optional"><summary>Concern about someone else or a minor (optional)</summary><div class="optional-content">
+        <details id="safeguardingBlock" class="simple-optional wide"><summary>Concern about someone else or a minor (optional)</summary><div class="optional-content">
           <p class="hint" style="margin-bottom:12px">Optional for any report. Especially relevant when reporting for someone else. Observations alone do not prove grooming or exploitation — describe what you noticed and keep facts separate from suspicions.</p>
 
           <h3 style="margin:16px 0 8px; font-size:14px">What are you concerned about? <span class="optional">(select all that apply)</span></h3>
@@ -1742,57 +1758,49 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
           </div>
         </div></details>
 
+        </div></details><!-- Third-party safeguarding block -->
         <div class="step-actions">
-          <button type="button" class="btn btn-ghost" data-prev data-i18n="nav.back">Back</button>
-          <div class="right">
-            <button type="button" class="btn btn-ghost" id="saveDraftBtn2" data-i18n="draft.save">Save draft</button>
+          <button type="button" class="btn btn-ghost" id="saveDraftBtn2" data-i18n="draft.save">Save draft</button>
+            <div class="right">
             <button type="button" class="btn" data-next data-i18n="nav.next">Continue</button>
           </div>
         </div>
       </div>
 
-      <!-- Step 3: Platforms -->
-      <div class="step-panel" data-step="3">
-        <h2 data-i18n="step3.title">Platforms and evidence</h2>
-        <p class="hint" style="margin-bottom:14px" data-i18n="step3.sub">Select every platform where the reported person has an account. You can add several platforms to one report.</p>
-        <div class="platform-tools">
-          <p class="hint" id="platformSummary" data-i18n="step3.none">No platforms added yet.</p>
-          <button class="btn btn-secondary" type="button" id="openPlatformPicker" data-i18n="step3.add">＋ Add platforms</button>
-        </div>
-        <div id="platformCards" class="platform-cards" aria-live="polite"></div>
-        <details class="simple-optional"><summary>Add evidence (optional)</summary><div class="optional-content">
-        <p class="hint" style="margin-bottom:14px" data-i18n="step5.sub">Share material that supports the report, if available. Do not upload intimate images of minors or passwords.</p>
-        <div class="grid-2">
-          <div class="field wide">
-            <label for="evidence" data-i18n="step5.links">Evidence links <span class="optional">(optional)</span></label>
-            <textarea id="evidence" name="evidence_links" style="min-height:90px" placeholder="Paste links to screenshots, videos, or relevant public pages. One link per line."></textarea>
-            <span class="hint" data-i18n="step5.linksHint">Make sure links can be accessed by the reviewer. Do not post evidence publicly.</span>
-          </div>
-          <div class="field wide">
-            <label for="files" data-i18n="step5.files">Attach files <span class="optional">(optional)</span></label>
-            <input id="files" name="evidence_files" type="file" multiple accept="image/png,image/jpeg,image/webp,video/mp4,application/pdf,.txt">
-            <span class="hint" data-i18n="step5.filesHint">PNG, JPG, WEBP, MP4, PDF, TXT. Reasonable size limits apply via the form provider. Never upload nude or sexual images of anyone under 18.</span>
-            <div id="fileList" class="file-list"></div>
-          </div>
-        </div>
-        </div></details>
-        <details class="simple-optional"><summary>Add a timeline (optional)</summary><div class="optional-content">
-        <p class="hint" style="margin-bottom:14px" data-i18n="step4.sub">Add one or more events if the behaviour happened over time. All fields are optional.</p>
-        <div id="timelineList" class="timeline-list"></div>
-        <button type="button" class="btn btn-secondary" id="addTimelineEvent" data-i18n="step4.add">＋ Add event</button>
-        </div></details>
-        <div class="step-actions">
-          <button type="button" class="btn btn-ghost" data-prev data-i18n="nav.back">Back</button>
-          <div class="right"><button type="button" class="btn" data-next data-i18n="nav.next">Continue</button></div>
-        </div>
-      </div>
-
-      <!-- Step 6: Contact -->
       <div class="step-panel" data-step="6">
-        <h2 data-i18n="step6.title">Contact information</h2>
+        <h2>Can we contact you?</h2>
+        <div class="choice-grid">
+          <div class="choice-card selected" data-identity="identified" id="choiceIdentified" role="button" tabindex="0" aria-pressed="true">
+            <h3 data-i18n="step1.identified">Identified report</h3>
+            <p data-i18n="step1.identifiedDesc">Leave a way to reach you for follow-up. Your name is optional.</p>
+          </div>
+          <div class="choice-card" data-identity="anonymous" id="choiceAnonymous" role="button" tabindex="0" aria-pressed="false">
+            <h3 data-i18n="step1.anonymous">Anonymous report</h3>
+            <p data-i18n="step1.anonymousDesc">Send without your name or contact details. We cannot reply.</p>
+          </div>
+        </div>
+        <div id="identifiedFields" hidden="hidden">
+          <div class="grid-2">
+            </div>
+        </div>
+
+        <div class="choice-grid" style="margin-bottom:16px" hidden>
+          <div class="choice-card selected" data-pathway="self" id="pathwaySelf">
+            <h3>My own experience</h3>
+            <p>I am reporting something that happened to me directly.</p>
+          </div>
+          <div class="choice-card" data-pathway="third_party" id="pathwayThird">
+            <h3>Someone else's safety</h3>
+            <p>I am raising a concern about another person's online safety (third-party safeguarding).</p>
+          </div>
+        </div>
         <p role="alert" id="simpleContactError" style="color:var(--danger);margin:0 0 10px" hidden></p>
-        <p class="hint" style="margin-bottom:14px" id="contactHint" data-i18n="step6.subIdentified">At least one contact method is required for identified reports.</p>
+        <p class="hint" style="margin-bottom:14px" id="contactHint">Enter one contact method. Choose your preferred channel to see its field.</p>
         <div class="grid-2" id="contactFields">
+          <div class="field">
+              <label for="reporter_name" data-i18n="step1.name">Your name <span class="optional">(optional)</span></label>
+              <input id="reporter_name" name="reporter_name" autocomplete="name" placeholder="Name or alias">
+            </div>
           <div class="field">
             <label for="preferredContact">Preferred contact method <span class="optional">(optional)</span></label>
             <select id="preferredContact" name="preferred_contact_method">
@@ -1807,10 +1815,11 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
             </select>
           </div>
 
-          <div class="field">
+          <div class="field wide">
             <label for="email" data-i18n="step6.email">Email address</label>
             <input id="email" name="contact_email" type="email" autocomplete="email" placeholder="you@example.com">
           </div>
+          <details class="simple-optional wide" id="extraContactMethods"><summary>More contact options</summary><div class="grid-2 optional-content">
           <div class="field">
             <label for="discordContact" data-i18n="step6.discord">Discord username</label>
             <input id="discordContact" name="contact_discord" placeholder="username">
@@ -1820,7 +1829,6 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
             <input id="phone" name="phone_number" type="tel" autocomplete="tel" placeholder="Country code + number">
           </div>
 
-          <details class="simple-optional wide" id="extraContactMethods"><summary>Other contact methods</summary><div class="grid-2 optional-content">
           <div class="field">
             <label for="telegramContact">Telegram <span class="optional">(optional)</span></label>
             <input id="telegramContact" name="contact_telegram" placeholder="@username">
@@ -1841,20 +1849,24 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
         </div>
         <div class="step-actions">
           <button type="button" class="btn btn-ghost" data-prev data-i18n="nav.back">Back</button>
+          <button type="button" class="btn btn-ghost" id="saveDraftBtn" data-i18n="draft.save">Save draft</button>
           <div class="right">
             <button type="button" class="btn" data-next data-i18n="nav.next">Continue</button>
           </div>
         </div>
       </div>
 
+      <!-- Step 2: Incident -->
+      <!-- Step 3: Platforms -->
+      <!-- Step 6: Contact -->
       <!-- Step 7: Review -->
       <div class="step-panel" data-step="7">
         <h2 data-i18n="step7.title">Review and submit</h2>
         <p class="hint" style="margin-bottom:14px" data-i18n="step7.sub">Check the summary below. You can go back to edit any section.</p>
         <div class="cr-edit" aria-label="Edit report sections">
-<button class="btn btn-ghost" type="button" data-edit-step="1">Edit identity</button><button class="btn btn-ghost" type="button" data-edit-step="2">Edit incident</button><button class="btn btn-ghost" type="button" data-edit-step="3">Edit evidence</button><button class="btn btn-ghost" type="button" data-edit-step="6">Edit contact</button></div>
+<button type="button" class="btn btn-ghost" data-edit-step="1">Edit incident</button><button type="button" class="btn btn-ghost" data-edit-step="6">Edit contact choice</button></div>
 <div id="reviewSummary"></div>
-<details class="simple-optional"><summary>Preview all entered fields and filenames</summary><pre id="crFullReview" tabindex="0"></pre></details>
+<details class="simple-optional"><summary>Preview report email and attachments</summary><pre id="crFullReview" tabindex="0"></pre></details>
         <details id="qualityChecker" class="simple-optional" style="margin:14px 0; display:none">
           <summary>Optional details you can add</summary><div class="optional-content">
           <p class="hint" style="margin-bottom:8px">Optional fields that are still empty. You can submit anyway, or mark items unknown.</p>
@@ -2349,8 +2361,10 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
   </section>
 
   <section id="page-updates" class="page">
-    <h1>Service updates</h1>
-    <p class="lead">Public notices, website availability and safety information.</p>
+    <h1>What’s new</h1>
+    <p class="lead">Find website changes, safety alerts and scam warnings. Saved items and read status stay in this browser.</p>
+<div id="newsTools"><input id="newsQuery" type="search" aria-label="Search updates" placeholder="Search updates and warnings"><select id="newsMode" aria-label="Filter updates"><option value="">All updates</option><option value="Website">Website changes</option><option value="Safety">Safety alerts</option><option value="Scams">Scam warnings</option><option>Unread</option><option>Saved</option></select><button id="newsRead" type="button" class="btn btn-ghost">Mark results read</button></div>
+<p class="hint" id="newsResult" role="status"></p><div id="newsFeed"></div>
     <div class="card cr-control-section">
       <h2>Service status</h2>
       <p class="cr-control-state" id="crStatusText"></p>
@@ -2365,21 +2379,6 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
       <h2>Notification center</h2>
       <p class="hint">Current announcements, including any you dismissed.</p>
       <div id="crNotificationList"><p class="hint">No active announcements.</p></div>
-    </div>
-    <div class="card cr-control-section">
-      <h2>Safety alerts</h2>
-      <div id="crAlertsList"></div>
-    </div>
-    <div class="card cr-control-section">
-      <h2>Scam warnings</h2>
-      <p class="hint">Published warnings and sources. This is not a complete list of all scams.</p>
-      <label for="crScamSearch">Search warnings</label>
-      <input id="crScamSearch" class="cr-control-filter" type="search" placeholder="Search a topic">
-      <div id="crScamsList"></div>
-    </div>
-    <div class="card cr-control-section">
-      <h2>Website changes</h2>
-      <div id="crUpdatesList"></div>
     </div>
   </section>
 
@@ -2652,30 +2651,9 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
     <div class="eyebrow" data-i18n="how.eyebrow">Process</div>
     <h1 data-i18n="how.title">How it works</h1>
     <p class="lead" data-i18n="how.lead">ClearReport is a simple intake form. There is no automated investigation or public case tracking.</p>
-    <div class="card">
-      <h3 data-i18n="how.s1">1. Choose identity</h3>
-      <p data-i18n="how.s1b">Select identified or anonymous reporting.</p>
-    </div>
-    <div class="card">
-      <h3 data-i18n="how.s2">2. Describe the incident</h3>
-      <p data-i18n="how.s2b">Choose a category, optional severity, and write what happened.</p>
-    </div>
-    <div class="card">
-      <h3 data-i18n="how.s3">3. Add platforms</h3>
-      <p data-i18n="how.s3b">Select Roblox, VRChat, Discord, Minecraft, Steam or Other and fill in known account details.</p>
-    </div>
-    <div class="card">
-      <h3 data-i18n="how.s4">4. Timeline (optional)</h3>
-      <p data-i18n="how.s4b">Add dated events if the behaviour occurred over time.</p>
-    </div>
-    <div class="card">
-      <h3 data-i18n="how.s5">5. Evidence (optional)</h3>
-      <p data-i18n="how.s5b">Attach links or files that support the report. Do not upload intimate images of minors.</p>
-    </div>
-    <div class="card">
-      <h3 data-i18n="how.s6">6. Contact & submit</h3>
-      <p data-i18n="how.s6b">Provide contact details if the report is identified, review the summary, and submit via Formspree.</p>
-    </div>
+    <div class="card"><h3>1. Describe the incident</h3><p>Choose who the report is about and a concern. If you’re unsure, choose Unsure. You can add accounts, evidence or a timeline.</p></div>
+    <div class="card"><h3>2. Choose whether to share contact details</h3><p>Provide a way to reach you or choose an anonymous report. Check that the description and files don’t reveal details you want to keep private.</p></div>
+    <div class="card"><h3>3. Review and send</h3><p>Check your answers, make changes and confirm before sending through Formspree.</p></div>
     <p class="hint section-gap" data-i18n="how.after">After submission the report is delivered to the ClearReport administrators. ClearReport does not promise a response time, investigation outcome, or automatic action by any third-party platform.</p>
   </section>
 
@@ -3002,15 +2980,15 @@ const translations = {
     'home.card2Title':'How it works','home.card2Body':'Describe the incident, add relevant platform accounts, optional timeline and evidence, then submit. Reports are received by the ClearReport administrators for review.',
     'home.card3Title':'Privacy','home.card3Body':'You can choose identified or anonymous reporting. We collect only what you provide. See the Privacy page for details about Formspree and data handling.',
     'home.card4Title':'Independence','home.card4Body':'ClearReport does not have official authority over third-party platforms and does not automatically enforce actions on them.',
-    'report.eyebrow':'Reporting','report.title':'Submit a safety report','report.lead':'Tell us what happened. You can go back or save a draft on this device.',
+    'report.eyebrow':'Reporting','report.title':'Submit a safety report','report.lead':'You can report anonymously. Review everything before you send it.',
     'step1.title':'Reporting identity','step1.sub':'Choose whether this report is identified or anonymous. Anonymous reports do not require a name or contact details, but complete technical anonymity cannot be guaranteed.',
-    'step1.identified':'Identified report','step1.identifiedDesc':'You may provide a name and at least one contact method so the review team can follow up if needed.',
-    'step1.anonymous':'Anonymous report','step1.anonymousDesc':'No name or contact required. Hosting and form providers may still process technical information such as IP address.',
+    'step1.identified':'Identified report','step1.identifiedDesc':'Leave a way to reach you for follow-up. Your name is optional.',
+    'step1.anonymous':'Anonymous report','step1.anonymousDesc':'Send without your name or contact details. We cannot reply.',
     'step1.name':'Your name <span class="optional">(optional)</span>',
-    'step2.title':'Incident information','step2.sub':'Describe what happened. Stick to what you personally observed or can document.',
+    'step2.title':'What happened?','step2.sub':'Describe what happened. Stick to what you personally observed or can document.',
     'step2.category':'Type of concern <span class="required">*</span>','step2.catPlaceholder':'Select a category',
     'step2.date':'When did it happen? <span class="optional">(optional)</span>','step2.severity':'Severity <span class="optional">(optional)</span>',
-    'step2.desc':'Describe what happened <span class="required">*</span>','step2.descHint':'At least 20 characters. Avoid assumptions and unnecessary personal information.',
+    'step2.desc':'Describe what happened <span class="required">*</span>','step2.descHint':'At least 20 characters. Leave out passwords and private images.',
     'step2.context':'Witnesses or other context <span class="optional">(optional)</span>','step2.place':'Where did it happen? <span class="optional">(optional)</span>',
     'step2.minor':'Was a minor involved? <span class="optional">(optional)</span>','step2.minorUnsure':'Prefer not to say / unsure',
     'cat.harassment':'Harassment','cat.cyberbullying':'Cyberbullying','cat.threats':'Threats','cat.stalking':'Stalking','cat.impersonation':'Impersonation','cat.doxxing':'Doxxing','cat.blackmail':'Blackmail','cat.exploitation':'Exploitation','cat.grooming':'Grooming concerns','cat.scams':'Scams','cat.unwanted':'Unwanted contact','cat.account':'Account abuse','cat.other':'Other',
@@ -3021,7 +2999,7 @@ const translations = {
     'step5.title':'Evidence','step5.sub':'Share material that supports the report, if available. Do not upload intimate images of minors or passwords.',
     'step5.links':'Evidence links <span class="optional">(optional)</span>','step5.linksHint':'Make sure links can be accessed by the reviewer. Do not post evidence publicly.',
     'step5.files':'Attach files <span class="optional">(optional)</span>','step5.filesHint':'PNG, JPG, WEBP, MP4, PDF, TXT. Reasonable size limits apply via the form provider. Never upload nude or sexual images of anyone under 18.',
-    'step6.title':'Contact information','step6.subIdentified':'At least one contact method is required for identified reports.','step6.subAnonymous':'Contact details are optional for anonymous reports.',
+    'step6.title':'Contact information','step6.subIdentified':'Enter one contact method. Choose your preferred channel to see its field.','step6.subAnonymous':'Name and contact fields are excluded. Check your description and files for identifying details. Providers may process your IP address.',
     'step6.email':'Email address','step6.discord':'Discord username','step6.phone':'Phone number <span class="optional">(optional)</span>','step6.other':'Other contact <span class="optional">(optional)</span>',
     'step7.title':'Review and submit','step7.sub':'Check the summary below. You can go back to edit any section.',
     'step7.confirm':'I confirm this report is submitted in good faith and, to the best of my knowledge, the information is accurate. I understand that false reports and harassment are not acceptable.',
@@ -3536,8 +3514,8 @@ document.getElementById('langModal').addEventListener('click', e => { if (e.targ
 
 /* ========== Multi-step form ========== */
 let currentStep = 1;
-const reportStages = [1,2,3,6,7];
-const reportStageNames = ["About you","What happened","Platforms and evidence","Contact","Review"];
+const reportStages = [1,6,7];
+const reportStageNames = ["Incident","Contact choice","Review"];
 const totalSteps = reportStages.length;
 function updateStepProgress() {
   const index = reportStages.indexOf(currentStep);
@@ -3551,9 +3529,16 @@ function updateStepProgress() {
   });
 }
 function goStep(n) {
-  if (n === 4 || n === 5) n = 3;
+  if ([2,3,4,5].includes(n)) n = 1;
   if (!reportStages.includes(n)) return;
   if (n > currentStep && !validateStep(currentStep)) return;
+  if(n>currentStep){
+   const panel=document.querySelector('#reportForm .step-panel.active');
+   for(const field of panel.querySelectorAll('input,select,textarea'))if(!field.reportValidity())return;
+   if(currentStep===1&&!validateFiles()){document.getElementById('files').closest('details').open=true;return showStepError(document.getElementById('files'),'Choose a supported file under 8 MB.')}
+  }
+  document.getElementById('truth').checked=false;
+  if(n===7){document.getElementById('status').textContent=t('step7.statusReady');document.getElementById('status').className=''}
   document.querySelectorAll('.cr-step-error').forEach(el => el.remove());
   currentStep = n;
   updateStepProgress();
@@ -3571,7 +3556,7 @@ function showStepError(field, message) {
     error.setAttribute('role','alert');
     panel.querySelector('.step-actions')?.before(error);
   }
-  if(error) error.textContent = message;
+  if(error){error.textContent=message;field.after(error)}
   field.focus();
   return false;
 }
@@ -3579,8 +3564,6 @@ function validateStep(step) {
   if (step === 1) {
     const rf = document.getElementById('reporting_for');
     if (!rf.value) return showStepError(rf, 'Choose who you are reporting for.');
-  }
-  if (step === 2) {
     const rt = document.getElementById('report_type_select');
     const cat = document.getElementById('category');
     const desc = document.getElementById('description');
@@ -3631,12 +3614,19 @@ document.getElementById('choiceAnonymous').addEventListener('click', () => setId
 for(const el of document.querySelectorAll('[data-identity]'))el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
 function updateContactHint() {
   const el = document.getElementById('contactHint');
+  const contact=document.getElementById('contactFields');
+  contact.hidden=identity==='anonymous';
+  for(const field of contact.querySelectorAll('input,select')){
+   field.disabled=contact.hidden;
+   if(contact.hidden)field.value='';
+  }
+  document.getElementById('simpleContactError').hidden=true;
   if (el) el.textContent = identity === 'identified' ? t('step6.subIdentified') : t('step6.subAnonymous');
 }
 
 function setPathway(val) {
   pathway = val;
-  if(val==='third_party')document.getElementById('safeguardingBlock').open=true;
+  
   document.getElementById('hiddenPathway').value = val;
   document.getElementById('pathwaySelf').classList.toggle('selected', val === 'self');
   document.getElementById('pathwayThird').classList.toggle('selected', val === 'third_party');
@@ -3680,7 +3670,8 @@ function syncMultiChecks() {
 document.getElementById('safeguardingBlock').addEventListener('change', syncMultiChecks);
 
 document.getElementById('preferredContact').addEventListener('change', e => {
-  if (['Telegram','Signal','Instagram','Other'].includes(e.target.value)) document.getElementById('extraContactMethods').open = true;
+  const target={Email:'email',Discord:'discordContact',Phone:'phone',Telegram:'telegramContact',Signal:'signalContact',Instagram:'instagramContact',Other:'otherContact'}[e.target.value];
+  if(target){if(target!=='email')document.getElementById('extraContactMethods').open=true;document.getElementById(target).focus()}
 });
 let simpleInvalidPending=false;
 document.getElementById('reportForm').addEventListener('invalid', e => {
@@ -3818,18 +3809,79 @@ document.getElementById('addTimelineEvent').addEventListener('click', () => {
   renderTimeline();
 });
 
+function reportPayload(ref) {
+  const out = new FormData();
+  const data = new FormData(document.getElementById('reportForm'));
+  out.set('_subject', data.get('_subject'));
+  out.set('_gotcha', data.get('_gotcha') || '');
+  const get = key => String(data.get(key) || '').trim();
+  const add = (name, values) => {
+    const text = values.filter(Boolean).join('\n');
+    if (text) out.set(name, text);
+  };
+  const kind = get('report_type_select');
+  add('Report', [
+    [get('incident_category'), get('incident_severity'), kind==='New report'?'':kind].filter(Boolean).join(' · '),
+    (identity==='anonymous'?'Anonymous':'Identified')+' · Reporting for '+get('reporting_for'),
+    ref && 'Reference: '+ref,
+    kind==='Additional information' && get('prior_report_ref_input') && 'Earlier report: '+get('prior_report_ref_input')
+  ]);
+  add('What happened',[get('incident_description')]);
+  const groups = new Map();
+  function line(section,label,value) {
+    if (!value) return;
+    if (!groups.has(section)) groups.set(section,[]);
+    groups.get(section).push(label+': '+value);
+  }
+  const labels = {
+    concern_items:'Concerns', observation_items:'Observations', safety_items:'Immediate risks',
+    help_items:'Requested help', marked_unknown_optional:'Remaining details',
+    witnesses_context:'Witnesses and context', phone_number:'Phone', reporter_name:'Name',
+    preferred_contact_method:'Preferred channel', reporter_relationship:'Relationship',
+    contact_discord:'Discord',contact_telegram:'Telegram',contact_signal:'Signal',contact_instagram:'Instagram',
+    contact_other:'Other contact',contact_email:'Email', incident_location:'Location', incident_ongoing:'Ongoing',
+    incident_date_end:'End date', incident_subcategory:'Specific concern', incident_impact:'Impact',
+    aware_knows_report:'Aware of report',aware_spoken:'Discussed concerns',aware_recognizes:'Recognizes risk',
+    aware_afraid:'Afraid to seek help',aware_asked_secret:'Requested secrecy',aware_risk_inform:'Risk if informed',
+    concerning_person_age_type:'Age certainty',person_at_risk_aware:'Aware of risk'
+  };
+  const skip = new Set(['reporting_for','report_type_select','prior_report_ref_input','incident_category','incident_description','evidence_links','_gotcha']);
+  for (const field of document.getElementById('reportForm').elements) {
+    const key=field.name;
+    if (!key || field.disabled || ['hidden','file'].includes(field.type) || skip.has(key)) continue;
+    skip.add(key);
+    let value=data.getAll(key).map(x=>x.trim()).filter(Boolean).join(', ');
+    if (!value) continue;
+    if (key==='marked_unknown_optional') value='Unknown';
+    const account=key.match(/^accounts\[([^\]]+)\]\[(\w+)\]$/);
+    let section='Incident details';
+    if (account) section=account[1]+' account';
+    else if (/^(contact_|preferred_contact|reporter_name|phone_number)/.test(key)) {
+      if(identity==='anonymous') continue;
+      section='Contact';
+    } else if(key.startsWith('person_at_risk_')) section='Person at risk';
+    else if(key.startsWith('concerning_person_')) section='Reported person';
+    else if(field.closest('#safeguardingBlock')) section='Safety concerns';
+    const raw=(account?account[2]:key.replace(/^(person_at_risk_|concerning_person_)/,'')).replaceAll('_',' ');
+    line(section,labels[key]||raw[0].toUpperCase()+raw.slice(1),value);
+  }
+  add('Platforms',[...selected].length?[[...selected].join(', ')]:[]);
+  for(const [section,values] of groups) add(section,values);
+  add('Timeline',timeline.map(item=>[item.date,item.time,item.platform,item.desc].map(x=>(x||'').trim()).filter(Boolean).join(' · ')));
+  add('Evidence links',[get('evidence_links')]);
+  for(const file of data.getAll('evidence_files')) if(file.name) out.append('evidence_files',file);
+  return out;
+}
 /* Review */
 function renderReview() {
   const box = document.getElementById('reviewSummary');
   if (!box) return;
-  const v = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const v = id => { const el = document.getElementById(id); return el && !el.disabled ? el.value : ''; };
   const preview=[];
-  for(const field of document.getElementById('reportForm').elements){
-    if(!field.name||field.disabled||field.type==='hidden'||field.name==='_gotcha'||(field.type==='checkbox'&&!field.checked))continue;
-    const value=field.type==='file'?[...field.files].map(f=>f.name).join(', '):field.value;
-    if(value)preview.push(field.name.replaceAll('_',' ')+': '+value);
+  for(const [key,value] of reportPayload('')){
+    if(key.startsWith('_'))continue;
+    preview.push(value instanceof File?'Attachment · '+value.name:key+'\n'+value);
   }
-  timeline.forEach((item,i)=>preview.push('Event '+(i+1)+' · '+[item.date,item.time,item.platform,item.desc].filter(Boolean).join(' · ')));
   document.getElementById('crFullReview').textContent=preview.join('\n\n');
   const cat = v('category');
   const sev = document.getElementById('hiddenSeverity').value;
@@ -3866,27 +3918,27 @@ function renderReview() {
       ${v('suspect_username') || v('suspect_display') ? `<div class="review-row"><strong>Concerning individual:</strong> ${esc([v('suspect_username'),v('suspect_display'),v('suspect_platform')].filter(Boolean).join(' · ')||'—')}</div>` : ''}
       ${v('observation_source') ? `<div class="review-row"><strong>Source:</strong> ${esc(v('observation_source'))}</div>` : ''}
     </div>` : ''}
-    <div class="review-block"><h3>Platforms</h3>
+    <div class="review-block"><h3>Platforms and evidence</h3><div class="review-row">Attachments · ${document.getElementById('files').files.length}</div>
       <div class="review-row">${selected.size ? [...selected].map(esc).join(', ') : 'None selected'}</div>
     </div>
-    <div class="review-block"><h3>Timeline</h3>
+    <div class="review-block" ${timeline.length?'':'hidden'}><h3>Timeline</h3>
       <div class="review-row">${timeline.length ? timeline.length + ' event(s)' : 'No events'}</div>
     </div>
     <div class="review-block"><h3>Contact</h3>
-      <div class="review-row">Email: ${esc(v('email')||'—')}</div>
-      <div class="review-row">Discord: ${esc(v('discordContact')||'—')}</div>
-      ${v('telegramContact') ? `<div class="review-row">Telegram: ${esc(v('telegramContact'))}</div>` : ''}
-      ${v('signalContact') ? `<div class="review-row">Signal: ${esc(v('signalContact'))}</div>` : ''}
-      ${v('instagramContact') ? `<div class="review-row">Instagram: ${esc(v('instagramContact'))}</div>` : ''}
-      ${v('preferredContact') ? `<div class="review-row"><strong>Preferred:</strong> ${esc(v('preferredContact'))}</div>` : ''}
+      <div class="review-row">${identity==='anonymous'?'No contact details included.':[['Email','email'],['Discord','discordContact'],['Phone','phone'],['Signal','signalContact'],['Telegram','telegramContact'],['Instagram','instagramContact'],['Other','otherContact'],['Preferred','preferredContact']].filter(([,id])=>v(id)).map(([label,id])=>label+' · '+esc(v(id))).join('<br>')}</div>
     </div>`;
 }
 
 function reportCounter(){
  const value=document.getElementById('description').value.trim().length;
- document.getElementById('crReportCount').textContent=value<20?(20-value)+' more characters needed':value+' characters';
+ document.getElementById('crReportCount').textContent=value<20?value+' / 20':value+' characters';
 }
+const concernSelect=document.getElementById('category');
+function refreshConcern(){document.querySelectorAll('[data-concern]').forEach(b=>b.setAttribute('aria-pressed',String(concernSelect.value===b.dataset.concern)))}
+for(const button of document.querySelectorAll('[data-concern]'))button.onclick=()=>{concernSelect.value=button.dataset.concern;refreshConcern()};
+concernSelect.addEventListener('change',refreshConcern);
 document.getElementById('description').addEventListener('input',reportCounter);
+document.getElementById('reportForm').addEventListener('reset',()=>setTimeout(()=>{refreshConcern();document.getElementById('priorRefField').style.display='none';document.querySelectorAll('#reportForm details').forEach(e=>e.open=false)},0));
 document.querySelectorAll('[data-edit-step]').forEach(b=>b.onclick=()=>goStep(Number(b.dataset.editStep)));
 document.getElementById('reportForm').addEventListener('reset',()=>setTimeout(reportCounter,0));
 /* Drafts */
@@ -3925,7 +3977,7 @@ function saveDraft() {
     timeline
   };
   localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-  document.getElementById('crDraftFeedback').textContent='Draft saved on this browser. Reattach files when you return.';
+  document.getElementById('crDraftFeedback').textContent='Draft saved in this browser. Reattach files and check safeguarding details when you return.';
   const st = document.getElementById('status');
   if (st) { st.textContent = t('draft.saved'); st.className = 'success'; }
 }
@@ -3968,9 +4020,15 @@ function loadDraft() {
     if(d.extra?.reporting_for)setPathway(d.extra.reporting_for==='Myself'?'self':'third_party');
     document.getElementById('report_type_select').dispatchEvent(new Event('change'));
     document.querySelectorAll('#platformCards input').forEach(x=>{if(typeof d.accounts?.[x.name]==='string')x.value=d.accounts[x.name]});
-    document.getElementById('crDraftFeedback').textContent='Draft restored. Reattach any files before submitting.';
+    document.getElementById('crDraftFeedback').textContent='Draft restored. Reattach files and check safeguarding details before submitting.';
     if (Array.isArray(d.timeline)) { timeline = d.timeline; renderTimeline(); }
-    if (d.step) goStep(d.step);
+    if(d.identity==='anonymous')setIdentity('anonymous');
+    if(d.extra?.report_type_select==='Additional information'||d.witnesses)document.getElementById('moreIncident').open=true;
+    if(selected.size)document.getElementById('crAccounts').open=true;
+    if([...document.querySelectorAll('#extraContactMethods input')].some(x=>x.value))document.getElementById('extraContactMethods').open=true;
+    if(!document.getElementById('report_type_select').value)document.getElementById('report_type_select').value='New report';
+    refreshConcern();
+    if (d.step>=6){goStep(6);if(d.step===7&&currentStep===6)goStep(7)}
   } catch(e) {}
 }
 function deleteDraft() {
@@ -3988,6 +4046,7 @@ document.getElementById('report_type_select')?.addEventListener('change', e => {
   const v = e.target.value;
   document.getElementById('hiddenReportType').value = v;
   const prior = document.getElementById('priorRefField');
+  if(v!=='Additional information')document.getElementById('prior_ref_input').value='';
   if (prior) prior.style.display = v === 'Additional information' ? 'block' : 'none';
 });
 
@@ -4076,7 +4135,7 @@ const statusText = document.getElementById('status');
 form.addEventListener('submit', async e => {
   e.preventDefault();
   e.stopPropagation();
-  if (submitBtn.disabled) return;
+  if (submitBtn.disabled||currentStep!==7) return;
   document.getElementById('successPanel').style.display = 'none';
   if (!document.getElementById('truth').checked) {
     statusText.textContent = 'Confirm that your report is accurate before submitting.';
@@ -4137,7 +4196,7 @@ form.addEventListener('submit', async e => {
   try {
     const response = await fetch('https://formspree.io/f/xnpvvyed', {
       method: 'POST',
-      body: new FormData(form),
+      body: reportPayload(clientRef),
       headers: { 'Accept': 'application/json' }
     });
     let body = null;
@@ -4249,7 +4308,7 @@ function openConcernReport() {
     else if (worries.some(w => /manipul/i.test(w))) cat.value = 'Exploitation';
     else cat.value = 'Other';
   }
-  syncMultiChecks();
+  syncMultiChecks();refreshConcern();
 }
 
 document.getElementById('supportSubmitConcern')?.addEventListener('click', openConcernReport);
@@ -5011,6 +5070,7 @@ renderEvidence();
     const config=JSON.parse(JSON.stringify(defaults));
     const service=raw.service||{},m=raw.maintenance||{},f=raw.features||{},support=raw.support||{};
     config.service={status:choice(service.status,stateNames,'unknown'),message:text(service.message),updatedAt:text(service.updatedAt,50)||null};
+    Object.assign(config.maintenance,{scheduled:m.scheduled===true,start:text(m.start,50),end:text(m.end,50),scheduleLock:m.scheduleLock===true});
     config.maintenance.lockSite=m.lockSite===true;
     config.maintenance.lockMessage=text(m.lockMessage)||'ClearReport is temporarily unavailable.';
     config.maintenance.enabled=m.enabled===true||config.maintenance.lockSite;
@@ -5034,21 +5094,60 @@ renderEvidence();
     if(id==='talkForm'&&config.support.availability==='unavailable')return 'Support requests are currently paused.';
     return '';
   }
-  function displayRows(id,rows,empty,filter=''){
-    const query=filter.trim().toLowerCase();
-    const matches=rows.filter(row=>[row.title,row.message,row.category,row.source].join(' ').toLowerCase().includes(query));
-    const host=$(id);
-    const nodes=matches.map(row=>{
-      const el=document.createElement('article');el.className='cr-control-entry';
-      const title=document.createElement('h3');title.textContent=row.title;el.append(title);
-      if(row.date||row.category){const small=document.createElement('small');small.textContent=[row.date,row.category].filter(Boolean).join(' · ');el.append(small);}
-      const p=document.createElement('p');p.textContent=row.message;el.append(p);
-      if(row.source){const source=document.createElement('small');source.textContent='Source: '+row.source;el.append(source);}
-      return el;
-    });
-    if(!nodes.length){const p=document.createElement('p');p.className='hint';p.textContent=query?'No matching entries.':empty;nodes.push(p);}
-    host.replaceChildren(...nodes);
+  let baseline=defaults.maintenance;
+  function tick(force=false){
+    const m=baseline,now=Date.now(),start=Date.parse(m.start),end=Date.parse(m.end);
+    const scheduled=m.scheduled===true&&start<end&&now<end;
+    const active=scheduled&&now>=start;
+    const locked=m.lockSite||(active&&m.scheduleLock===true);
+    const enabled=m.enabled||active||locked;
+    const label=$('crSchedule'),screen=$('lockTimer');
+    label.hidden=!scheduled||locked;screen.hidden=!active||m.lockSite;
+    if(scheduled){
+      const target=active?end:start,seconds=Math.ceil((target-now)/1000);
+      const time=Math.floor(seconds/3600)+'h '+Math.floor(seconds%3600/60)+'m '+seconds%60+'s';
+      const msg=(active?'Scheduled maintenance ends in ':m.scheduleLock?'Site closes for maintenance in ':'Scheduled maintenance starts in ')+time+' · '+new Date(target).toLocaleString();
+      label.textContent=msg;screen.textContent=msg
+    }
+    if(force||config.maintenance.enabled!==enabled||config.maintenance.lockSite!==locked){
+      config.maintenance={...m,enabled,lockSite:locked};apply()
+    }
   }
+  const storeKey='cr-public-news-v1';
+  let read=new Set(),saved=new Set();
+  try{const state=JSON.parse(localStorage.getItem(storeKey)||'{}');read=new Set(state.read);saved=new Set(state.saved)}catch{}
+  function storyId(row){
+    let h=2166136261;for(const c of JSON.stringify(row))h=Math.imul(h^c.codePointAt(0),16777619);
+    return String(h>>>0)
+  }
+  function remember(){
+    try{localStorage.setItem(storeKey,JSON.stringify({read:[...read].slice(-600),saved:[...saved].slice(-600)}))}catch{}
+  }
+  function news(){
+    const rows=[...config.updates.map(x=>({...x,kind:'Website'})),...config.safetyAlerts.map(x=>({...x,kind:'Safety'})),...config.scamWarnings.map(x=>({...x,kind:'Scams'}))];
+    rows.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+    const unread=rows.filter(x=>!read.has(storyId(x))).length;
+    $('newsCount').textContent=unread+' new';$('newsCount').hidden=!unread;
+    const term=$('newsQuery').value.trim().toLowerCase(),filter=$('newsMode').value;
+    const matches=rows.filter(r=>(!filter||filter===r.kind||filter==='Saved'&&saved.has(storyId(r))||filter==='Unread'&&!read.has(storyId(r)))&&Object.values(r).join(' ').toLowerCase().includes(term));
+    $('newsResult').textContent=matches.length?matches.length+' of '+rows.length+' updates':rows.length?'No matching updates.':'No updates published.';
+    const host=$('newsFeed');host.replaceChildren();
+    function add(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+    $('newsRead').disabled=!matches.some(x=>!read.has(storyId(x)));
+    $('newsRead').onclick=()=>{matches.forEach(x=>read.add(storyId(x)));remember();news()};
+    for(const r of matches){
+      const id=storyId(r),box=add(host,'article','');
+      add(box,'small',[read.has(id)?'':'NEW',r.kind,r.date,r.category].filter(Boolean).join(' · '));
+      add(box,'h2',r.title);add(box,'p',r.message);
+      if(r.source)add(box,'p','Source · '+r.source);
+      for(const [set,on,off] of [[read,'Mark unread','Mark read'],[saved,'Unsave','Save']]){
+        const b=add(box,'button',set.has(id)?on:off);b.className='btn btn-ghost';b.type='button';
+        b.id='news-'+id+(set===read?'-read':'-save');
+        b.onclick=()=>{if(set.has(id))set.delete(id);else set.add(id);remember();news();($(b.id)||$('newsQuery')).focus({preventScroll:true})}
+      }
+    }
+  }
+  $('newsQuery').addEventListener('input',news);$('newsMode').addEventListener('change',news);
   function apply(){
     const sig=JSON.stringify(config)+checked;
     if(sig===last)return;last=sig;
@@ -5094,9 +5193,7 @@ renderEvidence();
         if(reason)button.setAttribute('aria-disabled','true');else button.removeAttribute('aria-disabled');
       }
     }
-    displayRows('crUpdatesList',config.updates,'No updates published.');
-    displayRows('crAlertsList',config.safetyAlerts,'No safety alerts published.');
-    displayRows('crScamsList',config.scamWarnings,'No scam warnings published.',$('crScamSearch').value);
+    news();
   }
   // Capture before the existing report/support/application AJAX handlers. Pausing
   // is a public UI control, not a way to disable the Formspree endpoint itself.
@@ -5108,7 +5205,6 @@ renderEvidence();
     msg.hidden=false;msg.textContent=reason;
     msg.scrollIntoView({block:'center',behavior:'instant'});msg.focus({preventScroll:true});
   },true);
-  $('crScamSearch').addEventListener('input',()=>displayRows('crScamsList',config.scamWarnings,'No scam warnings published.',$('crScamSearch').value));
   $('crQuickExit').addEventListener('click',()=>location.replace('https://www.wikipedia.org/'));
   const templates={
     general:'What happened?\nWhen and where did it happen?\nWhat did you personally observe?\nWhat information is still unknown?',
@@ -5128,7 +5224,7 @@ renderEvidence();
       const response=await fetch(url.href,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
       if(!response.ok)throw Error('Feed unavailable');
       const body=await response.text();if(body.length>256000)throw Error('Feed too large');
-      const raw=JSON.parse(body);config=normalize(raw);checked=true;apply();const people=publicRoster(raw.people??seedPeople);
+      const raw=JSON.parse(body);config=normalize(raw);baseline=config.maintenance;checked=true;tick(true);const people=publicRoster(raw.people??seedPeople);
       const refreshed=journal.update(raw.publications,people);
       teamDirectory.update(people);
       if(refreshed&&location.hash.startsWith('#profile/'))teamDirectory.profile(location.hash.slice(9));
@@ -5136,8 +5232,8 @@ renderEvidence();
   }
   apply();
   if(/^https?:$/.test(location.protocol)){
-    poll();setInterval(poll,30000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+    poll();setInterval(poll,30000);setInterval(()=>tick(),1000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();poll();}});
   }
 })();
 
