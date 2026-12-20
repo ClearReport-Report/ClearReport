@@ -3,9 +3,9 @@
     {
       "id": "welcome-update",
       "enabled": false,
-      "title": "Welcome to ClearReport",
-      "message": "The announcement system is now available.",
-      "priority": "info",
+      "title": "This site is WIP",
+      "message": "New features are coming out.",
+      "priority": "warning",
       "display": "banner",
       "dismissible": true,
       "startsAt": null,
