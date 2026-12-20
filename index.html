@@ -2158,7 +2158,8 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
       <div id="crPause-teamForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
     <form id="teamForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
         <input type="hidden" name="_subject" value="ClearReport Team Application">
-
+        <input type="hidden" name="submission_type" value="team_application">
+        <input type="hidden" name="form_version" value="ClearReport/1.2-team">
         <input id="teamTrap" type="text" name="_gotcha" data-1p-ignore data-lpignore="true" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
         <div id="teamStep1" class="team-step">
@@ -4525,12 +4526,6 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
       ['Reference',ref]
     ].filter(([,body])=>body);
   }
-  function formattedApplication(data){
-    return applicationSections(data).map(([title,value])=>{
-      const text=value.replace(/@(everyone|here)\b/gi,'@\u200b$1').replace(/<([@#])/g,'<\u200b$1');
-      return title?title.toUpperCase()+'\n'+text:text;
-    }).join('\n\n');
-  }
   function previewApplication(){
     if(!ref)ref='APP-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
     const review=by('teamReview');review.replaceChildren();
@@ -4584,16 +4579,20 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
       tell('An extra field was filled, possibly by autofill. Nothing was sent. Check your answers and press Submit again.','error');
       return;
     }
-    const message=new FormData();
-    message.set('_subject','ClearReport Team Application');
-    message.set('_gotcha','');
-    message.set('Application',formattedApplication(data));
+    // Keep individual Formspree fields independent of the on-screen review layout.
+    for(const key of [...data.keys()]){
+      const value=data.get(key);
+      if(typeof value!=='string')continue;
+      if(!value.trim()&&key!=='_gotcha')data.delete(key);
+      else data.set(key,value.trim());
+    }
+    data.set('application_reference',ref);
     busy=true;submit.disabled=by('teamBack3').disabled=true;
     submit.setAttribute('aria-busy','true');submit.textContent='Sending…';
     tell('Sending application · '+ref);
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
     try{
-      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:message,signal:controller.signal,redirect:'error',credentials:'omit'});
+      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,redirect:'error',credentials:'omit'});
       const body=await res.json().catch(()=>null);
       if(!res.ok||body?.error||body?.errors?.length||body?.ok===false||body?.success===false){
         const reason=body?.errors?.[0]?.message||body?.error||body?.message;
@@ -4605,7 +4604,7 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
       current=3;steps[2].style.display='none';
       by('teamReview').replaceChildren();form.reset();
       open.textContent='Start another application';open.hidden=false;open.style.display='';
-      tell('Formspree accepted the request. Save your reference '+ref+'. Email delivery and review are unconfirmed.','success');
+      tell('Formspree returned success. Keep your reference '+ref+'. This does not confirm email or Discord delivery.','success');
       status.focus();ref='';
     }catch{
       tell('Could not confirm delivery. Your answers are still here. Keep '+ref+' and check before retrying.','error');
