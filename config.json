@@ -5,13 +5,13 @@
     "updatedAt": null
   },
   "maintenance": {
-    "enabled": true,
+    "enabled": false,
     "message": "Report submissions are temporarily paused. You can still read advice and prepare a draft.",
     "pauseReports": true,
     "pauseSupport": true,
     "pauseApplications": true,
     "pauseFeedback": false,
-    "lockSite": false,
+    "lockSite": true,
     "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon.",
     "scheduled": false,
     "scheduleLock": false,
