@@ -1,7 +1,7 @@
 {
   "service": {
-    "status": "unknown",
-    "message": "",
+    "status": "operational",
+    "message": "All Systems Operational",
     "updatedAt": null
   },
   "maintenance": {
