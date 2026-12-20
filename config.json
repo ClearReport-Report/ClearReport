@@ -11,7 +11,7 @@
     "pauseSupport": true,
     "pauseApplications": true,
     "pauseFeedback": false,
-    "lockSite": true,
+    "lockSite": false,
     "lockMessage": "ClearReport Will be back soon",
     "scheduled": false,
     "scheduleLock": false,
