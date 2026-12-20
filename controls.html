@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; script-src 'sha256-fNwK07MQdZdpVjygiN9cWFYems4GfVMqLNBTRqHk9kg='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; script-src 'sha256-aJCYfzD+EjJwyFmeJYSmocsw1R6pYwxRaOG5y9WADxs='; style-src 'unsafe-inline'">
 <title>ClearReport • Site controls</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#fafafa;font:15px/1.5 system-ui;color-scheme:dark}header,.row,nav,.toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #444;padding:16px 5%;font-size:19px;letter-spacing:-.6px}header b{margin-right:auto}b span{color:#d1baff}main{max-width:1180px;width:92%;margin:36px auto}small,.tag{font:12px monospace;letter-spacing:1px;text-transform:uppercase;color:#d1baff}h1{font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-1.6px}p{color:#ccc;margin:6px 0 16px}h2{font-size:20px;margin:0 0 12px}nav{margin:24px 0;border-bottom:1px solid #555;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #666;background:#111;border-radius:6px;padding:10px 13px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:white;background:#29282b}nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#ccc}nav [aria-pressed=true]{border-color:#d1baff;color:white}button.primary{color:#101010;background:#e1d3ff;border-color:#e1d3ff}button.primary:hover{background:white}section,aside{min-width:0}article,aside{padding:22px;border:1px solid #454549;background:#171719;border-radius:10px;margin-bottom:16px}aside{position:sticky;top:16px} .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}label{display:block;font-weight:550;margin:14px 0}input,textarea,select{display:block;width:100%;margin-top:7px;font-weight:400;background:#09090a}textarea{resize:vertical;min-height:94px}.toggle{justify-content:space-between;margin:0;padding:13px 0;border-top:1px solid #39393a;cursor:pointer}.toggle input{appearance:none;cursor:pointer;border-radius:30px;width:44px;background:#38383d;padding:3px;margin:0}.toggle input:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:white;transition:transform .16s}.toggle input:checked{background:#d1baff}.toggle input:checked:before{transform:translateX(18px);background:#121212}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #decaff;outline-offset:3px}.row>*{flex:1;min-width:0}.row button{flex:auto}.danger,#error{color:#ffb5a8}.mock{background:#050505;padding:16px;border:1px solid #555;border-radius:6px;margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap}.mock p{margin-bottom:0}.mock h2{margin-top:10px}.popup{margin:20px 6%;border-top:3px solid #cdb3ff}.warning{border-color:#ffd483}.critical{border-color:#ff938a}.status{border-top:1px solid #494949;padding:10px 0;display:flex;justify-content:space-between;gap:6px}.ok{color:#b4edc1}#note{color:#dccaff}button:disabled{opacity:.5;cursor:default}
@@ -17,6 +17,14 @@ body.inside #key{font-size:16px}
 body.inside #connect{width:100%}
 body.inside:not(.connected) main{margin-top:clamp(16px,7vh,80px)}
 @media(max-width:500px){body.inside #online button{font-size:13px;padding:10px}body.inside article{padding:14px}}
+body.htmlTab .grid{display:block}
+body.htmlTab aside{position:static;padding:0;border:0;background:none}
+body.htmlTab aside>small,body.htmlTab aside>p:last-child,body.htmlTab #publish,body.htmlTab #online .toggle{display:none}
+body.htmlTab section a{display:inline-block;margin:16px 0 4px;color:#dfcfff}
+#htmlSource{font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2;min-height:320px;height:46vh;color:#e8e8ec;background:#080809}
+#htmlView iframe{border:1px solid #656565;border-radius:6px;display:block;width:100%;height:460px;margin:16px 0;background:white}
+#htmlStats{font-size:13px;font-variant-numeric:tabular-nums}
+body.htmlTab section .row{margin:12px 0}
 </style>
 <header><b>Clear<span>Report</span></b><a href="./index.html">Back to site</a><button id="load">Import JSON</button><input hidden style="display:none" type=file multiple accept=".json" id="files"></header>
 <main><h1>Site controls</h1><p id="intro">Connect to load your current settings. Enable auto-publish to commit edits after 10 seconds of inactivity.</p>
@@ -123,7 +131,7 @@ const defaults=[{
 }
 ];
 let data=structuredClone(defaults),tab=1,idx=0,group='updates',dirty=[false,false];
-const $=s=>document.querySelector(s),section=$('section'),preview=$('#preview'),names=['config.json','announcements.json'],tabs=['Maintenance','Announcements','Features','Service & support','News & alerts','Our team','Research'],groups={updates:'Site updates',safetyAlerts:'Safety alerts',scamWarnings:'Scam warnings'};
+const $=s=>document.querySelector(s),section=$('section'),preview=$('#preview'),names=['config.json','announcements.json'],tabs=['Maintenance','Announcements','Features','Service & support','News & alerts','Our team','Research','Website HTML'],groups={updates:'Site updates',safetyAlerts:'Safety alerts',scamWarnings:'Scam warnings'};
 const statuses=['unknown','operational','degraded','maintenance','outage'],availability=['accepting','limited','unavailable'];
 const file=()=>Number(tab===1),list=()=>tab===5?data[0].people:tab===1?data[1].announcements:data[0][group];
 function el(parent,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
@@ -247,11 +255,125 @@ function writer(){
  const actions=el(box,'div','','row');btn(actions,originalId?'Update article':'Publish article',()=>commitArticle(),'primary');if(originalId)btn(actions,'Remove article',()=>commitArticle(true),'danger');
  el(box,'p','Published text and previous versions are public in GitHub history.');paperPreview()
 }
+let site=null;
+function siteDirty(){return !!site&&site.value!==site.base}
+const byteCount=text=>new TextEncoder().encode(text).length;
+const maxHTML=5*1024*1024;
+function checkHTML(text){
+ if(!text.trim()||!/<html(?:\s|>)/i.test(text)||!/<body(?:\s|>)/i.test(text)||!/<\/body\s*>/i.test(text)||!/<\/html\s*>\s*$/i.test(text))
+  throw Error('Paste a complete HTML document including html and body tags. Remove any Markdown code fences.');
+ if(byteCount(text)>maxHTML)throw Error('This editor supports files up to 5 MB.');
+ if(text.includes('\0'))throw Error('Invalid text. Use a UTF-8 HTML file.');
+ if((session?.token&&text.includes(session.token))||/\b(?:github_pat_|gh[pousr]_)[a-zA-Z0-9_]{20,}/.test(text))throw Error('Remove the GitHub token from the HTML. Published code is public.');
+}
+function siteCopy(text,name){
+ const link=document.createElement('a');link.download=name;
+ link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+async function loadWebsite(){
+ if(!session||busy||!trustedHost())return;
+ if(siteDirty()&&!confirm('Discard this local edit and reload index.html from GitHub?'))return;
+ const s=session;
+ setBusy(true);$('main').inert=true;
+ statusLine.textContent='Reading index.html from main…';
+ try{
+  const result=await request(s,2);
+  if(!result.sha||result.type!=='file'||result.size>maxHTML)throw Error('Expected index.html up to 5 MB.');
+  let bytes;
+  if(result.encoding==='base64'&&result.content)bytes=Uint8Array.from(atob(result.content),c=>c.charCodeAt(0));
+  else{
+   const url='https://api.github.com/repos/'+s.repo+'/contents/index.html?ref='+encodeURIComponent(s.branch);
+   const res=await fetch(url,{headers:{Authorization:'Bearer '+s.token,Accept:'application/vnd.github.raw+json'},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});
+   if(!res.ok)throw Error('Could not read the HTML source from GitHub.');
+   bytes=new Uint8Array(await res.arrayBuffer());
+   if((await request(s,2)).sha!==result.sha)throw Error('File changed during download. Reload the latest version.')
+  }
+  const base=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
+  if(session!==s)return;
+  site={base,value:base,sha:result.sha,previous:site?.previous};
+  statusLine.textContent='Loaded index.html from main. HTML changes require a separate confirmation.';
+  draw()
+ }catch(err){statusLine.textContent=err.message;note('',err.message)}
+ finally{setBusy(false)}
+}
+async function replaceWebsite(){
+ if(!session||!siteDirty()||busy||!trustedHost())return;
+ const s=session,source=site.value;
+ try{
+  checkHTML(source);
+  const warning=source.includes('controls.html')?'':' This code may remove the site controls button. Keep the direct panel link.';
+  if(!confirm('Replace all of '+s.repo+'/index.html on main with '+byteCount(source).toLocaleString()+' bytes of public HTML? Only publish code you trust. GitHub Pages will deploy the replacement.'+warning))return;
+  setBusy(true);$('main').inert=true;statusLine.textContent='Replacing index.html on GitHub…';
+  const response=await request(s,2,{branch:s.branch,message:'Update ClearReport website HTML',sha:site.sha,content:encode(source)});
+  if(!response.content?.sha)throw Error('Check the last commit on GitHub before retrying.');
+  if(session!==s)return;
+  site={base:source,value:source,sha:response.content.sha,previous:site.base};
+  draw();statusLine.textContent='index.html committed. GitHub Pages still needs to deploy. Reload the site after deployment.';
+  note('The previous version is available in this tab and in GitHub history.')
+ }catch(err){statusLine.textContent='HTML update unconfirmed. '+err.message;note('',err.message)}
+ finally{setBusy(false)}
+}
+function staticPreview(parent,source){
+ checkHTML(source);
+ const frame=document.createElement('iframe');
+ frame.title='Static homepage preview';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';
+ const template=document.createElement('template');
+ template.innerHTML=source;
+ const allowedTags=new Set('div header footer nav main section article aside h1 h2 h3 h4 h5 h6 p strong em b i a span small button label input textarea select option optgroup form fieldset legend details summary br hr pre code ul ol li dl dt dd table thead tbody tr th td time style'.split(' '));
+ for(const item of template.content.querySelectorAll('*')){
+  if(!allowedTags.has(item.localName)||item.namespaceURI!=='http://www.w3.org/1999/xhtml'){item.remove();continue}
+  for(const a of Array.from(item.attributes))if(!['id','class','style','hidden','open','placeholder','type','checked','selected','dir','lang'].includes(a.name))item.removeAttribute(a.name);
+  if(item.localName==='input'||item.localName==='button')item.disabled=true
+ }
+ const root=source.match(/<html\b[^>]*>/i)?.[0]||'';
+ const high=root.includes('high-contrast')?'high-contrast':'';
+ frame.srcdoc='<!doctype html><html data-theme="dark" class="'+high+'"><head><meta http-equiv="Content-Security-Policy" content="default-src \x27none\x27; style-src \x27unsafe-inline\x27; base-uri \x27none\x27; form-action \x27none\x27"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'+template.innerHTML;
+ parent.replaceChildren(frame)
+}
+function websiteEditor(){
+ preview.replaceChildren();$('#exports').replaceChildren();note('');
+ const box=card('Website HTML','Replace index.html on main. Settings, announcements and the editor stay separate. Auto-publish never sends HTML.');
+ const tools=el(box,'div','','row');
+ btn(tools,site?'Reload from GitHub':'Load index.html',loadWebsite,site?'':'primary');
+ const direct=el(box,'a','Open the standalone control panel ↗');direct.href='./controls.html';direct.target='_blank';direct.rel='noopener noreferrer';
+ el(box,'p','Bookmark this link before replacing the page. It still works if your new HTML removes the settings button.');
+ if(!site)return;
+ btn(tools,'Download backup',()=>siteCopy(site.base,'index-backup.html'));
+ const label=el(box,'label','Full page source');
+ const editor=el(label,'textarea');editor.id='htmlSource';editor.setAttribute('wrap','off');editor.setAttribute('autocomplete','off');editor.spellcheck=false;editor.value=site.value;
+ const info=el(box,'p');info.id='htmlStats';
+ const actions=el(box,'div','','row'),view=el(box,'div');view.id='htmlView';
+ btn(actions,'Select all',()=>{editor.focus();editor.select()});
+ btn(actions,'Preview layout',()=>{try{staticPreview(view,site.value);note('Static preview only. Scripts, external resources and form submissions are disabled.');view.scrollIntoView({block:'nearest'})}catch(err){note('',err.message)}});
+ const publishHTML=btn(actions,'Replace index.html',replaceWebsite,'primary');
+ const backup=el(box,'div','','row');
+ btn(backup,'Save draft as text',()=>siteCopy(site.value,'index-draft.txt'));
+ btn(backup,'Discard edits',()=>{if(confirm('Reset the editor to the loaded version?')){site.value=site.base;draw()}});
+ if(site.previous!==undefined)btn(backup,'Load previous version',()=>{if(!siteDirty()||confirm('Replace your edits with the previous version?')){site.value=site.previous;draw()}});
+ el(box,'p','Only paste trusted code. A full replacement can change where reports are sent or remove existing features. Never paste credentials. The preview shows static layout only.');
+ function refresh(){
+  view.replaceChildren();info.textContent=byteCount(site.value).toLocaleString()+' bytes · '+(siteDirty()?'Unpublished HTML changes':'Matches loaded version')+' · '+site.sha.slice(0,7);
+  publishHTML.disabled=!siteDirty();note('')
+ }
+ editor.oninput=()=>{site.value=editor.value;refresh()};refresh()
+}
+
 function draw(){
+ document.body.classList.toggle('htmlTab',tab===7);
+
  section.replaceChildren();$('nav').replaceChildren();tabs.forEach((t,i)=>btn($('nav'),t,()=>{tab=i;idx=0;draw()}).setAttribute('aria-pressed',i===tab));
  let {maintenance:m,features:f,support:s,service:v}=data[0],box;
+ if(tab===7){websiteEditor();return}
  if(tab===6){writer();return}
  if(tab===0){
+ box=card('Schedule maintenance','Select local times. The schedule automatically expires. Manual locks and pauses below stay in effect until you switch them off.');
+ m.scheduled??=false;m.scheduleLock??=false;
+ field(box,m,'start','Starts · local time','datetime-local');
+ field(box,m,'end','Ends · local time','datetime-local');
+ field(box,m,'scheduleLock','Lock the entire site during this period');
+ field(box,m,'scheduled','Enable this schedule');
+ el(box,'p','With the scheduled lock off, only the forms selected below pause during this period. Publish ahead of time to allow for deployment.');
  box=card('Site lock','Replace the visitor interface with a maintenance screen. Direct Formspree requests remain possible.');
  field(box,m,'lockSite','Lock entire site');field(box,m,'lockMessage','Lock screen message','area');
  box=card('Pause individual forms','These choices take effect when maintenance mode is on. The site lock overrides them.');
@@ -313,6 +435,7 @@ function draw(){
  show()
 }
 function show(){
+ if(tab===7)return;
  if(tab===6){paperPreview();return}
  preview.replaceChildren();let {maintenance:m,service:v,support:s,features:f}=data[0],locked=m.lockSite;
  function mock(tag,title,message,cls=''){let box=el(preview,'div','','mock '+cls);el(box,'small',tag);el(box,'h2',title);if(message)el(box,'p',message)}
@@ -321,6 +444,14 @@ function show(){
  mock(tab===1?[state,r.priority,r.display].join(' · '):[groups[group],r.date,r.category].filter(Boolean).join(' · '),r.title||'Untitled',r.message||'Your message',tab===1?r.priority+' '+r.display:'');if(tab===4&&r.source)el(preview.lastChild,'p',r.source);if(tab===1&&r.dismissible)el(preview.lastChild,'small','Dismiss');if(locked)el(preview,'p','Site lock is enabled.')}
  else el(preview,'p','No entries in this feed.')}
  else{
+ if(m.scheduled){
+  const a=Date.parse(m.start),b=Date.parse(m.end),now=Date.now();
+  if(!(a<b))el(preview,'p','Choose a valid start and end.','danger');
+  else{
+   el(preview,'p',(now<a?'Upcoming':now<b?'Active':'Ended')+' · '+(m.scheduleLock?'Site lock':'Form pause')+' · '+new Date(a).toLocaleString()+' – '+new Date(b).toLocaleString());
+   if(now>=a&&now<b){locked=locked||m.scheduleLock;m={...m,enabled:true}}
+  }
+ }
  mock('ClearReport',locked?'Site locked':m.enabled?'Maintenance':v.status==='unknown'?'Status not published':pretty(v.status),locked?m.lockMessage:m.enabled?m.message:v.message);
  if(tab===3&&!locked)mock('Support',pretty(s.availability),s.message);
  for(let [k,off] of Object.entries({Reports:false,Support:!f.supportRequests||s.availability==='unavailable',Applications:!f.teamApplications,Feedback:false})){
@@ -334,6 +465,12 @@ function validate(doc,i){
  const validDate=t=>t==null||t===''||typeof t==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?(Z|[+-]\d\d:\d\d)$/i.test(t)&&Number.isFinite(Date.parse(t));
  check(doc&&typeof doc==='object'&&!Array.isArray(doc),'Expected a settings object.');
  check(JSON.stringify(doc,null,2).length+1<=256000,'File exceeds the site size limit.');
+ if(!i&&doc.maintenance){
+  const m=doc.maintenance;
+  for(let k of ['start','end'])check(validDate(m[k]),'Invalid maintenance time.');
+  for(let k of ['scheduled','scheduleLock'])check(m[k]===undefined||typeof m[k]==='boolean','Invalid schedule mode.');
+  if(m.scheduled)check(Date.parse(m.start)<Date.parse(m.end),'Set both times with end after start.');
+ }
  if(!i&&doc.publications!==undefined){
  check(Array.isArray(doc.publications)&&doc.publications.length<=100,'Up to 100 publications.');
  let ids=new Set();for(let item of doc.publications){validatePaper(item);check(!ids.has(item.id),'Duplicate publication link.');ids.add(item.id)}
@@ -403,7 +540,7 @@ if(inside){
  window.focusOwnerInput=()=>{if(allowed)$('#key').focus()};
  window.crAllowClose=()=>{
   if(busy){statusLine.textContent='Wait for GitHub to finish before closing.';return false}
-  if((edited||dirty.some(Boolean)||pending().length)&&!confirm('Close and sign out? Unpublished settings and the article draft will be lost.'))return false;
+  if((siteDirty()||edited||dirty.some(Boolean)||pending().length)&&!confirm('Close and sign out? Unpublished settings, HTML and article drafts will be lost.'))return false;
   clearTimeout(timer);auto.checked=false;session=null;$('#key').value='';draft=null;edited=false;
   window.onbeforeunload=null;return true
  };
@@ -416,10 +553,11 @@ function displaySession(){
  $('#connect').disabled=!allowed||busy;
 }
 async function request(s,i,body){
- const url=i===-1?'https://api.github.com/repos/'+s.repo:'https://api.github.com/repos/'+s.repo+'/contents/'+s.folder+names[i]+(body?'':'?ref='+encodeURIComponent(s.branch));
+ const url=i===-1?'https://api.github.com/repos/'+s.repo:'https://api.github.com/repos/'+s.repo+'/contents/'+s.folder+(i===2?'index.html':names[i])+(body?'':'?ref='+encodeURIComponent(s.branch));
  const control=new AbortController(),timeout=setTimeout(()=>control.abort(),25000);
  try{
  const res=await fetch(url,{method:body?'PUT':'GET',headers:{Authorization:'Bearer '+s.token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:control.signal});
+ if(!res.ok&&i===2)throw Error('index.html · '+({401:'Reconnect with a valid token.',403:'Check Contents write permissions and branch rules.',404:'Check that index.html exists in the root of main.',409:'The file changed on GitHub. Save your draft as text and reload the latest version.',422:'Check branch rules and file version.'}[res.status]||'GitHub returned '+res.status));
  if(!res.ok)throw Error((names[i]||'GitHub')+' · '+({401:'Check the token or its expiry.',403:'Check Contents write permission, branch rules and API limits.',404:'Check repository, branch, folder, token access and that both JSON files exist.',409:'GitHub changed since you connected. Download your edits, reconnect and reconcile changes.',422:'Check branch rules and the current file version.'}[res.status]||'GitHub returned '+res.status));
  return await res.json()
  }finally{clearTimeout(timeout)}
@@ -437,7 +575,7 @@ async function connect(){
  if(repo.full_name?.toLowerCase()!==s.repo.toLowerCase()||repo.permissions?.push!==true)throw Error('This GitHub account needs write access to ClearReport.');
  const files=await Promise.all([0,1].map(i=>request(s,i))),next=files.map(decode);
  next.forEach((doc,i)=>validate(doc,i));
- next[0].people=publicRoster(next[0].people??structuredClone(seedPeople));s.sha=files.map(x=>x.sha);s.original=next.map(serial);session=s;displaySession();data=next;dirty=[false,false];idx=0;auto.checked=false;
+ next[0].maintenance.scheduled??=false;next[0].maintenance.scheduleLock??=false;next[0].people=publicRoster(next[0].people??structuredClone(seedPeople));s.sha=files.map(x=>x.sha);s.original=next.map(serial);session=s;displaySession();data=next;dirty=[false,false];idx=0;auto.checked=false;
  $('#setup').hidden=true;$('#online').hidden=false;$('#target').textContent=s.repo+' · '+s.branch+' / '+s.folder;
  draw();note('Downloads are local backups.');statusLine.textContent='Connected. Auto-publish is off.'
  }catch(err){statusLine.textContent='Connection failed. '+err.message}finally{setBusy(false)}
@@ -456,6 +594,8 @@ async function publish(automatic=false){
  if(!changed.length){statusLine.textContent='Up to date.';return}
  try{
  for(const i of changed)validate(data[i],i);
+ const planned=data[0].maintenance,prior=JSON.parse(s.original[0]).maintenance;
+ if(changed.includes(0)&&planned.scheduled&&planned.scheduleLock&&(!prior.scheduled||!prior.scheduleLock||prior.start!==planned.start||prior.end!==planned.end)&&!confirm('Schedule a full site lock from '+new Date(planned.start).toLocaleString()+' to '+new Date(planned.end).toLocaleString()+'?')){auto.checked=false;statusLine.textContent='Cancelled. Auto-publish is off.';return}
  if(changed.includes(0)&&data[0].maintenance.lockSite&&!JSON.parse(s.original[0]).maintenance.lockSite&&!confirm('Publish the full site lock? This will close the visitor interface.')){auto.checked=false;statusLine.textContent='Publish cancelled. Auto-publish is off.';return}
  setBusy(true);
  const snapshot=data.map(serial);
@@ -477,12 +617,12 @@ auto.onchange=()=>{
 };
 $('#disconnect').onclick=()=>{
  if(inside){window.parent.postMessage('clearreport:close',location.origin);return}
- if(busy||edited&&!confirm("Discard the article draft and disconnect?"))return;
- draft=null;edited=false;originalId="";section.replaceChildren();preview.replaceChildren();tab=1;
+ if(busy||(siteDirty()||edited)&&!confirm("Discard unsaved HTML and article drafts and disconnect?"))return;
+ site=null;document.body.classList.toggle('htmlTab',false);draft=null;edited=false;originalId="";section.replaceChildren();preview.replaceChildren();tab=1;
  clearTimeout(timer);auto.checked=false;for(const i of pending())dirty[i]=true;session=null;displaySession();$('#setup').hidden=false;$('#online').hidden=true;setBusy(false);statusLine.textContent='Disconnected. Your edits remain in this tab.';show()
 };
-window.onbeforeunload=e=>{if(edited||busy||dirty.some(Boolean)||pending().length){e.preventDefault();e.returnValue=true}};
-window.addEventListener('pagehide',()=>{clearTimeout(timer);session=null;auto.checked=false;$('#key').value='';setBusy(false);displaySession();statusLine.textContent='Disconnected.'});
+window.onbeforeunload=e=>{if(siteDirty()||edited||busy||dirty.some(Boolean)||pending().length){e.preventDefault();e.returnValue=true}};
+window.addEventListener('pagehide',()=>{clearTimeout(timer);site=null;session=null;auto.checked=false;$('#key').value='';setBusy(false);displaySession();statusLine.textContent='Disconnected.'});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 $('#key').onkeydown=e=>{if(e.key==='Enter')connect()};
 displaySession();
