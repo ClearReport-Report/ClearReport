@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c10">
 <meta name="description" content="ClearReport — Independent online safety reporting service operated by Rayward.">
-<title>RayWard Reporting</title>
+<title>ClearReport — Online Safety Reporting</title>
 <link rel="icon" href="https://rayward.app/favicon.ico">
 <style>
 :root {
@@ -1088,6 +1088,14 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 .desk form{max-width:640px}
 #homeShortcuts{border-top:1px solid var(--border);padding-top:14px}
 @media(max-width:650px){.deskGrid,.deskSearch{grid-template-columns:1fr;gap:12px}.deskLinks{gap:12px 18px}}
+</style><style>
+#teamReview{padding:0;overflow:hidden;border:1px solid var(--border);border-radius:8px}
+#teamReview>div{padding:16px 21px;border-top:1px solid var(--border-soft)}
+#teamReview>div:first-child{border:0;border-left:4px solid var(--accent);background:var(--surface-2)}
+#teamReview h3{margin:0 0 5px;color:var(--text-muted);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+#teamReview p{margin:0;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+#teamReview>div:first-child p::first-line{font-size:21px;font-weight:650;line-height:1.8}
+#teamReview>div:last-child p{font:14px monospace}
 </style></head>
 <body>
 <button id="crControlsLink" type="button" aria-label="Open site controls" title="Site controls" aria-haspopup="dialog" aria-controls="crOwnerPanel">
@@ -2139,7 +2147,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
     <p class="lead">People interested in helping improve ClearReport can submit an application for consideration. Roles are voluntary unless separately agreed in writing. Submitting an application does not guarantee acceptance, payment, employment, or an official position.</p>
 
     <div class="notice">
-      <strong>Before you apply:</strong> Applications are reviewed privately by ClearReport operators (Rayward). Your answers are used only to consider your application and to contact you if needed. Applications are not published. Never include passwords, authentication codes, or government ID documents.
+      <strong>Before you apply:</strong> ClearReport operators (Rayward) receive applications through Formspree and Discord. Your answers are used only to consider your application and to contact you if needed. Applications are not published. Never include passwords, authentication codes, or government ID documents.
     </div>
 
     <div class="home-actions" style="margin-top:0">
@@ -2150,8 +2158,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
       <div id="crPause-teamForm" class="notice cr-control-only" role="status" tabindex="-1" hidden></div>
     <form id="teamForm" action="https://formspree.io/f/xnpvvyed" method="POST" novalidate>
         <input type="hidden" name="_subject" value="ClearReport Team Application">
-        <input type="hidden" name="submission_type" value="team_application">
-        <input type="hidden" name="form_version" value="ClearReport/1.2-team">
+
         <input id="teamTrap" type="text" name="_gotcha" data-1p-ignore data-lpignore="true" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 
         <div id="teamStep1" class="team-step">
@@ -2365,7 +2372,7 @@ html:has(#crOwnerPanel[open]){overflow:hidden}
 
         <div id="teamStep3" class="team-step" style="display:none">
           <h2>Review application</h2>
-          <p class="hint" style="margin-bottom:12px">Check your answers before submitting.</p>
+          <p class="hint" style="margin-bottom:12px">Check what you’ll send to the team. Use Back to edit your answers.</p>
           <div id="teamReview" style="white-space:pre-wrap;overflow-wrap:anywhere" class="review-block"></div>
           <label class="checkline" style="margin:16px 0">
             <input id="team_truth" type="checkbox" required>
@@ -4496,15 +4503,43 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
     tell('');
     const title=steps[n].querySelector('h2');
     title.tabIndex=-1;title.focus({preventScroll:true});title.scrollIntoView({block:'center'});
-    if(n===2){
-      const review=by('teamReview');review.replaceChildren();
-      for(const field of form.querySelectorAll('.team-step [name]')){
-        if(!field.value.trim())continue;
-        const row=document.createElement('div');row.className='review-row';
-        const label=document.createElement('strong');
-        label.textContent=field.labels[0].textContent.replace(/\s*(\*|\(optional\))\s*$/,'')+' · ';
-        row.append(label,field.value.trim());review.append(row);
+    if(n===2)previewApplication();
+  }
+  function applicationSections(data){
+    const read=k=>String(data.get(k)||'').trim();
+    const lines=(...values)=>values.filter(Boolean).join('\n');
+    const row=(...values)=>values.filter(Boolean).join(' · ');
+    const contact=read('preferred_contact');
+    const email=read('applicant_email');
+    const discord=read('applicant_discord')?'Discord · '+read('applicant_discord'):'';
+    return [
+      ['',lines(read('position_interest'),row(read('applicant_name'),read('applicant_age_range'),read('applicant_country')))],
+      ['Availability',read('availability')],
+      ['Why I want to join',read('motivation')],
+      ['Relevant experience',read('relevant_experience')],
+      ['Skills & qualifications',read('skills')],
+      ['Community work',read('volunteer_experience')],
+      ['Portfolio',read('portfolio_url')],
+      ['Additional notes',read('additional_info')],
+      ['Contact',lines(contact==='Discord'?lines(discord,email):lines(email,discord),contact?'Preferred method · '+contact:'')],
+      ['Reference',ref]
+    ].filter(([,body])=>body);
+  }
+  function formattedApplication(data){
+    return applicationSections(data).map(([title,value])=>{
+      const text=value.replace(/@(everyone|here)\b/gi,'@\u200b$1').replace(/<([@#])/g,'<\u200b$1');
+      return title?title.toUpperCase()+'\n'+text:text;
+    }).join('\n\n');
+  }
+  function previewApplication(){
+    if(!ref)ref='APP-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const review=by('teamReview');review.replaceChildren();
+    for(const [title,body] of applicationSections(new FormData(form))){
+      const block=document.createElement('div');
+      if(title){
+        const label=document.createElement('h3');label.textContent=title;block.append(label);
       }
+      const text=document.createElement('p');text.textContent=body;block.append(text);review.append(block);
     }
   }
   function validate(n){
@@ -4549,16 +4584,16 @@ document.getElementById('support_danger')?.addEventListener('change', e => {
       tell('An extra field was filled, possibly by autofill. Nothing was sent. Check your answers and press Submit again.','error');
       return;
     }
-    for(const [key,value] of data)if(typeof value==='string'&&key!=='_gotcha')data.set(key,value.trim());
-    for(const key of [...data.keys()])if(!data.get(key)&&key!=='_gotcha')data.delete(key);
-    if(!ref)ref='APP-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
-    data.set('application_reference',ref);
+    const message=new FormData();
+    message.set('_subject','ClearReport Team Application');
+    message.set('_gotcha','');
+    message.set('Application',formattedApplication(data));
     busy=true;submit.disabled=by('teamBack3').disabled=true;
     submit.setAttribute('aria-busy','true');submit.textContent='Sending…';
     tell('Sending application · '+ref);
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
     try{
-      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal,redirect:'error',credentials:'omit'});
+      const res=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:message,signal:controller.signal,redirect:'error',credentials:'omit'});
       const body=await res.json().catch(()=>null);
       if(!res.ok||body?.error||body?.errors?.length||body?.ok===false||body?.success===false){
         const reason=body?.errors?.[0]?.message||body?.error||body?.message;
