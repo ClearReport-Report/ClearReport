@@ -2,7 +2,7 @@
   "announcements": [
     {
       "id": "welcome-update",
-      "enabled": false,
+      "enabled": true,
       "title": "This site is WIP",
       "message": "New features are coming out.",
       "priority": "warning",
@@ -14,7 +14,7 @@
     },
     {
       "id": "maintenance-example",
-      "enabled": true,
+      "enabled": false,
       "title": "Scheduled maintenance",
       "message": "Some website features may be temporarily unavailable.",
       "priority": "warning",
