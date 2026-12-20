@@ -5,7 +5,7 @@
     "updatedAt": null
   },
   "maintenance": {
-    "enabled": false,
+    "enabled": true,
     "message": "Report submissions are temporarily paused. You can still read advice and prepare a draft.",
     "pauseReports": true,
     "pauseSupport": true,
@@ -14,7 +14,8 @@
     "lockSite": false,
     "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon.",
     "scheduled": false,
-    "scheduleLock": false
+    "scheduleLock": false,
+    "end": "2026-12-20T05:20:00.000Z"
   },
   "features": {
     "reportingTools": true,
