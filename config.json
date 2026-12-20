@@ -40,5 +40,21 @@
     }
   ],
   "safetyAlerts": [],
-  "scamWarnings": []
+  "scamWarnings": [],
+  "people": [
+    {
+      "id": "CR-001",
+      "title": "Zakarie Lok",
+      "department": "Research & development",
+      "roles": "Founder, Programmer, Independent Researcher, Researcher, Report Reviewer",
+      "message": "I created ClearReport to make it easier to explain what happened online, especially when a conversation moves between games, servers and private messages.",
+      "bio": "I’m Zakarie Lok, the person behind ClearReport. Right now I run the site on my own. I design the pages, write the code and research online safety in gaming communities.\n\nOne question guides my work. If someone leaves a game and the conversation continues on Discord, how can they explain the whole story without starting over? That’s why a single report can include several platforms and a timeline.",
+      "work": "As founder, I decide what ClearReport should cover and how to explain its limits.\nAs programmer, I build the report form, evidence organizer and safety tools. I work on mobile layouts and keyboard navigation so people can use them on different devices.\nAs an independent researcher, I study how unwanted contact, impersonation and pressure to keep secrets can develop across platforms. I use those questions to shape the guidance and reporting options.",
+      "research": "How requests for secrecy, gifts or pressure to move into private chats can affect a person’s boundaries.\nHow impersonators use familiar names and fake support messages to gain trust.\nHow to record dates, account IDs and message context while leaving unrelated personal details out.\nHow friends can describe what they saw and distinguish it from what someone told them.",
+      "limits": "A username can change or be copied. A screenshot can miss part of a conversation. I want reports to make clear what someone observed and where they’re unsure. A report alone doesn’t establish guilt. I can’t ban accounts on other platforms or guarantee an investigation.",
+      "photo": "",
+      "banner": "",
+      "relationship": "Independent"
+    }
+  ]
 }
