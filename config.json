@@ -12,7 +12,7 @@
     "pauseApplications": true,
     "pauseFeedback": false,
     "lockSite": true,
-    "lockMessage": "ClearReport is temporarily closed for maintenance. Please check back soon.",
+    "lockMessage": "ClearReport Will be back soon",
     "scheduled": false,
     "scheduleLock": false,
     "end": "2026-12-20T05:20:00.000Z"
